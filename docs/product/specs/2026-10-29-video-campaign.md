@@ -45,9 +45,10 @@ is recorded or posted before 0.1.2 is released. Scripts: `2026-10-29-video-campa
 - AI cleanup on the Mac needs Apple Intelligence (macOS 26 or later); a video that shows it carries a small line:
   "AI sửa câu: cần Apple Intelligence hoặc khoá API của bạn".
 - Personal use only in scenes and lines (messages, notes, study, prompts); no office or client work (PolyForm
-  Noncommercial).
+  Noncommercial). AI-chat demos show the owner's own small side project, never a company product.
 - Each video opens with "Cho Mac chip M" in the first seconds, so viewers on other machines know at once.
-- Vertical 9:16, 20-45 s unless stated; captions burned in (most people watch muted); the closing line plus the
+- Landscape 16:9 first (owner, 2026-10-29); vertical 9:16 cuts for TikTok and Reels later, reframed from the
+  landscape edit. 20-45 s unless stated; captions burned in (most people watch muted); the closing line plus the
   download page link at the end.
 - Hard-to-type users: show comfort and speed, never a medical claim.
 
@@ -55,7 +56,7 @@ is recorded or posted before 0.1.2 is released. Scripts: `2026-10-29-video-campa
 
 | # | Week | Role | Audience | Hook (first 2 s) | What is shown | Feature |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | Spine | Core | "Cùng một tin nhắn: gõ Telex hay nói?" | Split screen: the same message typed with Telex on the left, spoken on the right; timer on both | ⌥ Space dictation |
+| 1 | 1 | Spine | Core | "3 lượt chat với AI: gõ Telex hay nói?" | Split screen: the same three-turn AI chat about a side project, typed with Telex on the left, spoken on the right; a close-up of the text landing in the focused chat input; turn counter and input-only timer on both (~47 s) | ⌥ Space dictation |
 | 2 | 1 | Spine | Core | "Mac có sẵn đọc chính tả. Nhưng tiếng Việt ra thế này…" | Mac Dictation output with no punctuation next to SpeakEase with punctuation, capitals, digits, "ờ, ừm" removed | AI cleanup |
 | 3 | 2 | Satellite | AI chat users | "Prompt dài 200 chữ, không gõ chữ nào" | Speak a long Vietnamese prompt straight into a chat box; send | Dictation into any app |
 | 4 | 2 | Satellite | English learners | "Nói tiếng Việt, gửi đi tiếng Anh" | Speak Vietnamese, English lands in a message | ⌃ ⌥ Space translate |

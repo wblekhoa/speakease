@@ -33,22 +33,37 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
   của bạn".
 - **Cảnh**: chỉ việc cá nhân (nhắn tin, ghi chú, học, du lịch, gia đình). App khác trên màn hình: Notes, Messages
   hoặc một cửa sổ chat trung tính không logo hãng.
-- Khung: dọc 9:16 (video 1–8), G là 1:1 hoặc 16:9.
+- Khung: ngang 16:9 làm trước cho cả 1–8 và G; bản dọc 9:16 cho TikTok, Reels cắt lại từ bản ngang sau.
 
-## Video 1 — Cùng một tin nhắn: gõ Telex hay nói? (tuần 1, ~35 s)
+## Video 1 — 3 lượt chat với AI: gõ Telex hay nói? (tuần 1, ~47 s)
 
 | Thời điểm | Hình | Lời dẫn (AI) | Chữ trên màn hình |
 | --- | --- | --- | --- |
-| 0–2 s | Câu mở đầu | — | "Cùng một tin nhắn: gõ Telex hay nói?" · Cho Mac chip M |
-| 2–5 s | Chia đôi: trái bàn phím + Messages, phải Messages | "Cùng một tin nhắn. Bên trái gõ Telex, bên phải chỉ nói." | Gõ Telex · Nói |
-| 5–22 s | Trái: owner gõ thật, đồng hồ chạy. Phải: giữ ⌥ Space, owner nói, thả ra, chữ hiện ra | — | Đồng hồ hai bên |
-| 22–30 s | Dừng hai đồng hồ, phóng to số | "Gõ: [đo khi quay] giây. Nói: [đo khi quay] giây." | Gõ [x] s · Nói [y] s |
-| 30–35 s | Kết | "Giữ phím, nói, thả ra. Chữ vào đúng chỗ con trỏ." | Câu chốt + link |
+| 0–2 s | Câu mở đầu | — | "3 lượt chat với AI: gõ Telex hay nói?" · Cho Mac chip M |
+| 2–5 s | Chia đôi: hai cửa sổ chat AI giống nhau, không logo hãng; mỗi bên bộ đếm "0/3" và đồng hồ | "Ba lượt hỏi AI để cải tiến app mình đang chạy thử. Bên trái gõ Telex, bên phải chỉ nói." | Gõ Telex · Nói |
+| 5–12 s | Cận cảnh ô nhập bên phải: bấm vào ô, con trỏ nhấp nháy; giữ ⌥ Space, thanh ghi âm hiện trong lúc nói; thả ra, cả câu hiện thẳng trong ô, con trỏ ở cuối; Enter gửi | "Bấm vào ô chat, giữ phím, nói. Thả ra là chữ nằm ngay trong ô." | Chữ vào đúng ô đang có con trỏ |
+| 12–16 s | Thu về chia đôi. Phải: lượt 1 đã gửi, AI trả lời. Trái: vẫn gõ dòng đầu | — | Bộ đếm 1/3 bên phải |
+| 16–34 s | Lượt 2 và 3 nối tiếp ở bên phải; trái mãi mới gửi xong lượt 1 | "Nói xong là hỏi tiếp, không phải dừng lại gõ." | Bộ đếm 3/3 bên phải |
+| 34–42 s | Dừng hai bên, phóng to số lượt và tổng thời gian nhập | "Gõ xong một lượt, nói đã xong ba." (đổi theo kết quả thật) | Gõ: [x] lượt, [đo khi quay] s nhập · Nói: 3 lượt, [đo khi quay] s nhập |
+| 42–47 s | Kết | "Giữ phím, nói, thả ra. Chữ vào đúng chỗ con trỏ." | Câu chốt + link |
 
-- **Bạn nói**: "Tối nay mình về muộn khoảng bảy giờ, mọi người cứ ăn cơm trước nhé, nhớ để phần mình ít canh chua."
+- **Bạn nói**, lượt 1: "App ghi chi tiêu của mình đang có bản chạy thử, khoảng ba trăm người dùng. Nhiều người phản
+  hồi là bước chụp hoá đơn hay đọc sai tổng tiền. Gợi ý giúp mình ba cách sửa nhanh trong tuần này."
+- **Bạn nói**, lượt 2: "Cách cho sửa tổng tiền ngay sau khi chụp nghe ổn đó. Viết giúp mình mô tả tính năng này cho bản
+  cập nhật tới, ngắn gọn, có tiêu chí hoàn thành."
+- **Bạn nói**, lượt 3: "Ok. Giờ viết giúp mình ghi chú phát hành cho bản này, giọng thân thiện, dưới năm mươi chữ."
+- **Mạch ba lượt**: phản hồi của người dùng → mô tả tính năng → ghi chú phát hành, như một vòng cải tiến app đang
+  chạy, không phải làm từ đầu. Lượt 2 nhắc lại đúng cách AI đã gợi ý ở lượt 1.
+- **Cảnh con trỏ**: không cắt giữa lúc thả phím và lúc chữ hiện, để người xem thấy chữ là thật, không dựng.
+- **Luật đồng hồ**: chỉ chạy khi đang nhập, dừng trong lúc AI trả lời; hai bên dùng cùng một AI, nên chỉ so tốc độ
+  nhập. Bên gõ gõ đúng ba câu như bên nói.
+- **Câu trả lời của AI**: câu thật, thu nhỏ và mờ hơn để mắt người xem ở trên lời của bạn. Lượt 2 và 3 nối tiếp câu
+  trả lời trước, nên lúc quay sửa lời cho khớp với câu AI thật trả lời.
+- **Thử trước khi quay**: nói thử ba lượt một lần với mô hình sẽ dùng; nếu chữ "app" hay "hoá đơn" bị nghe sai, thêm
+  vào Từ riêng.
 - **Cài đặt khi quay**: AI sửa câu tắt (video này chỉ khoe nói thay gõ; phần sửa câu để video 2).
-- **Caption**: "Gõ Telex hay nói? Mình bấm giờ thử cùng một tin nhắn. SpeakEase: nói tiếng Việt ra chữ, miễn phí,
-  nhận dạng ngay trên Mac."
+- **Caption**: "Hỏi AI ba lượt liền để cải tiến app mình đang chạy thử: gõ Telex hay nói? Mình bấm giờ thử. SpeakEase:
+  nói tiếng Việt ra chữ, miễn phí, nhận dạng ngay trên Mac."
 
 ## Video 2 — Đọc chính tả của Mac so với SpeakEase (tuần 1, ~40 s)
 
@@ -76,9 +91,9 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | 26–30 s | Bấm gửi (dừng ở lúc gửi) | "Giữ phím, nói, gửi." | — |
 | 30–35 s | Kết | — | Câu chốt + link |
 
-- **Bạn nói**: "Mình sắp đi Đà Lạt ba ngày hai đêm vào cuối tháng, đi cùng hai người bạn, ngân sách khoảng ba triệu
-  một người. Lập giúp mình lịch trình từng ngày, ưu tiên quán ăn địa phương và chỗ ngắm hoàng hôn, kèm gợi ý đi lại
-  bằng xe máy."
+- **Bạn nói**: "Mình đang làm một app nhỏ giúp sinh viên ghi lại bài giảng bằng giọng nói. Người dùng chính là sinh
+  viên năm nhất, hay học trên laptop ở thư viện. Viết giúp mình ba câu chuyện người dùng cho tính năng ghi âm, kèm
+  tiêu chí hoàn thành, và chỉ ra rủi ro lớn nhất cần kiểm tra trước khi làm."
 - **Cài đặt khi quay**: AI sửa câu bật (mẫu Sửa câu tiếng Việt) để prompt có dấu câu.
 - **Lưu ý**: dừng ở lúc bấm gửi, không quay câu trả lời của AI (đó là sản phẩm khác, không phải SpeakEase).
 - **Caption**: "Viết prompt tiếng Việt dài cho ChatGPT, Claude hay Gemini mà không gõ: giữ phím, nói, gửi."

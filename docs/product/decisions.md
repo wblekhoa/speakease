@@ -14,6 +14,65 @@ tags: [area/docs]
 Entries before 2026-10-11 are reconstructed from commits, code comments, `CHANGELOG.md` and `NOTICE.md` in this
 repo; each cites its source.
 
+## 2026-10-29 · Video campaign: video 1 adds a cursor close-up and new spoken lines
+
+- **Context**: the owner reviewed the three-turn storyboard of video 1.
+- **Owner's answer** (verbatim): "thêm scene để thể hiện là nội dung được điền thẳng vào input đang có cursor. Tiện
+  thể sửa lại nội dung nói demo phù hợp hơn hiện tại tôi thấy chưa hay"
+- **Decision** (owner): a scene shows the text landing straight in the focused input. Applied by the AI as a 7 s
+  close-up of the chat input during turn 1 (cursor blinking, recording pill while speaking, the sentence appearing in
+  the field with the cursor at its end, no cut between release and text); video 1 is now ~47 s in seven shots.
+- **New spoken lines** (AI proposal, owner to confirm): the side project is a small expense app that reads receipt
+  photos; turn 1 asks for the shortest first-run flow, turn 2 asks how to handle a blurry or incomplete receipt,
+  turn 3 asks for three short welcome lines. Replaces the voice-notes app for older people.
+- **Risk raised by the AI**: words like "app" and "hoá đơn" are tested once with the chosen model before recording;
+  Custom words fix them if needed.
+- **Consequences**: video 1 script and spec row rewritten; storyboard redrawn as seven shots.
+- **Reversal**: a new entry here.
+- **Update, same day** (owner, verbatim): "hay viết nội dung theo hướng là đang phat triển rồi, chứ không phải phát
+  triển từ đầu". The lines now show an app already in testing: turn 1 brings user feedback (about 300 testers say the
+  receipt step misreads the total) and asks for three quick fixes; turn 2 picks one fix and asks for a feature
+  description with acceptance criteria; turn 3 asks for release notes. Still an AI proposal, owner to confirm.
+
+## 2026-10-29 · Video campaign: video 1 becomes a three-turn AI chat race
+
+- **Context**: the owner reviewed the video 1 storyboard with a single prompt.
+- **Owner's answer** (verbatim): "tôi muốn demo theo hướng chat liên tục nhiều lượt nhé. thể thấy rõ tốc độ nhé."
+- **Decision** (owner): video 1 shows a continuous multi-turn chat. Applied by the AI as three turns about the same
+  side project, both sides asking the same three questions; a turn counter per side; ~45 s instead of ~35 s.
+- **Risks raised by the AI**: AI answer time differs between sides, so the timers run only while text is entered and
+  stop while the AI answers; the AI's real answers appear, smaller and dimmer, and turns 2-3 are adjusted on the day
+  to follow the real answers.
+- **Consequences**: script and spec row for video 1 rewritten; storyboard redrawn as six shots.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: demo content is chatting with AI to build a product
+
+- **Context**: the owner reviewed the landscape storyboard of video 1, whose sample line was a family message.
+- **Owner's answer** (verbatim): "tôi muốn nội dung chúng ta demo là liên quan đến việc chat với ai để phát triển sản
+  phẩm nhé."
+- **Decision** (owner): the demo content is a prompt to an AI chat about developing a product. Applied by the AI to
+  the two AI-chat videos: video 1 (hook "Cùng một prompt: gõ Telex hay nói?", a short prompt asking for first-version
+  features) and video 3 (a long prompt asking for user stories and risks). Videos 2 and 4-8 keep their own scenes
+  unless the owner extends this.
+- **Risk raised by the AI**: the licence forbids use at work, so the demo shows the owner's own small side project
+  ("một app nhỏ"), never a company product; the spec rule now says so.
+- **Consequences**: scripts for videos 1 and 3, spec lineup row 1 and the personal-use rule updated; the video 1
+  storyboard redrawn with the new prompt.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: landscape 16:9 first
+
+- **Context**: the owner reviewed a sample storyboard of video 1, drawn in vertical 9:16 as the plan said.
+- **Owner's answer** (verbatim): "tôi muốn chúng ta làm video ngang thông thường trước nhé."
+- **Decision** (owner): every video is made first in landscape 16:9; vertical 9:16 cuts for TikTok and Reels come
+  later, reframed from the landscape edit. **Not chosen**: vertical first.
+- **Risk raised by the AI**: landscape fits the owner's Facebook and the AI groups; on TikTok and Reels it plays
+  small with bars, so those channels wait for the vertical cuts.
+- **Consequences**: `specs/2026-10-29-video-campaign.md` rules and `specs/2026-10-29-video-campaign-scripts.md`
+  frame line updated; the video 1 storyboard was redrawn in 16:9.
+- **Reversal**: a new entry here.
+
 ## 2026-10-29 · Video campaign lineup approved
 
 - **Context**: the owner read the eight-video lineup in `specs/2026-10-29-video-campaign.md`.
