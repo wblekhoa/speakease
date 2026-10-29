@@ -32,15 +32,15 @@ is recorded or posted before 0.1.2 is released. Scripts: `2026-10-29-video-campa
 | Target | DECIDED | No number; read downloads weekly against 53 (2026-10-29) to learn |
 | Version | DECIDED | Release 0.1.2 first, then record |
 | UI in videos | DECIDED | English, like the website article |
-| Voices | DECIDED | AI Vietnamese voice narrates; the owner speaks every line that goes into the app |
+| Voices | DECIDED | Two different AI voices: one narrates, the other speaks every line into the app (owner, 2026-10-29: no owner recording) |
 | Cadence | DECIDED | 2 videos a week, 4 weeks |
 | AI-group format | DECIDED | One 60-90 s app introduction; the "speak a Vietnamese prompt to an AI chat" video |
 | Video lineup below | DECIDED | Approved 2026-10-29; hooks 1 and 5 reworded by the AI for accuracy, owner to confirm |
 
 ## Rules every video keeps
 
-- The text on screen is what the app really produced from the owner's voice; no staged results. Narration (AI voice)
-  never goes into the app.
+- The text on screen is what the app really produced from the second AI voice played into its microphone; no staged
+  results. The narration voice never goes into the app. A small "Giọng đọc AI" label shows while that voice speaks.
 - Show only released features. Meeting statistics, live subtitles and anything else not shipped stay out.
 - AI cleanup on the Mac needs Apple Intelligence (macOS 26 or later); a video that shows it carries a small line:
   "AI sửa câu: cần Apple Intelligence hoặc khoá API của bạn".
@@ -73,7 +73,8 @@ AI groups get G in week 1 and video 3 in week 2; the owner's personal Facebook g
 
 - Recording: the capture, record and render recipes already used for the website article (kept outside this
   repo), on the 0.1.2 build, English UI.
-- The owner records the spoken lines for each video (one short script per video, written after approval).
+- A second AI voice, distinct from the narrator, speaks the lines into the app; generated as audio files and played
+  into SpeakEase's microphone (speaker near the mic, or a virtual audio device if the owner approves installing one).
 - AI Vietnamese narration: generated with a voice service; costs credits (owner consented, round 1).
 - Posting: social items pass the owner's review step before publishing.
 - Download page: requested from the website, which lives in its own repo.

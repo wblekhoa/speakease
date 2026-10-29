@@ -14,6 +14,21 @@ tags: [area/docs]
 Entries before 2026-10-11 are reconstructed from commits, code comments, `CHANGELOG.md` and `NOTICE.md` in this
 repo; each cites its source.
 
+## 2026-10-29 · Video campaign: a second AI voice speaks into the app
+
+- **Context**: round 2 decided the owner speaks every line into the app and an AI voice only narrates.
+- **Owner's answer** (verbatim): "voice nói hảy dùng một voice AI khác nhé, không cần tôi phải thu âm."
+- **Decision** (owner): a second AI voice, clearly different from the narrator, speaks every line into SpeakEase; the
+  owner records nothing. Supersedes "the owner speaks, the AI voice only narrates" (round 2).
+- **Risks raised by the AI**: the text shown must still be SpeakEase's real result, so the generated audio is played
+  into the app's microphone, either from a speaker near the Mac's mic (nothing to install, some quality loss) or
+  through a virtual audio device such as BlackHole (cleanest, but new software, owner approval first); an AI voice
+  reads more clearly than a person, so each video carries a small "Giọng đọc AI" label while it speaks; generating
+  the voice costs credits (consent from round 1 covers AI voices).
+- **Consequences**: spec voices row, rules and production notes; scripts' voice convention and every spoken-line
+  label; storyboard notes and frame label updated. Open: which voice, and which playback route.
+- **Reversal**: a new entry here.
+
 ## 2026-10-29 · Video campaign: video 1 adds a cursor close-up and new spoken lines
 
 - **Context**: the owner reviewed the three-turn storyboard of video 1.

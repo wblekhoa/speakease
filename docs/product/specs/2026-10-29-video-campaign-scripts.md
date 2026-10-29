@@ -5,7 +5,7 @@ product: speakease
 title: "SpeakEase — Video campaign scripts (videos 1-8 and G)"
 status: draft
 updated: 2026-10-29
-summary: "Short scripts for the approved SpeakEase video campaign: per video the timed beats, the AI narration, the line the owner speaks into the app, the burned-in text, the post caption and what to check while recording."
+summary: "Short scripts for the approved SpeakEase video campaign: per video the timed beats, the AI narration, the line a second AI voice speaks into the app, the burned-in text, the post caption and what to check while recording."
 tags: [area/video, area/publish, area/voice, surface/macos]
 relations:
   derivedFrom: [speakease-spec-2026-10-29-video-campaign, speakease-decisions]
@@ -18,8 +18,14 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 
 ## Quy ước chung
 
-- **Ba lớp tiếng**: *Lời dẫn* = giọng AI tiếng Việt, chỉ dẫn chuyện, không bao giờ nói vào app. *Bạn nói* = owner nói
-  thật vào app khi quay. *Chữ trên màn hình* = phụ đề in cứng (đa số người xem tắt tiếng).
+- **Ba lớp tiếng**: *Lời dẫn* = giọng AI thứ nhất, chỉ dẫn chuyện, không bao giờ nói vào app. *Giọng nói vào app* =
+  giọng AI thứ hai, khác hẳn giọng dẫn, đọc sẵn từng câu rồi phát vào micro mà SpeakEase đang nghe; owner không phải
+  thu âm. *Chữ trên màn hình* = phụ đề in cứng (đa số người xem tắt tiếng).
+- **Phát giọng vào app**: chọn một trong hai cách, thử trước khi quay. (a) Loa phát gần micro của Mac, phòng yên
+  tĩnh: không cài thêm gì, nhưng tiếng có thể kém đi. (b) Một thiết bị âm thanh ảo (ví dụ BlackHole) chọn làm micro
+  trong SpeakEase: sạch nhất, nhưng là phần mềm mới phải cài, cần owner duyệt.
+- **Nói rõ là giọng AI**: giọng AI đọc rõ hơn người thật nên kết quả có thể đẹp hơn khi dùng hằng ngày; mỗi video có
+  nhãn nhỏ "Giọng đọc AI" ở góc trong lúc giọng thứ hai đang nói.
 - **Quay app thật**: bản 0.1.2 đã cài, giao diện tiếng Anh, quay màn hình Mac thật. Không dùng dữ liệu giả của bản
   xem trước (`mockTauri`) như bài website, vì chữ trên màn hình phải là kết quả thật. Bộ công cụ quay đã dùng
   cho bài website vẫn dùng được cho khung máy, phóng to và con trỏ.
@@ -47,17 +53,17 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | 34–42 s | Dừng hai bên, phóng to số lượt và tổng thời gian nhập | "Gõ xong một lượt, nói đã xong ba." (đổi theo kết quả thật) | Gõ: [x] lượt, [đo khi quay] s nhập · Nói: 3 lượt, [đo khi quay] s nhập |
 | 42–47 s | Kết | "Giữ phím, nói, thả ra. Chữ vào đúng chỗ con trỏ." | Câu chốt + link |
 
-- **Bạn nói**, lượt 1: "App ghi chi tiêu của mình đang có bản chạy thử, khoảng ba trăm người dùng. Nhiều người phản
+- **Giọng nói vào app**, lượt 1: "App ghi chi tiêu của mình đang có bản chạy thử, khoảng ba trăm người dùng. Nhiều người phản
   hồi là bước chụp hoá đơn hay đọc sai tổng tiền. Gợi ý giúp mình ba cách sửa nhanh trong tuần này."
-- **Bạn nói**, lượt 2: "Cách cho sửa tổng tiền ngay sau khi chụp nghe ổn đó. Viết giúp mình mô tả tính năng này cho bản
+- **Giọng nói vào app**, lượt 2: "Cách cho sửa tổng tiền ngay sau khi chụp nghe ổn đó. Viết giúp mình mô tả tính năng này cho bản
   cập nhật tới, ngắn gọn, có tiêu chí hoàn thành."
-- **Bạn nói**, lượt 3: "Ok. Giờ viết giúp mình ghi chú phát hành cho bản này, giọng thân thiện, dưới năm mươi chữ."
+- **Giọng nói vào app**, lượt 3: "Ok. Giờ viết giúp mình ghi chú phát hành cho bản này, giọng thân thiện, dưới năm mươi chữ."
 - **Mạch ba lượt**: phản hồi của người dùng → mô tả tính năng → ghi chú phát hành, như một vòng cải tiến app đang
   chạy, không phải làm từ đầu. Lượt 2 nhắc lại đúng cách AI đã gợi ý ở lượt 1.
 - **Cảnh con trỏ**: không cắt giữa lúc thả phím và lúc chữ hiện, để người xem thấy chữ là thật, không dựng.
 - **Luật đồng hồ**: chỉ chạy khi đang nhập, dừng trong lúc AI trả lời; hai bên dùng cùng một AI, nên chỉ so tốc độ
   nhập. Bên gõ gõ đúng ba câu như bên nói.
-- **Câu trả lời của AI**: câu thật, thu nhỏ và mờ hơn để mắt người xem ở trên lời của bạn. Lượt 2 và 3 nối tiếp câu
+- **Câu trả lời của AI**: câu thật, thu nhỏ và mờ hơn để mắt người xem ở trên câu hỏi. Lượt 2 và 3 nối tiếp câu
   trả lời trước, nên lúc quay sửa lời cho khớp với câu AI thật trả lời.
 - **Thử trước khi quay**: nói thử ba lượt một lần với mô hình sẽ dùng; nếu chữ "app" hay "hoá đơn" bị nghe sai, thêm
   vào Từ riêng.
@@ -70,12 +76,12 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | Thời điểm | Hình | Lời dẫn (AI) | Chữ trên màn hình |
 | --- | --- | --- | --- |
 | 0–2 s | Câu mở đầu | — | "Mac có sẵn đọc chính tả. Nhưng tiếng Việt ra thế này…" · Cho Mac chip M |
-| 2–12 s | Đọc chính tả của Mac (phím tắt đọc chính tả của máy), owner nói câu dưới, chữ hiện ra | "Đọc chính tả có sẵn nghe được tiếng Việt, nhưng chữ ra một mạch, không dấu câu." | — |
+| 2–12 s | Đọc chính tả của Mac (phím tắt đọc chính tả của máy), giọng AI thứ hai nói câu dưới, chữ hiện ra | "Đọc chính tả có sẵn nghe được tiếng Việt, nhưng chữ ra một mạch, không dấu câu." | — |
 | 12–24 s | SpeakEase, AI sửa câu bật, cùng câu nói | "SpeakEase thêm dấu câu, viết hoa, đổi số thành chữ số, bỏ ờ, ừm." | Dòng nhỏ AI |
 | 24–34 s | Đặt hai kết quả cạnh nhau, tô những chỗ khác | — | Không dấu câu · Có dấu câu |
 | 34–40 s | Kết | — | Câu chốt + link |
 
-- **Bạn nói** (cố ý có từ đệm): "Ờ thì mai họp nhóm lúc ba giờ chiều ở thư viện, ừm, nhớ mang theo laptop với bản in
+- **Giọng nói vào app** (cố ý có từ đệm): "Ờ thì mai họp nhóm lúc ba giờ chiều ở thư viện, ừm, nhớ mang theo laptop với bản in
   bài tập nhé."
 - **Kiểm khi quay**: lời dẫn ở 2–12 s dựa trên danh sách của Apple (tiếng Việt không có tự thêm dấu câu, đọc ngày
   28/10). Nếu khi quay Mac lại tự thêm dấu câu, đổi lời dẫn theo kết quả thật.
@@ -87,11 +93,11 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | --- | --- | --- | --- |
 | 0–2 s | Câu mở đầu | — | "Prompt dài, không gõ chữ nào" · Cho Mac chip M |
 | 2–6 s | Ô chat AI trống, con trỏ nhấp nháy | "Prompt càng chi tiết, AI trả lời càng sát ý. Nhưng gõ dài bằng Telex thì ngại." | — |
-| 6–26 s | Giữ ⌥ Space, owner nói, thả ra, cả đoạn vào ô chat | — | Phụ đề lời nói |
+| 6–26 s | Giữ ⌥ Space, giọng AI thứ hai nói, thả ra, cả đoạn vào ô chat | — | Phụ đề lời nói |
 | 26–30 s | Bấm gửi (dừng ở lúc gửi) | "Giữ phím, nói, gửi." | — |
 | 30–35 s | Kết | — | Câu chốt + link |
 
-- **Bạn nói**: "Mình đang làm một app nhỏ giúp sinh viên ghi lại bài giảng bằng giọng nói. Người dùng chính là sinh
+- **Giọng nói vào app**: "Mình đang làm một app nhỏ giúp sinh viên ghi lại bài giảng bằng giọng nói. Người dùng chính là sinh
   viên năm nhất, hay học trên laptop ở thư viện. Viết giúp mình ba câu chuyện người dùng cho tính năng ghi âm, kèm
   tiêu chí hoàn thành, và chỉ ra rủi ro lớn nhất cần kiểm tra trước khi làm."
 - **Cài đặt khi quay**: AI sửa câu bật (mẫu Sửa câu tiếng Việt) để prompt có dấu câu.
@@ -103,14 +109,14 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | Thời điểm | Hình | Lời dẫn (AI) | Chữ trên màn hình |
 | --- | --- | --- | --- |
 | 0–2 s | Câu mở đầu | — | "Nói tiếng Việt, gửi đi tiếng Anh" · Cho Mac chip M |
-| 2–14 s | Messages, giữ ⌃ ⌥ Space, owner nói tiếng Việt, bản tiếng Anh hiện ra | "Giữ phím dịch, nói tiếng Việt. Chữ dán ra là tiếng Anh." | Dòng nhỏ AI |
+| 2–14 s | Messages, giữ ⌃ ⌥ Space, giọng AI thứ hai nói tiếng Việt, bản tiếng Anh hiện ra | "Giữ phím dịch, nói tiếng Việt. Chữ dán ra là tiếng Anh." | Dòng nhỏ AI |
 | 14–20 s | Phóng to bản tiếng Anh | "Đọc lại bản dịch, học luôn cách người ta nói." | — |
-| 20–30 s | Menu bar: chọn nghe tiếng Anh, owner nói một câu tiếng Anh, xem chữ ra | "Muốn luyện nói? Chọn nghe tiếng Anh, nói thử, xem máy nghe ra gì." | Tự kiểm, không chấm điểm |
+| 20–30 s | Menu bar: chọn nghe tiếng Anh, giọng AI thứ hai nói một câu tiếng Anh, xem chữ ra | "Muốn luyện nói? Chọn nghe tiếng Anh, nói thử, xem máy nghe ra gì." | Tự kiểm, không chấm điểm |
 | 30–35 s | Kết | — | Câu chốt + link |
 
-- **Bạn nói** (tiếng Việt): "Chào cậu, cảm ơn vì đã gửi tài liệu hôm qua. Mình đọc xong rồi và có vài câu hỏi, cuối
+- **Giọng nói vào app** (tiếng Việt): "Chào cậu, cảm ơn vì đã gửi tài liệu hôm qua. Mình đọc xong rồi và có vài câu hỏi, cuối
   tuần này cậu rảnh gọi video không?"
-- **Bạn nói** (tiếng Anh, đoạn 20–30 s): "I'd love to join the study group next weekend."
+- **Giọng nói vào app** (tiếng Anh, đoạn 20–30 s): "I'd love to join the study group next weekend."
 - **Lưu ý**: SpeakEase không chấm phát âm; nhãn "Tự kiểm, không chấm điểm" để không hứa quá.
 - **Caption**: "Nghĩ bằng tiếng Việt, cần gửi tiếng Anh? Giữ phím dịch và nói."
 
@@ -120,11 +126,11 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | --- | --- | --- | --- |
 | 0–2 s | Câu mở đầu | — | "Tay mỏi? Để giọng nói gõ thay." · Cho Mac chip M |
 | 2–6 s | Hai tay đặt nghỉ cạnh bàn phím | "Không cần nhớ Telex, không cần gõ lâu." | — |
-| 6–22 s | Bấm ⌥ Space một lần, owner nói thong thả, bấm lần nữa, ghi chú hiện trong Notes | "Bấm một lần, nói thoải mái, bấm lần nữa là xong." | Bấm một lần · Nói · Bấm lần nữa |
+| 6–22 s | Bấm ⌥ Space một lần, giọng AI thứ hai nói thong thả, bấm lần nữa, ghi chú hiện trong Notes | "Bấm một lần, nói thoải mái, bấm lần nữa là xong." | Bấm một lần · Nói · Bấm lần nữa |
 | 22–26 s | Trang Nói: nút micro lớn | "Hoặc bấm nút micro ngay trong app." | — |
 | 26–30 s | Kết | — | Câu chốt + link |
 
-- **Bạn nói** (giọng chậm, như ghi chú gia đình): "Chủ nhật này cả nhà về ăn cơm lúc mười một giờ trưa. Nhớ mua thêm
+- **Giọng nói vào app** (giọng chậm, lớn tuổi hơn, như ghi chú gia đình): "Chủ nhật này cả nhà về ăn cơm lúc mười một giờ trưa. Nhớ mua thêm
   trái cây, và gọi cho bà ngoại hỏi xem bà muốn ăn món gì."
 - **Kiểm khi quay**: chế độ bấm một lần (không cần giữ) hoạt động với phím mặc định (SE-REC-002).
 - **Lưu ý**: chỉ nói về tiện và nhẹ tay; không nói chữa đau hay hỗ trợ bệnh.
@@ -151,11 +157,11 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 | --- | --- | --- | --- |
 | 0–2 s | Câu mở đầu | — | "Tắt wifi. Vẫn nói được." · Cho Mac chip M |
 | 2–6 s | Phóng vào menu bar, tắt Wi-Fi | — | Wi-Fi: Off |
-| 6–16 s | Giữ ⌥ Space, owner nói, chữ hiện trong Notes | "Giọng bạn được nhận dạng ngay trên máy. Không gửi đi đâu, không cần tài khoản." | — |
+| 6–16 s | Giữ ⌥ Space, giọng AI thứ hai nói, chữ hiện trong Notes | "Giọng bạn được nhận dạng ngay trên máy. Không gửi đi đâu, không cần tài khoản." | — |
 | 16–20 s | Giữ Wi-Fi tắt trong khung | — | Không mạng · Không tài khoản · Miễn phí |
 | 20–25 s | Kết | — | Câu chốt + link |
 
-- **Bạn nói**: "Đang ngồi quán cà phê không có wifi mà vẫn ghi chú được, tiện ghê."
+- **Giọng nói vào app**: "Đang ngồi quán cà phê không có wifi mà vẫn ghi chú được, tiện ghê."
 - **Cài đặt khi quay**: AI sửa câu dùng Apple Intelligence (chạy trên máy) hoặc tắt; không dùng khoá API vì mất mạng
   thì không chạy.
 - **Caption**: "Không wifi vẫn nói ra chữ: SpeakEase nhận dạng giọng nói ngay trên Mac, giọng không rời máy."
@@ -194,6 +200,7 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 ## Việc owner cần làm khi quay
 
 1. Phát hành 0.1.2, cài bản đó, chuyển giao diện sang tiếng Anh.
-2. Nói các câu ở mục *Bạn nói* khi quay; giữ đúng chữ app ra.
+2. Chọn giọng AI thứ hai và cách phát vào app; tạo sẵn file tiếng cho các câu ở mục *Giọng nói vào app*; giữ đúng
+   chữ app ra.
 3. Chốt câu chốt và hai câu mở đầu đã sửa (video 1, 5).
 4. Chuẩn bị file video của chính mình cho video 6.
