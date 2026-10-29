@@ -4,7 +4,7 @@ type: decision
 product: speakease
 title: "SpeakEase — Decisions"
 status: active
-updated: 2026-10-16
+updated: 2026-10-29
 summary: "Append-only record of SpeakEase's product and engineering decisions, newest first, each with its context, evidence and how to reverse it."
 tags: [area/docs]
 ---
@@ -13,6 +13,70 @@ tags: [area/docs]
 
 Entries before 2026-10-11 are reconstructed from commits, code comments, `CHANGELOG.md` and `NOTICE.md` in this
 repo; each cites its source.
+
+## 2026-10-29 · Video campaign lineup approved
+
+- **Context**: the owner read the eight-video lineup in `specs/2026-10-29-video-campaign.md`.
+- **Owner's answer** (verbatim): "Duyệt danh sách video. Viết kịch bản ngắn cho từng video và gửi yêu cầu trang tải
+  vào inbox của publishing."
+- **Decision** (owner): lineup 1-8 plus G approved; spec set to `approved`. Scripts in
+  `specs/2026-10-29-video-campaign-scripts.md`; the download page requested from the website (its own repo).
+- **AI corrections after approval, owner to confirm**: hook 1 "Gõ Telex 1 phút, hay nói 10 giây?" became "Cùng một
+  tin nhắn: gõ Telex hay nói?" because the times are not measured yet (the real timers are shown on screen); hook 5
+  "Tay mỏi? Chỉ cần giữ một phím" became "Tay mỏi? Để giọng nói gõ thay." because the default shortcut ⌥ Space is
+  two keys.
+- **Still open**: the closing line wording (scripts use the proposed one); the 0.1.2 release date.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign to introduce SpeakEase (round 2)
+
+- **Context**: round 1 left open how to widen the audience, the closing message, who speaks into the app on screen,
+  and the format for Facebook groups about AI. Option form, round 2, 29/10.
+- **Owner's answers** (near-verbatim): widen to AI chat users (speak Vietnamese prompts), English learners, people
+  who find typing hard (sore hands, older people); closing message ("Other"): "the message should be that the app
+  helps with speech-to-text tasks, because later we will also do things like statistics for meetings"; speech into
+  the app = the owner speaks, the AI voice only narrates; AI groups = a 60-90 s app introduction, and a video of
+  speaking Vietnamese prompts to an AI chat.
+- **Not chosen**: as named audiences, people already paying for a dictation app (the round 1 core, free instead of
+  paid, still stands), students, privacy-minded people, people with many voice messages or podcasts, personal
+  content creators; the closing lines "free, on your Mac", "speak instead of typing", "your voice never leaves the
+  Mac", one line per video; the AI voice speaking into the app; text only; a post with stills, an install guide,
+  the Vietnamese model table.
+- **Risks raised by the AI**: meeting statistics are not built, so no video shows or promises them; the message
+  stays broad ("speech-to-text tasks") so later features fit under it. Hard-to-type users: no medical claims.
+- **Consequences**: campaign plan in `specs/2026-10-29-video-campaign.md` (draft); the owner records the spoken
+  lines for each video; the AI Vietnamese voice is generated for narration only.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign to introduce SpeakEase (round 1)
+
+- **Context**: the owner wants a campaign of short videos, each showing a few features against a user need or pain
+  point. The AI analysed the app (README, `goal.md`, `specs/2026-10-28-competitors.md`; 53 installer downloads and
+  0 stars on 2026-10-29) and proposed three strategies: A one pain point per video, B one "opponent" as the spine,
+  C a recurring character. Option form, round 1, 29/10.
+- **Owner's answers** (near-verbatim): strategy = B as the spine + A as satellites; opponents = typing with Telex/VNI
+  and the Mac's built-in Dictation; channels = TikTok, Facebook/Instagram Reels, plus "my personal Facebook, and
+  Facebook groups about AI (fewer videos there, leaning towards app-introduction videos)"; download link = a separate
+  download page on the website; target = no number, test to learn; version = release 0.1.2 first, then record;
+  UI in the videos = English, like the website article; voice = AI Vietnamese voice; cadence = 2 videos a week.
+  Audience (own words, "Other"): "from the start the app is for anyone who needs speech-to-text for free, using the
+  Mac's own resources instead of paying for outside apps; we can build on that, or think about which directions we
+  could widen it to, so it covers more needs and reaches more people."
+- **Not chosen**: A alone, B alone, C, review creators, build in public; Wispr Flow, cloud AI and phone typing as
+  opponents, or no comparison; YouTube, Threads/X, Product Hunt/Reddit, the Mac communities (Tinh tế, Voz, Mac
+  groups); a button in the existing website article, GitHub Releases, an own domain; a download target of 150, 300
+  or 1,000; recording on 0.1.1; Vietnamese UI or two editions; the owner's own voice, text and music only, a real
+  person on camera; 1, 3-4 a week or all at once.
+- **Risks raised by the AI**: the licence (PolyForm Noncommercial) forbids use at work, so messages stay on personal
+  use until the licence or sales decision changes; Apple Silicon only, and on-device AI cleanup needs Apple
+  Intelligence; an AI voice costs credits (picking it = consent). Still open: the owner's audience answer asks the AI
+  for ways to widen the audience; who speaks into the app on screen (the AI voice or the owner) is not decided.
+- **Consequences**: no download target, so the 4-week run is read against today's 53 downloads
+  (`gh api repos/wblekhoa/speakease/releases --paginate --jq '[.[].assets[].download_count] | add'`); recording
+  waits for the 0.1.2 release; the website needs a download page (website repo, deploy after its checks); videos
+  reuse the capture recipes made for the website article, and social posts pass the owner's review step. Round 2:
+  audience directions, the voice spoken into the app, the AI-group video format.
+- **Reversal**: a new entry here.
 
 ## 2026-10-16 · Live subtitles beta: translated captions from one app's sound (round 1)
 
