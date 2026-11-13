@@ -4,7 +4,7 @@ type: ux
 product: speakease
 title: "SpeakEase — AI cleanup and translation (UX)"
 status: active
-updated: 2026-11-10
+updated: 2026-11-13
 summary: "How AI cleanup and translation look to the user: prompts, the translate language, quick choices on the Speak page, the tray and the recording pill."
 tags: [area/ai, area/translation, stack/react]
 relations:
@@ -59,7 +59,8 @@ relations:
   next: none, then each prompt) and 文A translation (on/off into the translate language). Pink means on. A click shows
   the new choice's name where the waveform is for about a second; the tooltip names it too. It changes the dictation
   being spoken and stays for the next one. The buttons hide once transcribing starts.
-- **When AI gives nothing back** (Apple Intelligence unavailable, a refusal, a provider or key error), what was said
+- **When AI gives nothing back** (Apple Intelligence unavailable, a refusal, a provider or key error, or a cleanup that came
+  back as an answer to what was said instead of a correction), what was said
   is pasted as is, and a toast says "AI didn't run, so what you said was pasted as is" with **Check AI**.
 - A user upgrading from a Handy settings store gets the SpeakEase prompts once, with AI switched on; prompts they
   later delete stay deleted, except the translate prompt, which the translate shortcut needs.

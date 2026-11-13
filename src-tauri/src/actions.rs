@@ -147,6 +147,27 @@ pub(crate) fn is_model_refusal(text: &str) -> bool {
     lowered.chars().count() < 80 && REFUSALS.iter().any(|refusal| lowered.contains(refusal))
 }
 
+/// SE-AI-014: prompts that only correct the transcript. Their result should
+/// be about as long as what was said; emails and translations may grow.
+fn is_cleanup_prompt(prompt_id: &str) -> bool {
+    matches!(
+        prompt_id,
+        "speakease_vi_cleanup" | "default_improve_transcriptions"
+    )
+}
+
+/// SE-AI-014: Apple's on-device model sometimes answers a spoken request
+/// instead of correcting it, even though the prompt forbids it (History row
+/// 844, 12/11/2026: 857 chars in, the corrected text plus a five-point answer
+/// out, 2,513 chars). A correction adds punctuation and drops fillers, so it
+/// stays near the transcript's length (0.91-1.01 in History); the +100 keeps
+/// a short dictation from tripping on added punctuation and capitals.
+fn cleanup_grew_into_an_answer(raw: &str, cleaned: &str) -> bool {
+    let raw_chars = raw.trim().chars().count();
+    let cleaned_chars = cleaned.trim().chars().count();
+    cleaned_chars > raw_chars * 3 / 2 + 100
+}
+
 /// Returns `true` when a transcription has no meaningful content to
 /// post-process (empty or whitespace-only). Used to skip the post-processing
 /// LLM call when nothing was actually transcribed, which would otherwise make
@@ -212,7 +233,18 @@ pub(crate) async fn post_process_transcription(
         }
     };
 
-    post_process_with_prompt(settings, transcription, &prompt).await
+    let result = post_process_with_prompt(settings, transcription, &prompt).await?;
+    // SE-AI-014
+    if is_cleanup_prompt(&selected_prompt_id) && cleanup_grew_into_an_answer(transcription, &result)
+    {
+        warn!(
+            "Cleanup came back {} chars from {}: an answer, not a correction; keeping the transcript",
+            result.chars().count(),
+            transcription.chars().count()
+        );
+        return None;
+    }
+    Some(result)
 }
 
 /// SpeakEase: runs `prompt` (a template with `${output}`) on the active AI
@@ -1284,5 +1316,33 @@ mod speakease_tests {
         assert!(!is_model_refusal(
             "Tôi không thể giúp gì thêm cho dự án này vì đã chuyển sang nhóm khác từ tuần trước, mong anh thông cảm."
         ));
+    }
+
+    // SE-AI-014
+    #[test]
+    fn a_cleanup_that_answers_the_transcript_is_not_pasted() {
+        // History rows 843 and 844 (12/11/2026): the same 57 s spoken request,
+        // cleaned by Apple Intelligence with "Sửa câu tiếng Việt". 843 came
+        // back corrected; 844 came back corrected plus a five-point answer.
+        let raw = include_str!("fixtures/cleanup-844-raw.txt");
+        let cleaned = include_str!("fixtures/cleanup-843-ai.txt");
+        let answered = include_str!("fixtures/cleanup-844-ai.txt");
+
+        assert!(!cleanup_grew_into_an_answer(
+            include_str!("fixtures/cleanup-843-raw.txt"),
+            cleaned
+        ));
+        assert!(cleanup_grew_into_an_answer(raw, answered));
+        // A short dictation may gain punctuation and capitals without tripping.
+        assert!(!cleanup_grew_into_an_answer("ok", "OK."));
+        assert!(!cleanup_grew_into_an_answer(
+            "mai họp lúc hai giờ nha",
+            "Mai họp lúc 2 giờ nha."
+        ));
+        // Only cleanup prompts are guarded: an email or a translation may grow.
+        assert!(is_cleanup_prompt("speakease_vi_cleanup"));
+        assert!(is_cleanup_prompt("default_improve_transcriptions"));
+        assert!(!is_cleanup_prompt("speakease_vi_email"));
+        assert!(!is_cleanup_prompt("speakease_translate_en"));
     }
 }
