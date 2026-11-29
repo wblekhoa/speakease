@@ -82,6 +82,8 @@ interface ModelCardProps {
   downloadProgress?: number;
   downloadSpeed?: number; // MB/s
   showRecommended?: boolean;
+  /** Onboarding: why this model is suggested ("Most accurate", "Lightest"...). */
+  pick?: { label: string; primary: boolean };
   selected?: boolean;
 }
 
@@ -98,6 +100,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
   downloadProgress,
   downloadSpeed,
   showRecommended = true,
+  pick,
   selected,
 }) => {
   const { t, i18n } = useTranslation();
@@ -187,7 +190,12 @@ const ModelCard: React.FC<ModelCardProps> = ({
             {showRecommended && model.is_recommended && (
               <Badge variant="primary">{t("onboarding.recommended")}</Badge>
             )}
-            {vietnamese?.best && (
+            {pick && (
+              <Badge variant={pick.primary ? "primary" : "secondary"}>
+                {pick.label}
+              </Badge>
+            )}
+            {!pick && vietnamese?.best && (
               <Badge variant="primary">{t("vietnameseModels.best")}</Badge>
             )}
             {status === "active" && (
