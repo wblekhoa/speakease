@@ -42,6 +42,9 @@
     "meetings": "Meetings"
   },
   "onboarding": {
+    "stepMarker": "Step {{current}} of {{total}}",
+    "downloadAction": "Download",
+    "useAction": "Use",
     "subtitle": "To get started, choose a transcription model",
     "existingModelsTitle": "Compatible Models",
     "downloadModelsTitle": "Available to Download",

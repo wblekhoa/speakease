@@ -42,6 +42,9 @@
     "meetings": "Cuộc họp"
   },
   "onboarding": {
+    "stepMarker": "Bước {{current}}/{{total}}",
+    "downloadAction": "Tải xuống",
+    "useAction": "Dùng",
     "subtitle": "Để bắt đầu, hãy chọn một mô hình chép lời",
     "existingModelsTitle": "Mô hình tương thích",
     "downloadModelsTitle": "Có sẵn để tải xuống",
