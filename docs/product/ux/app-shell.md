@@ -4,7 +4,7 @@ type: ux
 product: speakease
 title: "SpeakEase — App shell (UX)"
 status: active
-updated: 2026-11-11
+updated: 2026-11-29
 summary: "The window around the features: the side column (sections, fold and resize by drag, language menu), the App page, tray and app-menu entries, updates and first launch."
 tags: [area/layout, area/updater, area/i18n, surface/macos]
 relations:
@@ -66,8 +66,11 @@ relations:
   menu or tray) works either way; an available update shows at the bottom of the sidebar, downloads with a
   progress figure and relaunches the app. A check the user asked for that fails shows "Couldn't check for updates. Check your connection and try again.";
   the launch check never interrupts.
-- **First launch**: a permissions step (Accessibility to paste, Microphone to listen), then a model to download; the
-  app then opens on Speak. A returning user who lost a permission sees only the permissions step.
+- **First launch**: a permissions step (Microphone to listen, Accessibility to paste) shown as one list with the state
+  at each row's end and one primary Grant at a time, then a model step where the suggested model is pre-selected, a
+  click only selects a card, and one Download (or Use, for a model already on the Mac) at the foot confirms; "Step 1 of
+  2" / "Step 2 of 2" marks the steps. The app then opens on Speak. A returning user who lost a permission sees only the
+  permissions step, without the step marker. Layout source: `ux/onboarding-blueprint.md`.
 
 ## Screens and states
 
@@ -77,7 +80,7 @@ relations:
 | App page              | experimental off · experimental on (extra rows)                        | sidebar › App                   | another section                    |
 | Sidebar update notice | idle · checking · up to date · update available · downloading · failed | launch check, menu, tray        | relaunch into the new version      |
 | Permissions step      | waiting · Accessibility granted · Microphone granted · both granted    | first launch; a permission lost | model step (new) / app (returning) |
-| Model step            | choosing · download started                                            | first launch after permissions  | Speak page                         |
+| Model step            | suggested pre-selected · another picked · download started             | first launch after permissions  | Speak page                         |
 
 ## Flow
 

@@ -98,7 +98,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
   downloadProgress,
   downloadSpeed,
   showRecommended = true,
-  selected = false,
+  selected,
 }) => {
   const { t, i18n } = useTranslation();
   const debugMode = useSettingsStore(
@@ -164,6 +164,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
         if (e.key === "Enter" && isClickable) handleClick();
       }}
       role={isClickable ? "button" : undefined}
+      aria-pressed={isClickable ? selected : undefined}
       tabIndex={isClickable ? 0 : undefined}
       className={[
         baseClasses,
