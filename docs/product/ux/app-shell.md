@@ -67,7 +67,8 @@ relations:
   progress figure and relaunches the app. A check the user asked for that fails shows "Couldn't check for updates. Check your connection and try again.";
   the launch check never interrupts.
 - **First launch**: a permissions step (Microphone to listen, Accessibility to paste) shown as one list with the state
-  at each row's end and one primary Grant at a time, then a model step where the suggested model is pre-selected, a
+  at each row's end and one primary Grant at a time, then a model step led by three labelled suggestions measured on Vietnamese ("Most accurate", "Balanced",
+  "Lightest"; `lib/utils/modelPicks.ts`) with the most accurate pre-selected, a
   click only selects a card, and one Download (or Use, for a model already on the Mac) at the foot confirms; "Step 1 of
   2" / "Step 2 of 2" marks the steps. The app then opens on Speak. A returning user who lost a permission sees only the
   permissions step, without the step marker. Layout source: `ux/onboarding-blueprint.md`.

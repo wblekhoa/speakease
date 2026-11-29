@@ -9,6 +9,10 @@ import HandyTextLogo from "../icons/HandyTextLogo";
 import { Button } from "../ui/Button";
 import { useModelStore } from "../../stores/modelStore";
 import { vietnameseResult } from "@/lib/utils/vietnameseModels";
+import { pickModels, type PickKind } from "@/lib/utils/modelPicks";
+
+/** The suggestions labelled on the first-launch model step, in order. */
+const ONBOARDING_PICKS: PickKind[] = ["best", "balanced", "light"];
 
 interface OnboardingProps {
   onModelSelected: () => void;
@@ -44,37 +48,47 @@ const Onboarding: React.FC<OnboardingProps> = ({
   // disk). The catalog arrives rank-sorted, so the first two recommended models
   // are the featured picks; in SpeakEase those are the two best measured on
   // Vietnamese (see vietnameseModels.ts). Everything else hides behind "Show all".
-  const { downloadable, topPicks, otherRecommended, rest } = useMemo(() => {
-    const downloadable = models.filter(
-      (m: ModelInfo) => !m.is_downloaded && !isLegacySource(m),
-    );
-    // SpeakEase: the models measured on Vietnamese lead, best first, and
-    // count as recommended whatever the catalog says.
-    const vietnamese = downloadable
-      .filter((m: ModelInfo) => vietnameseResult(m) !== null)
-      .sort(
-        (a: ModelInfo, b: ModelInfo) =>
-          (vietnameseResult(a)?.wer ?? 0) - (vietnameseResult(b)?.wer ?? 0),
+  const { downloadable, topPicks, pickKinds, otherRecommended, rest } =
+    useMemo(() => {
+      const downloadable = models.filter(
+        (m: ModelInfo) => !m.is_downloaded && !isLegacySource(m),
       );
-    const recommended = [
-      ...vietnamese,
-      ...downloadable.filter(
-        (m: ModelInfo) => m.is_recommended && !vietnamese.includes(m),
-      ),
-    ];
-    // `models` arrives in editorial rank order (the backend sorts by rank_of,
-    // then accuracy), so keep that order here: ranked-but-not-recommended models
-    // surface first, then the unranked tail by accuracy.
-    const rest = downloadable.filter(
-      (m: ModelInfo) => !recommended.includes(m),
-    );
-    return {
-      downloadable,
-      topPicks: recommended.slice(0, 2),
-      otherRecommended: recommended.slice(2),
-      rest,
-    };
-  }, [models]);
+      // SpeakEase: the models measured on Vietnamese lead, best first, and
+      // count as recommended whatever the catalog says.
+      const vietnamese = downloadable
+        .filter((m: ModelInfo) => vietnameseResult(m) !== null)
+        .sort(
+          (a: ModelInfo, b: ModelInfo) =>
+            (vietnameseResult(a)?.wer ?? 0) - (vietnameseResult(b)?.wer ?? 0),
+        );
+      const recommended = [
+        ...vietnamese,
+        ...downloadable.filter(
+          (m: ModelInfo) => m.is_recommended && !vietnamese.includes(m),
+        ),
+      ];
+      // `models` arrives in editorial rank order (the backend sorts by rank_of,
+      // then accuracy), so keep that order here: ranked-but-not-recommended models
+      // surface first, then the unranked tail by accuracy.
+      const rest = downloadable.filter(
+        (m: ModelInfo) => !recommended.includes(m),
+      );
+      // The suggested trio leads: most accurate, balanced, lightest
+      // (measured on Vietnamese, modelPicks.ts). Without picks, the two best.
+      const picked = pickModels(downloadable, "vi").filter((pick) =>
+        ONBOARDING_PICKS.includes(pick.kind),
+      );
+      const topPicks = picked.length
+        ? picked.map((pick) => pick.model)
+        : recommended.slice(0, 2);
+      return {
+        downloadable,
+        topPicks,
+        pickKinds: new Map(picked.map((pick) => [pick.model.id, pick.kind])),
+        otherRecommended: recommended.filter((m) => !topPicks.includes(m)),
+        rest,
+      };
+    }, [models]);
 
   const hasRecommended = topPicks.length > 0 || otherRecommended.length > 0;
   // When nothing recommended remains to download (e.g. all already on disk),
@@ -246,6 +260,15 @@ const Onboarding: React.FC<OnboardingProps> = ({
                   key={model.id}
                   model={model}
                   variant="featured"
+                  pick={(() => {
+                    const kind = pickKinds.get(model.id);
+                    return kind
+                      ? {
+                          label: t(`settings.models.picks.${kind}.label`),
+                          primary: kind === "best",
+                        }
+                      : undefined;
+                  })()}
                   status={getModelStatus(model.id)}
                   disabled={isBusy}
                   onSelect={setPickedModelId}
