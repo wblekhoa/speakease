@@ -512,7 +512,10 @@ function App() {
   } else if (onboardingStep === "accessibility") {
     content = (
       <FirstRunFrame>
-        <AccessibilityOnboarding onComplete={handleAccessibilityComplete} />
+        <AccessibilityOnboarding
+          onComplete={handleAccessibilityComplete}
+          isReturningUser={isReturningUser}
+        />
       </FirstRunFrame>
     );
   } else if (onboardingStep === "model") {

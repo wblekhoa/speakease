@@ -12,9 +12,11 @@ import { commands } from "@/bindings";
 import { useSettingsStore } from "@/stores/settingsStore";
 import HandyTextLogo from "../icons/HandyTextLogo";
 import { Keyboard, Mic, Check, Loader2 } from "lucide-react";
+import { Button } from "../ui/Button";
 
 interface AccessibilityOnboardingProps {
   onComplete: () => void;
+  isReturningUser?: boolean;
   preview?: boolean;
 }
 
@@ -28,6 +30,7 @@ interface PermissionsState {
 
 const AccessibilityOnboarding: React.FC<AccessibilityOnboardingProps> = ({
   onComplete,
+  isReturningUser = false,
   preview = false,
 }) => {
   const { t } = useTranslation();
@@ -297,17 +300,8 @@ const AccessibilityOnboarding: React.FC<AccessibilityOnboardingProps> = ({
       permissions.microphone === "checking") ||
     (isWindows && permissions.microphone === "checking");
 
-  // Still checking platform/initial permissions
-  if (isChecking) {
-    return (
-      <div className="h-screen w-full flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-text/50" />
-      </div>
-    );
-  }
-
   // All permissions granted - show success briefly
-  if (allGranted) {
+  if (!isChecking && allGranted) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center gap-4">
         <div className="p-4 rounded-full bg-emerald-500/20">
@@ -320,11 +314,52 @@ const AccessibilityOnboarding: React.FC<AccessibilityOnboardingProps> = ({
     );
   }
 
+  const rows: {
+    key: string;
+    icon: React.ReactNode;
+    title: string;
+    description: string;
+    status: PermissionStatus;
+    grantLabel: string;
+    onGrant: () => void;
+  }[] = [];
+  if (showMicrophonePermission) {
+    rows.push({
+      key: "microphone",
+      icon: <Mic className="w-5 h-5 text-logo-primary" />,
+      title: t("onboarding.permissions.microphone.title"),
+      description: t("onboarding.permissions.microphone.description"),
+      status: permissions.microphone,
+      grantLabel: isWindows
+        ? t("accessibility.openSettings")
+        : t("onboarding.permissions.grant"),
+      onGrant: handleGrantMicrophone,
+    });
+  }
+  if (showAccessibilityPermission) {
+    rows.push({
+      key: "accessibility",
+      icon: <Keyboard className="w-5 h-5 text-logo-primary" />,
+      title: t("onboarding.permissions.accessibility.title"),
+      description: t("onboarding.permissions.accessibility.description"),
+      status: permissions.accessibility,
+      grantLabel: t("onboarding.permissions.grant"),
+      onGrant: handleGrantAccessibility,
+    });
+  }
+  // Only the first row still needing a grant gets the primary button.
+  const primaryKey = rows.find((row) => row.status !== "granted")?.key;
+
   // Show permissions request screen
   return (
     <div className="h-screen w-full flex flex-col p-6 gap-6 items-center justify-center">
       <div className="flex flex-col items-center gap-2">
         <HandyTextLogo width={200} />
+        {!isReturningUser && (
+          <p className="text-sm text-text/50">
+            {t("onboarding.stepMarker", { current: 1, total: 2 })}
+          </p>
+        )}
       </div>
 
       <div className="max-w-md w-full flex flex-col items-center gap-4">
@@ -337,79 +372,49 @@ const AccessibilityOnboarding: React.FC<AccessibilityOnboardingProps> = ({
           </p>
         </div>
 
-        {/* Microphone Permission Card */}
-        {showMicrophonePermission && (
-          <div className="w-full p-4 rounded-lg bg-white/5 border border-mid-gray/20">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-full bg-logo-primary/20 shrink-0">
-                <Mic className="w-6 h-6 text-logo-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-medium text-text">
-                  {t("onboarding.permissions.microphone.title")}
-                </h3>
-                <p className="text-sm text-text/60 mb-3">
-                  {t("onboarding.permissions.microphone.description")}
-                </p>
-                {permissions.microphone === "granted" ? (
-                  <div className="flex items-center gap-2 text-emerald-400 text-sm">
-                    <Check className="w-4 h-4" />
-                    {t("onboarding.permissions.granted")}
-                  </div>
-                ) : permissions.microphone === "waiting" ? (
-                  <div className="flex items-center gap-2 text-text/50 text-sm">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    {t("onboarding.permissions.waiting")}
-                  </div>
-                ) : (
-                  <button
-                    onClick={handleGrantMicrophone}
-                    className="px-4 py-2 rounded-lg bg-background-ui hover:bg-brand-deep text-white text-sm font-medium transition-colors"
-                  >
-                    {isWindows
-                      ? t("accessibility.openSettings")
-                      : t("onboarding.permissions.grant")}
-                  </button>
-                )}
-              </div>
-            </div>
+        {isChecking ? (
+          <div className="w-full flex items-center justify-center py-8">
+            <Loader2 className="w-8 h-8 animate-spin text-text/50" />
           </div>
-        )}
-
-        {/* Accessibility Permission Card */}
-        {showAccessibilityPermission && (
-          <div className="w-full p-4 rounded-lg bg-white/5 border border-mid-gray/20">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-full bg-logo-primary/20 shrink-0">
-                <Keyboard className="w-6 h-6 text-logo-primary" />
+        ) : (
+          <div className="w-full rounded-lg bg-white/5 border border-mid-gray/20 divide-y divide-mid-gray/20">
+            {rows.map((row) => (
+              <div
+                key={row.key}
+                className={`flex items-center gap-4 p-4 transition-opacity duration-200 motion-reduce:transition-none ${
+                  row.status === "granted" ? "opacity-60" : "opacity-100"
+                }`}
+              >
+                <div className="p-2.5 rounded-full bg-logo-primary/20 shrink-0">
+                  {row.icon}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-medium text-text">{row.title}</h3>
+                  <p className="text-sm text-text/60">{row.description}</p>
+                </div>
+                <div className="shrink-0">
+                  {row.status === "granted" ? (
+                    <div className="flex items-center gap-2 text-emerald-400 text-sm">
+                      <Check className="w-4 h-4" />
+                      {t("onboarding.permissions.granted")}
+                    </div>
+                  ) : row.status === "waiting" ? (
+                    <div className="flex items-center gap-2 text-text/50 text-sm">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {t("onboarding.permissions.waiting")}
+                    </div>
+                  ) : (
+                    <Button
+                      variant={row.key === primaryKey ? "primary" : "secondary"}
+                      className="transition-colors duration-200 motion-reduce:transition-none"
+                      onClick={row.onGrant}
+                    >
+                      {row.grantLabel}
+                    </Button>
+                  )}
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-medium text-text">
-                  {t("onboarding.permissions.accessibility.title")}
-                </h3>
-                <p className="text-sm text-text/60 mb-3">
-                  {t("onboarding.permissions.accessibility.description")}
-                </p>
-                {permissions.accessibility === "granted" ? (
-                  <div className="flex items-center gap-2 text-emerald-400 text-sm">
-                    <Check className="w-4 h-4" />
-                    {t("onboarding.permissions.granted")}
-                  </div>
-                ) : permissions.accessibility === "waiting" ? (
-                  <div className="flex items-center gap-2 text-text/50 text-sm">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    {t("onboarding.permissions.waiting")}
-                  </div>
-                ) : (
-                  <button
-                    onClick={handleGrantAccessibility}
-                    className="px-4 py-2 rounded-lg bg-background-ui hover:bg-brand-deep text-white text-sm font-medium transition-colors"
-                  >
-                    {t("onboarding.permissions.grant")}
-                  </button>
-                )}
-              </div>
-            </div>
+            ))}
           </div>
         )}
       </div>

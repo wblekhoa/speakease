@@ -82,6 +82,7 @@ interface ModelCardProps {
   downloadProgress?: number;
   downloadSpeed?: number; // MB/s
   showRecommended?: boolean;
+  selected?: boolean;
 }
 
 const ModelCard: React.FC<ModelCardProps> = ({
@@ -97,6 +98,7 @@ const ModelCard: React.FC<ModelCardProps> = ({
   downloadProgress,
   downloadSpeed,
   showRecommended = true,
+  selected = false,
 }) => {
   const { t, i18n } = useTranslation();
   const debugMode = useSettingsStore(
@@ -120,10 +122,13 @@ const ModelCard: React.FC<ModelCardProps> = ({
   );
 
   const baseClasses =
-    "flex flex-col rounded-2xl px-4 py-3 gap-2 text-left transition-all duration-200 bg-surface";
+    "flex flex-col rounded-2xl px-4 py-3 gap-2 text-left transition-all duration-200 motion-reduce:transition-none bg-surface";
 
   const getVariantClasses = () => {
     if (status === "active") {
+      return "border-2 border-logo-primary";
+    }
+    if (selected) {
       return "border-2 border-logo-primary";
     }
     if (isFeatured) {
