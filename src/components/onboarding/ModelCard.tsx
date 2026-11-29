@@ -131,8 +131,9 @@ const ModelCard: React.FC<ModelCardProps> = ({
     if (status === "active") {
       return "border-2 border-logo-primary";
     }
-    if (selected) {
-      return "border-2 border-logo-primary";
+    // Onboarding picks one card: a thin edge, accent only on the chosen card.
+    if (selected !== undefined) {
+      return selected ? "border border-logo-primary" : "border border-hairline";
     }
     if (isFeatured) {
       return "border-2 border-logo-primary/40";
