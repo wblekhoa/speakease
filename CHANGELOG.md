@@ -3,6 +3,26 @@
 All notable changes to SpeakEase. SpeakEase is built on Handy; changes that
 come from merging Handy are summarised, not repeated.
 
+## 0.1.4 — 2026-12-14
+
+- **Meetings opens on a list.** The Meetings page now shows your meetings as
+  cards under day headings, like History, with search, an app filter and
+  delete (it asks first, since it removes the recording for good). Click a
+  meeting to open it: Back, three tabs (Notes, Transcript, Ask) and a menu for
+  copy and save. Start sits in a bar at the bottom of the list. A question you
+  were typing on Ask is kept when you switch tabs.
+- **Notes for a meeting recorded without AI.** Its template menu is no longer
+  greyed out, so once AI is available you can pick a template and the notes
+  are written.
+- **Cleaner Vietnamese dictation.** On a Mac without AI, the hesitation sounds
+  "ờ", "ừm" and "à" are dropped; words that can carry meaning are left to the AI
+  step, which reads the sentence. On Auto, a short clip that comes out in a
+  third language (say, Cantonese) is heard again in Vietnamese and English, and
+  the language that worked is remembered. Qwen3-ASR now gets your custom words.
+- **A new first launch**: one list of permissions, and the model step leads
+  with three labelled picks - most accurate, balanced and lightest.
+- **What's New** now shows SpeakEase's own notes after an update.
+
 ## 0.1.3 — 2026-11-12
 
 - **A meeting's text stays on the Mac when you picked the on-device model.**
