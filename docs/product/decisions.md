@@ -349,6 +349,93 @@ repo; each cites its source.
   is shortened to one beat; no extra references were added.
 - **Reversal**: a new entry here.
 
+## 2026-10-30 · Meeting notes: reuse Qwen3.5-4B as the on-device model
+
+- **Context**: the real-recording measurement (entry below) showed `main` already ships `llama-server` and Qwen3.5-4B
+  in the on-device AI catalog, and that Qwen3.5-4B and Qwen3-4B 2507 each won on different recordings.
+- **Owner's answer** (verbatim): "Dùng lại Qwen3.5-4B".
+- **Decision**: meeting notes use Qwen3.5-4B from the existing on-device AI catalog, run by the bundled `llama-server`.
+  This replaces round 4's Qwen3-4B Instruct 2507: no second 4B model and no new dependency.
+- **Not chosen**: add Qwen3-4B 2507 as a catalog entry (best lecture notes, but a second 2.5 GB download to keep).
+- **Consequences**: the interview-style name invention and wrong article numbers seen with Qwen3.5-4B stay a known
+  risk; the `--cache-ram` cap is still to do; the owner's test call is still to be measured.
+- **Reversal**: add Qwen3-4B 2507 to the catalog and point meeting notes at it; no data to migrate.
+
+## 2026-10-30 · Meeting notes: first real-recording measurement (public lectures and interviews)
+
+- **Context**: round 4 asked for a measurement on real recordings before code; the owner said to start with the
+  public lectures ("Đo bài giảng trước"). The owner's own test call is still to come. Three public Vietnamese YouTube
+  recordings, downloaded for the bench only and not stored anywhere in the repo: a 40-min VTV economics panel, a
+  54-min Vietcetera interview with the rapper Low G, and a 65-min Zoom law lecture on contracts. M4 Max, macOS 27.
+- **Speech to text** (`handy --transcribe-file … --json`): Qwen3-ASR 1.7B took 117 / 143 / 184 s (about 21× faster
+  than real time) for 10,318 / 11,635 / 11,631 words; Qwen3-ASR 0.6B took 82 / 103 / 143 s and differs from 1.7B on 9 /
+  16 / 7 % of words. None of the videos has human captions, so this is not a true error rate. Live delay was not
+  measured.
+- **Summaries**: same pipeline for every engine (700-word parts → notes → merged → lecture or interview template, sized
+  for Apple Intelligence's 4096-token window); Qwen models ran in the `llama-server` bundled in SpeakEase.app with the
+  app's flags. Every number and name was checked against the transcript by hand (the transcript spells most numbers
+  as words):
+
+  | Recording       | Apple Intelligence                                                                     | Qwen3-4B Instruct 2507                                                             | Qwen3.5-4B (already on `main`)                                                               |
+  | --------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+  | Economics panel | 416 s; figures right; sections repeated, "review questions" are statements             | 558 s; figures right; clear definitions and real review questions                  | 713 s; most figures, all right                                                               |
+  | Interview       | 318 s; one part refused; only 3 questions kept                                         | 642 s; never names the guest; "verbatim quotes" are paraphrases                    | 528 s; widest coverage (11 questions); invents a person "Hebe Tuyến" from a mis-heard word   |
+  | Law lecture     | 327 s; only the second half; "Article 400 point 4" (said 404); a newspaper never named | 219 s; whole lecture, good examples; "Article 380" (said 385); a "Civil Code 2020" | 311 s; Articles 385/398/402/403 right; Articles 444, 144 and a Commercial Law 389 never said |
+
+- **Memory**: after one long request `llama-server` holds 3.3–3.8 GB (model file mapped in). During a full summary it
+  climbed to 8.8–11.3 GB because `llama-server` keeps a prompt cache in RAM of up to 8 GiB by default
+  (`--cache-ram`), and the app's launch arguments on `main` (`src-tauri/src/local_ai.rs`) do not set it.
+- **Findings**: no engine is clean; each makes one to three number or name errors per hour, and law article numbers
+  are the riskiest. Qwen3-4B 2507 wrote the best lecture and panel notes, Qwen3.5-4B the best interview notes; Apple
+  Intelligence was quick but kept the least. An hour of talk takes 4–12 minutes on the Qwen models, so notes are a
+  background job. `main` already ships `llama-server` and Qwen3.5-4B in the on-device AI catalog
+  (`ai-memory/plans/on-device-ai-model.md`), so Qwen3-4B 2507 would be a second 4B entry, not a new runtime.
+- **Empty-recording pre-check (proposal)**: skip AI and write one line when the transcript has fewer than 20 words
+  after common fillers ("alo", "ừ", "à", "dạ", "vâng", "ok", …) are removed. The short real call (meet tomorrow 9:00,
+  room 3, bring the October report) has 36 such words; the broken-mic call has 14. Not yet checked on a real call.
+- **Still open**: the owner's test call; Qwen3-4B 2507 as a new catalog entry or reuse Qwen3.5-4B; cap `--cache-ram`;
+  the screen-share hiding test with Zoom, Meet and Teams; heat and battery over an hour. Code waits for the owner.
+- **Reversal**: measurement only; nothing in the app changed.
+
+## 2026-10-30 · Meeting notes: on-device model, dictation during a meeting, empty recordings (round 4)
+
+- **Context**: option form round 4 (30/10) on the two items round 3 left open, plus one found while measuring.
+  Measured before the form (MLX 4-bit on an M4 Max, macOS 27; one ~600-word Vietnamese meeting transcript written by
+  the AI with 11 facts to keep: dates, amounts, prices, a rejected and two unsettled proposals, four action items with
+  owner and due date; temperature 0.2; bench and outputs kept outside the repo in the session notes folder
+  `2026-10-30-meeting-notes-ondevice-bench/`):
+
+  | Model                         | Download       | Peak RAM | Facts kept | Time  | Notes                                     |
+  | ----------------------------- | -------------- | -------- | ---------- | ----- | ----------------------------------------- |
+  | Apple Intelligence (baseline) | built in       | -        | 9/11       | 9.1 s | owners written as "em/chị/anh", not names |
+  | Qwen3-4B Instruct 2507        | 2.28 GB        | 3.1 GB   | 10/11      | 8.2 s | every owner and due date right            |
+  | Qwen3.5-4B                    | 3.06 GB        | 3.6 GB   | 10/11      | 7.2 s | rejected price put under decisions        |
+  | Gemma 4 E4B                   | 5.18 GB        | 4.9 GB   | 9/11       | 6.0 s | dropped the rejected proposal             |
+  | Gemma 4 E2B                   | 3.58 GB        | 3.4 GB   | 8/11       | 3.6 s | due date 7/11 written as 7/10             |
+  | Qwen3-1.7B / Qwen3.5-2B       | 0.98 / 1.75 GB | ~2 GB    | 6/11       | 2-3 s | 2B repeated the action list three times   |
+
+  The one fact every model missed (user count) was not asked for by the template. A four-line call ("alo, the mic is
+  broken, call back later") made every model, Apple Intelligence included, invent decisions and action items.
+
+- **Owner's answers** (near-verbatim): model = Qwen3-4B Instruct 2507; runtime = llama.cpp (GGUF); dictation shortcut
+  during a meeting = runs in parallel, and what is dictated stays in the meeting transcript; empty recording = the app
+  checks before calling AI; measure on real recordings with public Vietnamese lectures and interviews, and one test
+  call the owner records; start writing code after the real-recording measurement. Free-text box left empty.
+- **Decided** (owner): the items above. Picking the model approves downloading it on demand and adding llama.cpp as
+  the runtime dependency. **Not chosen**: Qwen3.5-4B, Gemma 4 E4B/E2B, two sizes (1.7B cleanup + 4B summary), no
+  on-device model; MLX, measuring both runtimes first; ignoring or queueing the shortcut, cutting dictation out of the
+  transcript, pausing the meeting recording, asking each time; a second AI pass that checks the first, summary-only for
+  short recordings, accepting invented items; the owner's own meeting recordings, two AI voices acting a meeting;
+  starting code now, after the screen-share test, or later.
+- **Risks raised by the AI and accepted**: the numbers come from MLX on one short written transcript, so llama.cpp and
+  real 30-60 min recordings must be measured again before code; the pre-check may skip a short call that had a real
+  point; running dictation in parallel shares the microphone stream between two pipelines.
+- **Still open**: the pre-check's threshold (set from the real-recording measurement); the screen-share hiding test
+  with Zoom, Meet and Teams.
+- **Consequences**: spec `specs/2026-10-28-meeting-notes.md` closes the on-device model row, settles SE-MEET-001 and
+  adds the pre-check to SE-MEET-009.
+- **Reversal**: a new entry here.
+
 ## 2026-10-29 · Video campaign: video 1 v7, narrator Trâm, app voice Khoav2, one-key on/off
 
 - **Context**: on v5 and v6 the owner said the narration was wordy, not friendly, then choppy; the narrator voice was
@@ -594,6 +681,86 @@ repo; each cites its source.
   waits for the 0.1.2 release; the website needs a download page (website repo, deploy after its checks); videos
   reuse the capture recipes made for the website article, and social posts pass the owner's review step. Round 2:
   audience directions, the voice spoken into the app, the AI-group video format.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Meeting notes: live panel, Meetings page, consent line, templates (round 3)
+
+- **Context**: option form round 3 (29/10), the items round 2 left open, apart from the on-device model.
+- **Owner's answers** (near-verbatim): live panel = the pill opens into a floating panel below it; inside, the
+  transcript is the main part and suggestions slip in as cards; a suggestion first shows as a small card, then folds
+  into the panel; while the screen is shared the panel is hidden from the share and the user still sees it. Meetings
+  page = list on the left, details on the right; the details show the notes in the middle, questions and answers in a
+  side column, and the transcript on its own tab. Consent line = "Đang ghi âm. Nhớ báo cho mọi người biết nhé."
+  Templates - meeting: summary, decisions, proposals not settled, action items; call: 2-3 sentence summary, what was
+  promised or arranged, numbers, addresses, prices and dates mentioned; lecture: outline by topic, concepts and
+  definitions, examples given, review questions; interview: question by question with the answer, notable verbatim
+  quotes, for a candidate strengths and points to ask further, for a customer problems, needs and how they do it
+  today; a file brought in later: AI guesses the kind and uses that kind's template. Free-text box left empty.
+- **Decided** (owner): the items above. **Not chosen**: other panel positions and layouts offered in the form, other
+  wordings of the consent line, other section sets per template.
+- **Risks raised by the AI and accepted**: hiding the panel from screen sharing relies on macOS window-sharing
+  settings, and some capture tools may still show it, so it must be tested with Zoom, Meet and Teams; cards that
+  appear during a meeting can distract; AI may guess a file's kind wrong (the user can switch the template, SE-MEET-010).
+- **Still open**: the small on-device model (size and Vietnamese results to propose); whether a dictation shortcut
+  during a meeting is ignored or queued (SE-MEET-001).
+- **Consequences**: spec `specs/2026-10-28-meeting-notes.md` closes these rows and adds SE-MEET-016…019.
+- **Reversal**: a new entry here.
+
+## 2026-10-28 · Meeting notes: live levels, models, apps, storage (round 2)
+
+- **Context**: option form round 2 (28/10), the details behind round 1's "from simple to advanced".
+- **Owner's answers** (near-verbatim): the first version has all five levels - (1) recording + timer, (2) live
+  transcript the user can scroll back, (3) a "what did I just miss?" button that summarises the last minutes,
+  (4) a summary that updates itself, (5) live suggestions from the meeting's context; the user picks a default level in
+  Settings and changes it from buttons on the pill; suggestion kinds = questions worth asking next, action items as
+  soon as they are given, points not settled or contradicting, explanations of terms and names, reminders of what was
+  said earlier, and suggested answers for the user; offline recognition = fast while the meeting runs, then the
+  accurate model runs again afterwards; Macs without Apple Intelligence = the user's own API key, a small AI model
+  downloaded to run on the Mac, and an invitation to the cloud edition; apps to detect = Zoom, Google Meet in a
+  browser, Microsoft Teams, Zalo, Messenger, FaceTime, Slack, Discord; one note template per kind of session, guessed by
+  AI and changeable; the summary runs by itself when the meeting ends; questions and answers within one meeting;
+  meeting audio kept by the existing History storage setting; export = copy, save as .md, .txt or .docx, and "let the
+  user choose the format when saving".
+- **Decided** (owner): the items above. Picking the downloadable on-device model approves adding its runtime as a new
+  dependency in principle; the exact model and library come back to the owner with size and Vietnamese measurements
+  (as in the live-subtitles round 2 entry). **Not chosen**: a level chosen at every start; "collapsed = level 1,
+  expanded = everything"; transcript only on Macs without Apple Intelligence; streaming-only or accurate-only
+  recognition; one shared template; user-written templates (for now); a summary only on a button; no Q&A, or Q&A across
+  all meetings; deleting audio once notes exist, keeping it forever, never storing it; opening a ready Mail draft.
+- **Risks raised by the AI and accepted**: levels 4-5 run AI continuously (heat, battery, and per-call cost on a paid
+  key); suggestions can be wrong or distracting; suggested answers in an interview can be unfair to the other side;
+  detecting Google Meet in a browser is harder than detecting an app; .docx export may need a new library.
+- **Open for round 3 or the build**: the look of the live panel and the Meetings page; the exact consent line; which
+  templates ship first per kind (meeting, call, lecture, interview, file); the small on-device model to propose.
+- **Consequences**: draft spec `specs/2026-10-28-meeting-notes.md`.
+- **Reversal**: a new entry here.
+
+## 2026-10-28 · Meeting notes: directions (round 1)
+
+- **Context**: after the competitor comparison (`specs/2026-10-28-competitors.md`) the owner found the meeting notes
+  in OpenWhispr and Wispr Flow valuable and asked for SpeakEase's own. Option form round 1 (28/10). The AI said up
+  front that live subtitles round 1 (2026-10-16) had not chosen "app + microphone for meetings" or "AI summary"; this
+  round reopens both for meetings, while live subtitles keep their own scope.
+- **Owner's answers** (near-verbatim): sessions = online meetings (Zoom, Meet, Teams), Zalo/Messenger/phone calls,
+  lectures/classes/seminars, customer or candidate interviews, and recordings brought in later; edition = both, offline
+  first; during the meeting = "from simple to advanced depending on what the user needs: just knowing it is recording,
+  up to summarising the content and live suggestions - e.g. helping the meeting go better, letting the user look back
+  at what was just said, or AI giving suggestions from the meeting's context"; after the meeting = short summary,
+  decisions kept apart from proposals, action items with owner and due date, the full transcript with speakers;
+  speakers = "me" and "others" only; notes live in the existing History and on a new Meetings page; start = by
+  shortcut or menu, and ask when a meeting app is in a call; consent = a one-line reminder to the user when recording
+  starts; notes language = the language spoken; with live subtitles = a separate feature sharing the sound capture.
+- **Decided** (owner): the items above. **Not chosen**: in-person room meetings (mic only); keeping numbers/names/dates
+  as a separate section, notable quotes, a ready follow-up email, open questions; numbered or named speakers and voice
+  memory; Markdown files, Apple Notes, Obsidian/Notion; reading the Mac's Calendar; recording without asking; a
+  confirmation or a ready-made notice for other participants; always-Vietnamese, always-English or bilingual notes;
+  merging with live subtitles or waiting for them to ship.
+- **Risks raised by the AI and accepted**: the offline summary uses Apple Intelligence or a local model and will be
+  weaker than a cloud model; live suggestions run AI continuously; "me / others" comes from two sound tracks (the
+  meeting app vs the microphone), so it fails when everyone shares one microphone.
+- **Consequences**: draft spec to come (`specs/…-meeting-notes.md`); round 2 asks the details: the levels of live help,
+  which apps are detected, the Meetings page, how long audio is kept, export, and the AI path for Macs without Apple
+  Intelligence.
 - **Reversal**: a new entry here.
 
 ## 2026-10-23 · Portfolio showcase page for SpeakEase (website), same frame as ReadEase
