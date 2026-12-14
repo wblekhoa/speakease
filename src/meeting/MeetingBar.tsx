@@ -268,26 +268,35 @@ const MeetingBar: React.FC = () => {
     if (recording) {
       const panelOpen = live?.panel_open ?? false;
       return (
-        <>
+        // One card, as the subtitle panel: the bar is its head row and the
+        // live panel opens inside it.
+        <div className={`mb-card${panelOpen ? " mb-card-open" : ""}`}>
           <div className="mb-bar mb-recording">
             <span className="mb-dot" aria-hidden="true" />
-            <span className="mb-text" role="status">
-              {t("meeting.consent")}
-            </span>
             {/* Outside the live region, so it is not read out every second. */}
             {state.started_at != null && (
               <span className="mb-timer" role="timer">
                 {elapsed(state.started_at, now)}
               </span>
             )}
-            {/* SE-MEET-016: the live panel opens below the pill. */}
+            <span className="mb-text" role="status">
+              {t("meeting.consent")}
+            </span>
+            {/* SE-MEET-016: the live panel opens below the bar. Opened at
+                "recording only" it starts on the transcript, so it never
+                opens on a hint alone. */}
             <button
               type="button"
-              className="mb-no"
+              className="mb-switch"
+              aria-pressed={panelOpen}
               aria-expanded={panelOpen}
-              onClick={() => commands.setMeetingPanel(!panelOpen)}
+              onClick={() => {
+                if (!panelOpen && live?.level === 1)
+                  commands.setMeetingLiveLevel(2);
+                commands.setMeetingPanel(!panelOpen);
+              }}
             >
-              {t(panelOpen ? "meeting.live.hide" : "meeting.live.show")}
+              {t("meeting.live.show")}
             </button>
             <button
               type="button"
@@ -310,7 +319,7 @@ const MeetingBar: React.FC = () => {
             </button>
           </div>
           {panelOpen && live && <MeetingPanel view={live} />}
-        </>
+        </div>
       );
     }
 

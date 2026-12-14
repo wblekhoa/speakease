@@ -73,9 +73,30 @@ const components: Components = {
       {children}
     </ul>
   ),
-  li: ({ children }) => (
-    <li className="pl-1 marker:text-text/50">{children}</li>
-  ),
+  // Meeting notes write action items as `- [ ] task` (no GFM here): show
+  // the box instead of the brackets, as a mark only (nothing to tick).
+  li: ({ children }) => {
+    const parts = React.Children.toArray(children);
+    const first = parts[0];
+    const box =
+      typeof first === "string" ? /^\[( |x|X)\]\s+/.exec(first) : null;
+    if (!box) return <li className="pl-1 marker:text-text/50">{children}</li>;
+    const done = box[1] !== " ";
+    return (
+      <li className="flex list-none items-start gap-2 -ms-5">
+        <span
+          aria-hidden="true"
+          className={`mt-[0.3em] inline-block size-3.5 shrink-0 rounded-[4px] border ${
+            done ? "border-logo-primary bg-logo-primary" : "border-mid-gray/50"
+          }`}
+        />
+        <span>
+          {(first as string).slice(box[0].length)}
+          {parts.slice(1)}
+        </span>
+      </li>
+    );
+  },
   ol: ({ children }) => (
     <ol className="list-decimal space-y-1 ps-5 text-sm leading-relaxed text-text/80">
       {children}

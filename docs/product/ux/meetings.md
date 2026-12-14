@@ -87,14 +87,15 @@ relations:
   call starts"), on by default (SE-MEET-023). Off, no call asks and a question already on the bar closes within a few
   seconds; the shortcut, the tray item and the Meetings page's Start still record. Turning it back on during a call
   does not ask about that call; the next call is asked about.
-- **Meeting bar**: a pill (520 x 44) at the top centre of the screen that never takes focus from the call: a pulsing
-  red dot, "Đang ghi âm. Nhớ báo cho mọi người biết nhé." (EN "Recording. Remember to tell everyone."), a timer,
-  **Trợ giúp**, **Stop** and a fold button (^, "Thu nhỏ" / "Make smaller") that turns it into a chip with the dot and
-  the time; the chip's button (˅, "Mở rộng" / "Make larger") opens it again. Each meeting starts on the full bar. Any
-  empty spot of the bar, the chip or the panel drags it anywhere, as the subtitle panel; the spot is remembered on this
-  Mac (SE-MEET-030). It asks macOS to keep it out of screen sharing (untested).
-- **Live help** (panel under the bar): **Trợ giúp** (Help) on the pill opens a panel below it, **Ẩn** (Hide) closes
-  it. The panel is as wide as the bar and 420 high; it moves with the bar. The summary card's title folds
+- **Meeting bar**: one card (520 wide) at the top centre of the screen that never takes focus from the call, styled
+  as the subtitle panel (owner 14/12): a pulsing red dot and the time, the consent line in small muted text "Đang ghi
+  âm · Nhớ báo mọi người" (EN "Recording · Tell everyone"), **Trợ giúp** as a switch (pink while the panel is open),
+  **Dừng** in the app's pink, and a fold button (^, "Thu nhỏ" / "Make smaller") that turns it into a chip with the dot
+  and the time; the chip's button (˅, "Mở rộng" / "Make larger") opens it again. Each meeting starts on the full bar.
+  Any empty spot of the bar, the chip or the panel drags it anywhere, as the subtitle panel; the spot is remembered on
+  this Mac (SE-MEET-030). It asks macOS to keep it out of screen sharing (untested).
+- **Live help** (panel under the bar): **Trợ giúp** (Help) on the bar opens the panel inside the same card and closes
+  it; opened while the level is Chỉ ghi âm it moves to Lời nói, so it never opens on a hint alone. The panel is as wide as the bar and 420 high; it moves with the bar. The summary card's title folds
   it away (remembered), and the "Tôi vừa bỏ lỡ gì?" answer has a × to close it, so the transcript gets the room back.
   Its top row picks the level for this meeting: Chỉ ghi âm (recording only), Lời nói (live transcript, "Tôi" / "Người
   khác", newest line in view; no labels for a microphone-only meeting), Bỏ lỡ gì ("Tôi vừa bỏ lỡ gì?" answers from the last 5 minutes), Tóm tắt (a summary after

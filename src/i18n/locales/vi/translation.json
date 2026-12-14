@@ -1149,7 +1149,7 @@
     }
   },
   "meeting": {
-    "consent": "Đang ghi âm. Nhớ báo cho mọi người biết nhé.",
+    "consent": "Đang ghi âm · Nhớ báo mọi người",
     "transcribing": "Đang chép lời cuộc họp…",
     "notes": "Đang viết ghi chú…",
     "stop": "Dừng",
