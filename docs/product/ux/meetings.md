@@ -100,7 +100,8 @@ relations:
   khác", newest line in view; no labels for a microphone-only meeting), Bỏ lỡ gì ("Tôi vừa bỏ lỡ gì?" answers from the last 5 minutes), Tóm tắt (a summary after
   the first lines, updated every 2 minutes), Gợi ý (cards: a question to ask, an action item, still open, a term or
   name, said earlier, a possible answer; a new card shows alone at the top for 4 s, then in the list). Cards are only
-  shown, never copied or sent. With no AI, levels 3-5 say why from the start, "Tôi vừa bỏ lỡ gì?" is greyed out, no
+  shown, never copied or sent. Answers, the summary and cards are written in the app's language (Vietnamese
+  by default), whatever language the meeting is in (SE-MEET-031). With no AI, levels 3-5 say why from the start, "Tôi vừa bỏ lỡ gì?" is greyed out, no
   summary is promised, and the transcript still runs. A long summary scrolls inside its own card. The level a meeting starts at is set
   on Recording ("Trợ giúp trực tiếp khi bắt đầu", Chỉ ghi âm by default). The consent line may take two lines so it is
   never cut. After Stop the panel closes and the saved transcript is recognised again from the whole recording.
