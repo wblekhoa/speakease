@@ -3,6 +3,20 @@
 All notable changes to SpeakEase. SpeakEase is built on Handy; changes that
 come from merging Handy are summarised, not repeated.
 
+## 0.1.5 — 2026-12-14
+
+- **A smaller meeting bar you can move.** While a meeting records, the bar and
+  its help panel are one card in the style of the subtitle panel: the timer
+  first, a short "Recording · Tell everyone" line, Help as a switch and Stop
+  in pink. Drag it anywhere (the spot is remembered), or fold it into a
+  dot-and-timer chip. The summary card folds to its title, and the catch-up
+  answer can be closed.
+- **Live help answers in Vietnamese** (or English, if that is the app's
+  language), and the running summary carries the start of a long meeting
+  forward instead of losing it. Suggestions no longer repeat.
+- **BETA** now sits beside the page name for Meetings and Live subtitles.
+- Action items in meeting notes show as boxes.
+
 ## 0.1.4 — 2026-12-14
 
 - **Meetings opens on a list.** The Meetings page now shows your meetings as
