@@ -589,9 +589,18 @@ function handle(cmd: string, args: Json): unknown {
     // `?meeting=recording&level=1-5&panel` previews the live panel.
     case "meeting_live":
       return mockLive();
+    // The preview's panel opens and closes as the app's does.
+    case "set_meeting_panel": {
+      const url = new URL(location.href);
+      if (args.open) url.searchParams.set("panel", "");
+      else url.searchParams.delete("panel");
+      window.history.replaceState(null, "", url);
+      void emit("meeting-live", mockLive());
+      return null;
+    }
     case "set_meeting_live_level":
-    case "set_meeting_panel":
     case "change_meeting_live_level_setting":
+    case "fit_meeting_bar":
       return null;
     case "meeting_catch_up":
       return new Promise((r) => setTimeout(r, 800)).then(

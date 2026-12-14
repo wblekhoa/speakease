@@ -75,6 +75,15 @@ pub fn set_meeting_panel(app: AppHandle, open: bool) {
     crate::meeting_live::session::set_panel(&app, open);
 }
 
+// SE-MEET-030
+/// The meeting bar's page fits its window to what it shows (the small
+/// chip, the bar, or the bar with its panel), keeping the top centre.
+#[tauri::command]
+#[specta::specta]
+pub fn fit_meeting_bar(app: AppHandle, width: f64, height: f64) {
+    crate::meeting_window::fit(&app, width, height);
+}
+
 // SE-MEET-005 level 3
 /// "What did I miss?": the last minutes of the meeting, briefly. Errors:
 /// "empty: …" or "no_ai:<reason>".

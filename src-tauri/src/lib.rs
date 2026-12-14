@@ -984,6 +984,7 @@ pub fn run(cli_args: CliArgs) {
             commands::meetings::meeting_live,
             commands::meetings::set_meeting_live_level,
             commands::meetings::set_meeting_panel,
+            commands::meetings::fit_meeting_bar,
             commands::meetings::meeting_catch_up,
             commands::meetings::change_meeting_live_level_setting,
             commands::meetings::change_meeting_ask_on_call_setting,

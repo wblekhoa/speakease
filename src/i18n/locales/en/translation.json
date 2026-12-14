@@ -1154,6 +1154,8 @@
     "notes": "Writing the notes…",
     "stop": "Stop",
     "close": "Close",
+    "minimize": "Make smaller",
+    "expand": "Make larger",
     "start": {
       "button": "Start recording",
       "chooseSource": "Choose the sound source",
