@@ -1154,6 +1154,8 @@
     "notes": "Đang viết ghi chú…",
     "stop": "Dừng",
     "close": "Đóng",
+    "minimize": "Thu nhỏ",
+    "expand": "Mở rộng",
     "start": {
       "button": "Bắt đầu ghi",
       "chooseSource": "Chọn nguồn âm thanh",

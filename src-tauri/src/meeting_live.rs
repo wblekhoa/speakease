@@ -506,15 +506,14 @@ pub mod session {
     // SE-MEET-016
     /// Opens or closes the panel under the pill.
     pub fn set_panel(app: &AppHandle, open: bool) {
+        // The page fits the window to the panel (SE-MEET-030).
         update(app, current(), |view| view.panel_open = open);
-        crate::meeting_window::set_panel(app, open);
     }
 
     /// The meeting stopped: live work ends and the panel closes; the
     /// accurate transcript comes from the whole recording.
     pub fn end(app: &AppHandle) {
         MEETING.fetch_add(1, Ordering::SeqCst);
-        crate::meeting_window::set_panel(app, false);
         if let Ok(mut v) = VIEW.lock() {
             *v = None;
         }

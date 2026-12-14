@@ -4,7 +4,7 @@ type: ux
 product: speakease
 title: "SpeakEase — Meeting notes (UX)"
 status: active
-updated: 2026-11-12
+updated: 2026-12-14
 summary: "Beta open to every Mac on macOS 14.2+: a Start button in the Meetings page's bottom bar, a shortcut or the tray records the meeting app and the microphone, a bar at the top of the screen shows the consent line, a timer and Stop, and the meeting lands in History and in the Meetings list, where opening it shows its notes, transcript and questions."
 tags: [area/ai, area/audio, area/capture, surface/macos, stack/react]
 relations:
@@ -87,11 +87,16 @@ relations:
   call starts"), on by default (SE-MEET-023). Off, no call asks and a question already on the bar closes within a few
   seconds; the shortcut, the tray item and the Meetings page's Start still record. Turning it back on during a call
   does not ask about that call; the next call is asked about.
-- **Meeting bar**: a pill at the top centre of the screen that never takes focus from the call: a pulsing red dot,
-  "Đang ghi âm. Nhớ báo cho mọi người biết nhé." (EN "Recording. Remember to tell everyone."), a timer and **Stop**.
-  It asks macOS to keep it out of screen sharing (untested).
+- **Meeting bar**: a pill (520 x 44) at the top centre of the screen that never takes focus from the call: a pulsing
+  red dot, "Đang ghi âm. Nhớ báo cho mọi người biết nhé." (EN "Recording. Remember to tell everyone."), a timer,
+  **Trợ giúp**, **Stop** and a fold button (^, "Thu nhỏ" / "Make smaller") that turns it into a chip with the dot and
+  the time; the chip's button (˅, "Mở rộng" / "Make larger") opens it again. Each meeting starts on the full bar. Any
+  empty spot of the bar, the chip or the panel drags it anywhere, as the subtitle panel; the spot is remembered on this
+  Mac (SE-MEET-030). It asks macOS to keep it out of screen sharing (untested).
 - **Live help** (panel under the bar): **Trợ giúp** (Help) on the pill opens a panel below it, **Ẩn** (Hide) closes
-  it. Its top row picks the level for this meeting: Chỉ ghi âm (recording only), Lời nói (live transcript, "Tôi" / "Người
+  it. The panel is as wide as the bar and 420 high; it moves with the bar. The summary card's title folds
+  it away (remembered), and the "Tôi vừa bỏ lỡ gì?" answer has a × to close it, so the transcript gets the room back.
+  Its top row picks the level for this meeting: Chỉ ghi âm (recording only), Lời nói (live transcript, "Tôi" / "Người
   khác", newest line in view; no labels for a microphone-only meeting), Bỏ lỡ gì ("Tôi vừa bỏ lỡ gì?" answers from the last 5 minutes), Tóm tắt (a summary after
   the first lines, updated every 2 minutes), Gợi ý (cards: a question to ask, an action item, still open, a term or
   name, said earlier, a possible answer; a new card shows alone at the top for 4 s, then in the list). Cards are only
