@@ -18,60 +18,63 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 
 ## Quy ước chung
 
-- **Ba lớp tiếng**: *Lời dẫn* = giọng AI thứ nhất, chỉ dẫn chuyện, không bao giờ nói vào app. *Giọng nói vào app* =
-  giọng AI thứ hai, khác hẳn giọng dẫn, đọc sẵn từng câu rồi phát vào micro mà SpeakEase đang nghe; owner không phải
+- **Ba lớp tiếng**: *Lời dẫn* = giọng AI thứ nhất (video 1: Trâm, giọng nữ; owner đổi 29/10, trước đó là giọng nam), chỉ dẫn chuyện, không bao giờ nói vào app. *Giọng nói vào app* =
+  giọng AI thứ hai (video 1: Khoav2, giọng nam; owner đổi 29/10, trước đó là giọng nữ), khác hẳn giọng dẫn, đọc sẵn từng câu rồi phát vào micro mà SpeakEase đang nghe; owner không phải
   thu âm. *Chữ trên màn hình* = phụ đề in cứng (đa số người xem tắt tiếng).
 - **Phát giọng vào app**: chọn một trong hai cách, thử trước khi quay. (a) Loa phát gần micro của Mac, phòng yên
   tĩnh: không cài thêm gì, nhưng tiếng có thể kém đi. (b) Một thiết bị âm thanh ảo (ví dụ BlackHole) chọn làm micro
   trong SpeakEase: sạch nhất, nhưng là phần mềm mới phải cài, cần owner duyệt.
 - **Nói rõ là giọng AI**: giọng AI đọc rõ hơn người thật nên kết quả có thể đẹp hơn khi dùng hằng ngày; mỗi video có
-  nhãn nhỏ "Giọng đọc AI" ở góc trong lúc giọng thứ hai đang nói.
-- **Quay app thật**: bản 0.1.2 đã cài, giao diện tiếng Anh, quay màn hình Mac thật. Không dùng dữ liệu giả của bản
+  nhãn nhỏ "Giọng đọc AI" ở góc trong lúc giọng thứ hai đang nói (video 1 không có nhãn: owner chốt 31/10).
+- **Quay app thật**: video 1 quay trên bản 0.1.1 đang cài (owner chốt 29/10), các video sau dùng bản mới nhất; giao diện tiếng Anh, quay màn hình Mac thật. Không dùng dữ liệu giả của bản
   xem trước (`mockTauri`) như bài website, vì chữ trên màn hình phải là kết quả thật. Bộ công cụ quay đã dùng
   cho bài website vẫn dùng được cho khung máy, phóng to và con trỏ.
 - **Số liệu thật**: mọi con số (giây, phút, tỉ lệ) lấy từ lần quay. Chỗ ghi `[đo khi quay]` điền số thật; nếu số
   khác câu mở đầu thì sửa câu mở đầu, không sửa số.
 - **Chữ app ra có thể khác câu mẫu dưới đây.** Giữ đúng chữ app ra. Nếu sai nhiều, nói lại cả câu, không cắt ghép.
 - **Mở đầu** (0–2 s): câu mở đầu to giữa màn hình + nhãn nhỏ "Cho Mac chip M".
-- **Kết** (3 s, chung mọi video): logo SpeakEase, câu chốt *"Việc gì từ giọng nói ra chữ — SpeakEase lo. Miễn phí,
-  ngay trên Mac."* (chờ owner chốt câu), đường dẫn trang tải (chờ publishing làm trang).
+- **Kết** (3 s, chung mọi video): logo SpeakEase, câu chốt *"Gõ ít đi, nói nhiều hơn. SpeakEase, miễn phí cho Mac."*
+  (owner chốt 29/10), đường dẫn trang tải (chờ publishing làm trang).
 - **Dòng nhỏ AI**: video có AI sửa câu hoặc dịch thêm dòng "AI sửa câu / dịch: cần Apple Intelligence hoặc khoá API
   của bạn".
 - **Cảnh**: chỉ việc cá nhân (nhắn tin, ghi chú, học, du lịch, gia đình). App khác trên màn hình: Notes, Messages
   hoặc một cửa sổ chat trung tính không logo hãng.
 - Khung: ngang 16:9 làm trước cho cả 1–8 và G; bản dọc 9:16 cho TikTok, Reels cắt lại từ bản ngang sau.
 
-## Video 1 — 3 lượt chat với AI: gõ Telex hay nói? (tuần 1, ~47 s)
+## Video 1 — Ý nghĩ chạy nhanh hơn ngón tay (tuần 1, ~57 s, lời v7, hình hướng A, đang ở dạng wireframe)
 
-| Thời điểm | Hình | Lời dẫn (AI) | Chữ trên màn hình |
-| --- | --- | --- | --- |
-| 0–2 s | Câu mở đầu | — | "3 lượt chat với AI: gõ Telex hay nói?" · Cho Mac chip M |
-| 2–5 s | Chia đôi: hai cửa sổ chat AI giống nhau, không logo hãng; mỗi bên bộ đếm "0/3" và đồng hồ | "Ba lượt hỏi AI để cải tiến app mình đang chạy thử. Bên trái gõ Telex, bên phải chỉ nói." | Gõ Telex · Nói |
-| 5–12 s | Cận cảnh ô nhập bên phải: bấm vào ô, con trỏ nhấp nháy; giữ ⌥ Space, thanh ghi âm hiện trong lúc nói; thả ra, cả câu hiện thẳng trong ô, con trỏ ở cuối; Enter gửi | "Bấm vào ô chat, giữ phím, nói. Thả ra là chữ nằm ngay trong ô." | Chữ vào đúng ô đang có con trỏ |
-| 12–16 s | Thu về chia đôi. Phải: lượt 1 đã gửi, AI trả lời. Trái: vẫn gõ dòng đầu | — | Bộ đếm 1/3 bên phải |
-| 16–34 s | Lượt 2 và 3 nối tiếp ở bên phải; trái mãi mới gửi xong lượt 1 | "Nói xong là hỏi tiếp, không phải dừng lại gõ." | Bộ đếm 3/3 bên phải |
-| 34–42 s | Dừng hai bên, phóng to số lượt và tổng thời gian nhập | "Gõ xong một lượt, nói đã xong ba." (đổi theo kết quả thật) | Gõ: [x] lượt, [đo khi quay] s nhập · Nói: 3 lượt, [đo khi quay] s nhập |
-| 42–47 s | Kết | "Giữ phím, nói, thả ra. Chữ vào đúng chỗ con trỏ." | Câu chốt + link |
+Chốt 29/10 (owner): so với gõ phím thông thường; người làm tự kể "mình làm luôn một tính năng"; lời liền mạch, thân
+thiện. Giọng dẫn Trâm (ElevenLabs, giọng nữ miền Nam); giọng nói vào app Khoav2. App bật/tắt bằng một phím: bấm để nghe,
+bấm lần nữa để dừng. Nguồn kịch bản: `script-v7.script.md` cạnh video (ngoài repo này). Hình hướng A: chữ trên sương hồng
+→ logo nở → desktop Mac hình nền dịu, cửa sổ chat dữ liệu thật → cảnh tối cho số liệu → sương hồng để kết.
 
-- **Giọng nói vào app**, lượt 1: "App ghi chi tiêu của mình đang có bản chạy thử, khoảng ba trăm người dùng. Nhiều người phản
-  hồi là bước chụp hoá đơn hay đọc sai tổng tiền. Gợi ý giúp mình ba cách sửa nhanh trong tuần này."
-- **Giọng nói vào app**, lượt 2: "Cách cho sửa tổng tiền ngay sau khi chụp nghe ổn đó. Viết giúp mình mô tả tính năng này cho bản
-  cập nhật tới, ngắn gọn, có tiêu chí hoàn thành."
-- **Giọng nói vào app**, lượt 3: "Ok. Giờ viết giúp mình ghi chú phát hành cho bản này, giọng thân thiện, dưới năm mươi chữ."
-- **Mạch ba lượt**: phản hồi của người dùng → mô tả tính năng → ghi chú phát hành, như một vòng cải tiến app đang
-  chạy, không phải làm từ đầu. Lượt 2 nhắc lại đúng cách AI đã gợi ý ở lượt 1.
-- **Cảnh con trỏ**: không cắt giữa lúc thả phím và lúc chữ hiện, để người xem thấy chữ là thật, không dựng.
-- **Luật đồng hồ**: chỉ chạy khi đang nhập, dừng trong lúc AI trả lời; hai bên dùng cùng một AI, nên chỉ so tốc độ
-  nhập. Bên gõ gõ đúng ba câu như bên nói.
-- **Câu trả lời của AI**: câu thật, thu nhỏ và mờ hơn để mắt người xem ở trên câu hỏi. Lượt 2 và 3 nối tiếp câu
-  trả lời trước, nên lúc quay sửa lời cho khớp với câu AI thật trả lời.
-- **Thử trước khi quay**: nói thử ba lượt một lần với mô hình sẽ dùng; nếu chữ "app" hay "hoá đơn" bị nghe sai, thêm
-  vào Từ riêng.
-- **Cài đặt khi quay**: AI sửa câu tắt (video này chỉ khoe nói thay gõ; phần sửa câu để video 2).
-- **Caption**: "Hỏi AI ba lượt liền để cải tiến app mình đang chạy thử: gõ Telex hay nói? Mình bấm giờ thử. SpeakEase:
-  nói tiếng Việt ra chữ, miễn phí, nhận dạng ngay trên Mac."
+| Cảnh | Hình | Lời dẫn (Trâm) |
+| --- | --- | --- |
+| Nêu vấn đề | Chữ từng từ; thẻ ý tưởng bay; thẻ gõ tay chậm | "Bạn có hay chat với AI cả ngày không? Mình thì có, mà ý tưởng cứ chạy vèo vèo trong đầu, còn tay gõ thì lạch cạch mãi chưa xong." |
+| Sản phẩm | Khựng, zoom-nhoè; "tính năng nhỏ"; logo nở, nhãn "cho Mac", "chạy ngay trên máy", "Nói là ra chữ." | "Thế nên mình làm luôn một tính năng nhỏ trong SpeakEase, ứng dụng cho Mac chạy ngay trên máy: nói là ra chữ." |
+| Bấm để nói | Desktop; phím ⌥ Space bấm một lần, "Đang nghe…" | "Bấm một cái, rồi cứ thế mà nói." |
+| Lượt 1 (Khoav2) | Sóng âm theo giọng thật, thanh Recording | (giọng nói vào app) |
+| Bấm để dừng | Bấm lần nữa, chữ vào ô chat | "Nói xong thì bấm thêm cái nữa, là chữ nằm ngay trong ô chat, có dấu, có cả chấm phẩy luôn." |
+| Hỏi tiếp | AI trả lời thật; lượt 2, 3 tua nhanh ×3 (có nhãn) | "AI trả lời xong thì mình nói tiếp, thêm lượt nữa cũng vẫn nói, chẳng phải gõ chữ nào." |
+| Số liệu (nền tối) | Hai thẻ chạy lại 25,2 s: nói 3/3, gõ tay 64% câu đầu | "Tính ra ba lượt hỏi chỉ mất hai mươi lăm giây, trong khi cũng chừng đó thời gian, gõ tay mới được hơn nửa câu đầu." |
+| Kết | "Gõ ít đi, nói nhiều hơn." + logo, "Miễn phí cho Mac" | "Vậy nên, gõ ít đi, nói nhiều hơn nhé. SpeakEase, miễn phí cho Mac." |
+
+- **Hình nền desktop**: vẽ bằng SVG trong video (phong cảnh đồi, trời hồng nhạt). Higgsfield web chưa đăng nhập trong
+  trình duyệt của app nên chưa tạo ảnh; có thể thay khi owner đăng nhập.
+- **Giọng nói vào app** (Khoav2), lượt 1: "Bạn ơi, app ghi chi tiêu của mình đang chạy thử, hay bị đọc sai tổng tiền khi chụp hoá đơn. Gợi ý giúp mình ba cách sửa nhanh nhé."
+- Lượt 2: "Cách cho sửa tổng tiền ngay sau khi chụp nghe ổn đó. Bạn viết giúp mình mô tả tính năng này nhé, ngắn thôi."
+- Lượt 3: "Ok, giờ viết giúp mình ghi chú phát hành cho bản này nhé, kiểu thân thiện thôi." ("giọng" bị nghe thành "Dòng" hai lần nên đổi chữ; kết quả không bao giờ bị sửa lúc dựng).
+- **Số thật của bản này** (Khoav2): ba lượt nhập hết 25,2 s (9,9 + 8,2 + 7,1); gõ phím 40 từ/phút trong 25,2 s được 83 ký tự = khoảng 64% câu đầu. Owner 29/10: không đo thêm nữa.
+- **Chữ trên màn hình**: chữ SpeakEase nghe ra, thời gian đo, câu trả lời AI thật (rút gọn khi hiển thị); chỉ khung cửa sổ là dựng. Nhãn "Giọng đọc AI" khi giọng nữ nói; nhãn "Tua nhanh ×3" khi tua.
+- **Cài đặt khi thu**: SpeakEase 0.1.1, micro đi qua JoyCast, AI sửa câu tắt.
+- **Chưa có**: nhạc nền (chưa có nguồn rõ), bản dọc 9:16, link trang tải ở khung cuối.
+- **Caption**: "Chat với AI cả ngày mà gõ tay không theo kịp ý nghĩ? Mình thử nói thay gõ. SpeakEase: nói tiếng Việt ra chữ, miễn phí, nhận dạng ngay trên Mac."
 
 ## Video 2 — Đọc chính tả của Mac so với SpeakEase (tuần 1, ~40 s)
+
+> Thay ngày 2026-11-12 (owner, vòng 5): video 2 thành "prompt dài cho AI chat, gõ tay so với nói", khoảng 30 s,
+> bản ngang trước. Kịch bản mới: media-forge `projects/speakease/campaign/v2/source/beat-sheet.md`. Bảng dưới giữ làm
+> lịch sử. Video 3 bên dưới trùng hướng này; chọn lại video 3 sau tuần 2 theo số liệu.
 
 | Thời điểm | Hình | Lời dẫn (AI) | Chữ trên màn hình |
 | --- | --- | --- | --- |
@@ -199,8 +202,8 @@ Kế hoạch đã duyệt: `2026-10-29-video-campaign.md`. Kịch bản viết b
 
 ## Việc owner cần làm khi quay
 
-1. Phát hành 0.1.2, cài bản đó, chuyển giao diện sang tiếng Anh.
-2. Chọn giọng AI thứ hai và cách phát vào app; tạo sẵn file tiếng cho các câu ở mục *Giọng nói vào app*; giữ đúng
+1. Video 2–8: phát hành bản mới nhất, cài, chuyển giao diện sang tiếng Anh (video 1 dùng 0.1.1).
+2. Chọn một giọng nữ dễ nghe cho giọng thứ hai và cách phát vào app; tạo sẵn file tiếng cho các câu ở mục *Giọng nói vào app*; giữ đúng
    chữ app ra.
-3. Chốt câu chốt và hai câu mở đầu đã sửa (video 1, 5).
+3. Chốt hai câu mở đầu đã sửa (video 1, 5).
 4. Chuẩn bị file video của chính mình cho video 6.

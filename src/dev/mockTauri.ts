@@ -145,6 +145,10 @@ const settings: Json = structuredClone(settingsFixture) as Json;
 let dictating = false;
 const models = structuredClone(modelsFixture) as Json[];
 
+// `?showcase=en|vi` sets the interface language for showcase captures (website, 23/10); speech stays Vietnamese.
+const showcaseLang = new URLSearchParams(location.search).get("showcase");
+if (showcaseLang === "en" || showcaseLang === "vi") settings.app_language = showcaseLang;
+
 // `?onboarding` previews first run: nothing downloaded, onboarding not done.
 if (new URLSearchParams(location.search).has("onboarding")) {
   settings.onboarding_completed = false;
@@ -297,7 +301,8 @@ function handle(cmd: string, args: Json): unknown {
     case "is_update_checks_locked":
     case "is_recording":
     case "is_laptop":
-      return cmd === "is_update_checks_locked";
+      // Showcase captures show the released footer, not the dev "Update Checking Disabled".
+      return cmd === "is_update_checks_locked" && !showcaseLang;
     case "get_secure_input_status":
       return { active: false };
     case "get_app_dir_path":
@@ -313,7 +318,7 @@ function handle(cmd: string, args: Json): unknown {
     case "fetch_post_process_models":
       return [];
     case "plugin:app|version":
-      return "0.1.0";
+      return "0.1.1";
     case "plugin:app|name":
       return "SpeakEase";
     case "plugin:autostart|is_enabled":
