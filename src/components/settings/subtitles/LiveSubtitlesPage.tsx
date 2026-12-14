@@ -174,9 +174,6 @@ export const LiveSubtitlesPage: React.FC = () => {
                   })
                 : t("speak.subtitles.title")}
             </h2>
-            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-logo-primary/15 text-logo-primary">
-              {t("speak.subtitles.beta")}
-            </span>
             <InfoTip>
               <ul className="space-y-2.5">
                 {(

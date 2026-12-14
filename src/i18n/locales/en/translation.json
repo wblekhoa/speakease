@@ -1149,7 +1149,7 @@
     }
   },
   "meeting": {
-    "consent": "Recording. Remember to tell everyone.",
+    "consent": "Recording · Tell everyone",
     "transcribing": "Transcribing the meeting…",
     "notes": "Writing the notes…",
     "stop": "Stop",

@@ -51,6 +51,8 @@ interface SectionConfig {
   enabled: (settings: any, canTapApps: boolean) => boolean;
   /** Sections under the "Settings" caption; the rest are for using the app. */
   settings?: boolean;
+  /** A beta: the toolbar marks it beside the page's name. */
+  beta?: boolean;
 }
 
 // SpeakEase's sections. Speak, Files, Live subtitles and Meetings (betas) and
@@ -76,6 +78,7 @@ export const SECTIONS_CONFIG = {
     icon: TranslateIcon,
     component: LiveSubtitlesPage,
     enabled: (settings) => settings?.experimental_enabled ?? false,
+    beta: true,
   },
   // Meeting notes (beta): recorded meetings and their notes. Open to every
   // Mac that can hear an app, Experimental or not (SE-MEET-022).
@@ -84,6 +87,7 @@ export const SECTIONS_CONFIG = {
     icon: PeopleIcon,
     component: MeetingsPage,
     enabled: (_settings, canTapApps) => canTapApps,
+    beta: true,
   },
   history: {
     labelKey: "sidebar.history",

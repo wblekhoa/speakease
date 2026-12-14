@@ -553,6 +553,15 @@ function App() {
             >
               {t(SECTIONS_CONFIG[currentSection].labelKey)}
             </h1>
+            {/* One place for the beta mark, on every beta page. */}
+            {"beta" in SECTIONS_CONFIG[currentSection] && (
+              <span
+                data-tauri-drag-region
+                className="ms-2 px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-logo-primary/15 text-logo-primary"
+              >
+                {t("speak.subtitles.beta")}
+              </span>
+            )}
           </header>
           <div ref={settingsScrollRef} className="flex-1 overflow-y-auto">
             {/* At least as tall as the scroller, so a page can pin its

@@ -65,6 +65,12 @@ body {
 .mb-timer {
   flex: none;
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* The consent line steps back beside the time and the actions. */
+.mb-recording .mb-text {
+  font-size: 12px;
   color: var(--color-mid-gray);
 }
 
@@ -92,11 +98,12 @@ body {
   outline-offset: 2px;
 }
 
+/* The app's main action colour, as Start on the Meetings page. */
 .mb-stop {
   padding: 0 12px;
   font-weight: 600;
-  color: var(--color-background);
-  background: var(--color-text);
+  color: white;
+  background: var(--color-logo-primary);
 }
 
 .mb-stop:hover {
@@ -135,6 +142,66 @@ body {
   background: var(--color-glass-hover);
 }
 
+/* Help: a switch, as the subtitle panel's (pink while on). */
+.mb-switch {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-mid-gray);
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.mb-switch:hover {
+  color: var(--color-text);
+}
+
+.mb-switch[aria-pressed="true"] {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-logo-primary) 22%, transparent);
+}
+
+.mb-switch:focus-visible {
+  outline: 2px solid var(--color-logo-primary);
+  outline-offset: 2px;
+}
+
+/* While recording: one card, the bar as its head and the panel inside. */
+.mb-card {
+  box-sizing: border-box;
+  width: 520px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  border: 1px solid var(--color-hairline);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.mb-card-open {
+  border-radius: 18px;
+}
+
+.mb-card > .mb-bar {
+  width: 100%;
+  border: none;
+  background: transparent;
+}
+
+.mb-card > .mp-panel {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: transparent;
+}
+
 /* SE-MEET-030: the bar folded to the dot and the time. */
 .mb-chip {
   width: auto;
@@ -156,7 +223,7 @@ body {
 }
 
 /* The consent line is never cut: it may take two lines beside the
-   timer, Help and Stop. */
+   timer, Help and Stop (it fits one in both languages). */
 .mb-recording .mb-text {
   white-space: normal;
   line-height: 1.3;
@@ -258,7 +325,7 @@ body {
 .mp-level[aria-checked="true"] {
   color: var(--color-text);
   font-weight: 600;
-  background: var(--color-glass-chosen);
+  background: color-mix(in srgb, var(--color-logo-primary) 22%, transparent);
 }
 
 .mp-level:focus-visible,
@@ -427,7 +494,8 @@ body {
   .mb-stop,
   .mb-close,
   .mb-no,
-  .mb-icon {
+  .mb-icon,
+  .mb-switch {
     transition: none;
   }
 }
