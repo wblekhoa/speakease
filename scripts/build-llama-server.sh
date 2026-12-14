@@ -33,10 +33,17 @@ if [[ ! -d "$work/.git" ]]; then
 fi
 
 export MACOSX_DEPLOYMENT_TARGET=14.0
+# No web UI: SpeakEase only calls the server's API. Left on, the build
+# downloads llama.cpp's prebuilt UI from Hugging Face and fails when that
+# bundle lacks a file its check wants (seen for b11607 on 2026-12-14).
 cmake -S "$work" -B "$work/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 \
   -DBUILD_SHARED_LIBS=OFF -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DGGML_NATIVE=OFF \
   -DGGML_RPC=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF \
-  -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON >/dev/null
+  -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON \
+  -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF >/dev/null
+# A UI bundle an earlier configure fetched would still be embedded (and
+# checked); drop it so the server is built with none.
+rm -rf "$work/build/tools/ui/dist"
 cmake --build "$work/build" --target llama-server -j "$(sysctl -n hw.ncpu)" >/dev/null
 
 # Only system frameworks may be linked, or the bundle would need the dylibs.

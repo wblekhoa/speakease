@@ -1,25 +1,36 @@
 @import "../styles/theme.css";
 
-/* The meeting bar: one pill at the top of the screen (meeting_window.rs,
-   540 x 64), in the app's surface and text tokens so it follows light and
-   dark. No native blur behind it, so the pill is solid. */
+/* The meeting bar: one pill at the top of the screen (meeting_window.rs),
+   in the app's surface and text tokens so it follows light and dark. No
+   native blur behind it, so the pill is solid. The window takes the size of
+   .mb-root (SE-MEET-030): a chip, the bar, or the bar with its panel. */
 html,
 body {
+  margin: 0;
   background: transparent;
+  overflow: hidden;
+}
+
+/* Sized by its content, never by the window, so it can be measured. */
+.mb-root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+  cursor: default;
 }
 
 .mb-bar {
   box-sizing: border-box;
-  margin: 8px;
-  /* Fixed: the window grows when the live panel opens below. */
-  height: 48px;
-  padding: 0 8px 0 16px;
+  width: 520px;
+  height: 44px;
+  padding: 0 6px 0 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--color-text);
   background: var(--color-background);
   border: 1px solid var(--color-hairline);
@@ -59,9 +70,10 @@ body {
 
 .mb-stop,
 .mb-close,
-.mb-no {
+.mb-no,
+.mb-icon {
   flex: none;
-  height: 32px;
+  height: 30px;
   border: none;
   border-radius: 999px;
   font: inherit;
@@ -74,13 +86,14 @@ body {
 
 .mb-stop:focus-visible,
 .mb-close:focus-visible,
-.mb-no:focus-visible {
+.mb-no:focus-visible,
+.mb-icon:focus-visible {
   outline: 2px solid var(--color-logo-primary);
   outline-offset: 2px;
 }
 
 .mb-stop {
-  padding: 0 14px;
+  padding: 0 12px;
   font-weight: 600;
   color: var(--color-background);
   background: var(--color-text);
@@ -90,22 +103,53 @@ body {
   opacity: 0.85;
 }
 
-.mb-close {
-  width: 32px;
+.mb-close,
+.mb-icon {
+  width: 30px;
+  padding: 0;
   font-size: 18px;
   color: var(--color-text);
   background: var(--color-glass);
 }
 
+.mb-icon {
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.mb-icon svg,
+.mp-chevron {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .mb-close:hover,
-.mb-no:hover {
+.mb-no:hover,
+.mb-icon:hover {
   background: var(--color-glass-hover);
+}
+
+/* SE-MEET-030: the bar folded to the dot and the time. */
+.mb-chip {
+  width: auto;
+  height: 36px;
+  padding: 0 3px 0 12px;
+}
+
+.mb-chip .mb-timer {
+  color: var(--color-text);
 }
 
 /* SE-MEET-002: the question when a call starts; nothing records yet, so
    no red dot. It may take two lines. */
 .mb-no {
-  padding: 0 14px;
+  padding: 0 12px;
   color: var(--color-text);
   background: var(--color-surface);
   border: 1px solid var(--color-hairline);
@@ -163,18 +207,19 @@ body {
   }
 }
 
-/* SE-MEET-016: the live panel under the pill, solid like the pill. */
+/* SE-MEET-016: the live panel under the pill, solid like the pill, as wide
+   as it. A fixed height, not the window's: the window is fitted to it. */
 .mp-panel {
   box-sizing: border-box;
-  margin: 0 8px 8px;
-  height: calc(100vh - 72px);
-  padding: 12px;
+  width: 520px;
+  height: 420px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--color-text);
   background: var(--color-background);
@@ -243,17 +288,75 @@ body {
   flex: none;
   max-height: 30%;
   overflow-y: auto;
+  padding-top: 2px;
+}
+
+/* The summary's title folds it away, so the transcript gets the room. */
+.mp-card-head {
+  width: 100%;
+  min-height: 26px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: none;
+  font: inherit;
+  color: var(--color-mid-gray);
+  background: transparent;
+  cursor: pointer;
+}
+
+.mp-card-head:hover {
+  color: var(--color-text);
+}
+
+.mp-card-head:focus-visible,
+.mp-dismiss:focus-visible {
+  outline: 2px solid var(--color-logo-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .mp-card-title {
-  margin: 0 0 2px;
-  font-size: 14px;
   font-weight: 600;
-  color: var(--color-mid-gray);
 }
 
 .mp-card-text {
+  margin: 0;
   white-space: pre-wrap;
+  user-select: text;
+}
+
+/* "What did I miss?": its answer can be closed. */
+.mp-answer {
+  position: relative;
+  align-self: stretch;
+  max-height: 140px;
+  overflow-y: auto;
+  padding-right: 32px;
+}
+
+.mp-dismiss {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--color-mid-gray);
+  background: transparent;
+  cursor: pointer;
+}
+
+.mp-dismiss:hover {
+  color: var(--color-text);
+  background: var(--color-glass-hover);
 }
 
 .mp-catch-up {
@@ -305,7 +408,7 @@ body {
 
 .mp-kind {
   display: block;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-mid-gray);
 }
@@ -323,7 +426,8 @@ body {
   }
   .mb-stop,
   .mb-close,
-  .mb-no {
+  .mb-no,
+  .mb-icon {
     transition: none;
   }
 }

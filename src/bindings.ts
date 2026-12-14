@@ -1161,6 +1161,13 @@ async setMeetingPanel(open: boolean) : Promise<void> {
     await TAURI_INVOKE("set_meeting_panel", { open });
 },
 /**
+ * The meeting bar's page fits its window to what it shows (the small
+ * chip, the bar, or the bar with its panel), keeping the top centre.
+ */
+async fitMeetingBar(width: number, height: number) : Promise<void> {
+    await TAURI_INVOKE("fit_meeting_bar", { width, height });
+},
+/**
  * "What did I miss?": the last minutes of the meeting, briefly. Errors:
  * "empty: …" or "no_ai:<reason>".
  */

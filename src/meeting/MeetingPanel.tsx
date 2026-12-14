@@ -16,6 +16,23 @@ type Row =
   | { kind: "line"; at: number; line: LiveLine }
   | { kind: "card"; at: number; card: Suggestion };
 
+/** Whether the summary card is folded to its title (this Mac only). */
+const SUMMARY_FOLDED_KEY = "speakease.meetingPanel.summaryFolded";
+
+const readFolded = () => {
+  try {
+    return localStorage.getItem(SUMMARY_FOLDED_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
+
+const Chevron: React.FC<{ up: boolean }> = ({ up }) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="mp-chevron">
+    <path d={up ? "M4 9.5 8 5.5 12 9.5" : "M4 6.5 8 10.5 12 6.5"} />
+  </svg>
+);
+
 const cardKey = (card: Suggestion) => `${card.at_ms}|${card.kind}|${card.text}`;
 
 /** Lines and suggestion cards in the order they came; `fresh` cards show
@@ -49,6 +66,19 @@ export const MeetingPanel: React.FC<{ view: LiveView }> = ({ view }) => {
   const [catching, setCatching] = useState(false);
   const [fresh, setFresh] = useState<Suggestion[]>([]);
   const seen = useRef(new Set(view.suggestions.map(cardKey)));
+  // The summary and the catch-up answer sit above the transcript; both can
+  // be put away so the newest lines get the room back.
+  const [summaryFolded, setSummaryFolded] = useState(readFolded);
+
+  const toggleSummary = () => {
+    const next = !summaryFolded;
+    setSummaryFolded(next);
+    try {
+      localStorage.setItem(SUMMARY_FOLDED_KEY, String(next));
+    } catch {
+      // Storage unavailable: the choice lasts while the panel is open.
+    }
+  };
 
   // A new suggestion first shows on its own, then folds into the list.
   // Matched by content: the oldest cards drop off once 30 are kept.
@@ -133,10 +163,20 @@ export const MeetingPanel: React.FC<{ view: LiveView }> = ({ view }) => {
 
       {level >= 4 && !view.ai_missing && (
         <div className="mp-card mp-summary">
-          <h3 className="mp-card-title">{t("meeting.live.summary")}</h3>
-          <p className="mp-card-text">
-            {view.summary ?? t("meeting.live.summaryWaiting")}
-          </p>
+          <button
+            type="button"
+            className="mp-card-head"
+            aria-expanded={!summaryFolded}
+            onClick={toggleSummary}
+          >
+            <span className="mp-card-title">{t("meeting.live.summary")}</span>
+            <Chevron up={!summaryFolded} />
+          </button>
+          {!summaryFolded && (
+            <p className="mp-card-text" data-no-drag>
+              {view.summary ?? t("meeting.live.summaryWaiting")}
+            </p>
+          )}
         </div>
       )}
 
@@ -156,7 +196,20 @@ export const MeetingPanel: React.FC<{ view: LiveView }> = ({ view }) => {
             </p>
           )}
           {!catching && catchUp && (
-            <p className="mp-card-text mp-card">{catchUp}</p>
+            <div className="mp-card mp-answer">
+              <p className="mp-card-text" data-no-drag>
+                {catchUp}
+              </p>
+              <button
+                type="button"
+                className="mp-dismiss"
+                aria-label={t("meeting.close")}
+                title={t("meeting.close")}
+                onClick={() => setCatchUp(null)}
+              >
+                ×
+              </button>
+            </div>
           )}
         </div>
       )}
