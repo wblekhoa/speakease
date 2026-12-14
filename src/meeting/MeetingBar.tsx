@@ -40,14 +40,15 @@ const savePosition = (position: SavedPosition) => {
 };
 
 /** Puts the bar back where the user left it, if that spot is still on a
- *  screen (a display may have been unplugged); else it stays top centre. */
-const restorePosition = async () => {
+ *  screen (a display may have been unplugged); else it stays top centre.
+ *  `width` gives the window's width as last fitted: read when the move is
+ *  sent, after the fit, never the window's size at mount (which is the
+ *  opening size until the first fit lands). */
+const restorePosition = async (width: () => number) => {
   const saved = readPosition();
   if (!saved) return;
   try {
     const window = getCurrentWindow();
-    const scale = await window.scaleFactor();
-    const width = (await window.outerSize()).width / scale;
     const onScreen = (await availableMonitors()).some((monitor) => {
       const s = monitor.scaleFactor;
       const left = monitor.position.x / s;
@@ -61,7 +62,7 @@ const restorePosition = async () => {
     });
     if (onScreen)
       await window.setPosition(
-        new LogicalPosition(Math.round(saved.centerX - width / 2), saved.top),
+        new LogicalPosition(Math.round(saved.centerX - width() / 2), saved.top),
       );
   } catch {
     // Outside the app (browser preview): nothing to restore.
@@ -100,9 +101,10 @@ const MeetingBar: React.FC = () => {
   /** The bar folded to a chip: the dot and the time (SE-MEET-030). */
   const [small, setSmall] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const fittedWidth = useRef(0);
+  const restored = useRef(false);
 
   useEffect(() => {
-    void restorePosition();
     const window = getCurrentWindow();
     const moved = window.onMoved(async ({ payload }) => {
       const scale = await window.scaleFactor();
@@ -124,10 +126,22 @@ const MeetingBar: React.FC = () => {
     const box = root.current;
     if (!box) return;
     const fit = () => {
+      // Nothing shown yet (the state is loading): keep the opening size.
+      if (box.childElementCount === 0) return;
       const width = Math.ceil(box.offsetWidth);
       const height = Math.ceil(box.offsetHeight);
-      if (width > 0 && height > 0)
-        commands.fitMeetingBar(width, height).catch(() => {});
+      if (width <= 0 || height <= 0) return;
+      fittedWidth.current = width;
+      // Fits and moves run on the main thread in the order they are sent,
+      // so the saved spot is restored after the first fit, at its width.
+      commands
+        .fitMeetingBar(width, height)
+        .catch(() => {})
+        .finally(() => {
+          if (restored.current) return;
+          restored.current = true;
+          void restorePosition(() => fittedWidth.current);
+        });
     };
     fit();
     const observer = new ResizeObserver(fit);
