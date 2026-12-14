@@ -4,7 +4,7 @@ type: decision
 product: speakease
 title: "SpeakEase — Decisions"
 status: active
-updated: 2026-10-30
+updated: 2026-11-12
 summary: "Append-only record of SpeakEase's product and engineering decisions, newest first, each with its context, evidence and how to reverse it."
 tags: [area/docs]
 ---
@@ -13,6 +13,341 @@ tags: [area/docs]
 
 Entries before 2026-10-11 are reconstructed from commits, code comments, `CHANGELOG.md` and `NOTICE.md` in this
 repo; each cites its source.
+
+## 2026-11-13 · Maker-story video: why SpeakEase was built
+
+- **Context**: the owner asked for a friendlier, more visual script: "trong quá trình làm việc với ai mình phải gõ chữ
+  rất nhiều và nó khá mất thời gian … sử dụng các phần mềm bên ngoài thì sẽ tốn phí và khi mình nói càng nhiều thì sẽ
+  hết dung lượng sử dụng rất là nhanh từ đó mình nhờ ai nghiên cứu và xây dựng cho mình 1 ứng dụng sử dụng những ai mở
+  miễn phí cài thẳng vào máy … nó trả về kết quả tốt không khác gì ví dụ ay ai chi phí và có khi còn nhanh hơn". Round 7
+  asked where it sits, how it looks and how its claims are proven.
+- **Owner's answers** (form, verbatim values): place "Video riêng cho hướng C nhật ký người làm (đề xuất)"; picture
+  "Câu chuyện qua khung chat với AI (đề xuất)"; voice "Bạn tự thu giọng thật (đề xuất)"; proof "Đo thật cùng một file
+  giọng với một app trả phí (đề xuất)"; competitors "Không nêu tên, nói giới hạn số từ mỗi tuần (đề xuất)"; length
+  "Khoảng 45–60 giây (đề xuất)"; bugs "Sửa 2 lỗi trước rồi mới làm video (đề xuất)".
+- **Risks shown on the form and accepted by picking**: the comparison needs the owner to install a paid app and create
+  its account (the AI does neither); one file against one app is a single sample, so the line says what was measured,
+  not that SpeakEase is better in general; the owner's own recording takes their time; fixing the bugs delays the video.
+- **Not chosen**: replacing video 2 or merging into it; a desk with a Mac, a hand-drawn notebook, a cartoon character,
+  the owner on camera; the ElevenLabs clone, nar-1-bright, no voice; using the 6.3 % figure alone, no comparison; naming
+  paid apps; 30 s or 90 s.
+- **Consequences**: video 2 (typing against speaking) stays as it is; this is direction C's first video, told as a chat
+  between the owner and an AI; "không khác gì AI có phí, có khi còn nhanh hơn" stays out of the script until the same
+  `prompt-line.wav` has run through SpeakEase and one paid app, and the line then says only what that run showed; paid
+  apps are described by their weekly word limit (2,000 words a week on two free tiers, fetched 2026-10-28, re-checked
+  before posting); the cleanup-answers-the-prompt bug and the paste-not-shown bug are fixed and released before any
+  footage for either video is shot.
+- **Script approved**: draft 1 was rewritten as a friendlier story on the owner's request, opening with their own line
+  ("trong quá trình làm việc với ai mỗi ngày mình sẽ phải gõ rất là nhiều chữ …"); the owner approved draft 2 verbatim
+  ("Duyệt nguyên văn", 2026-11-13). Text: media-forge `projects/speakease/maker-story/source/script.md`. The comparison
+  line (beat 6) is written only after the measurement.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 prompt, chat window and how both sides are measured
+
+- **Context**: round 6. The AI showed three prompt drafts (A a family trip to Đà Lạt, B a café's posting plan, C a
+  feature for a spending app) and the items the round 5 answer left open.
+- **Owner's answers** (form, verbatim values): draft "C App chi tiêu", with the edit "Nội dung dành cho việc lên ý tưởng
+  xây dựng sản phẩm."; window "Giống Claude"; typing "Trang gõ có đồng hồ, bạn gõ nguyên đoạn (đề xuất)"; voice "Giọng
+  app-1-man, đo đúng file đó (đề xuất)"; jump "Đồng hồ nhỏ cạnh pill nhảy tới giờ thật (đề xuất)"; card "Lật thẻ: mặt
+  trước giờ gõ, mặt sau giờ nói (đề xuất)".
+- **Risks shown on the form and accepted by picking**: a Claude-like window uses Anthropic's marks in an ad (the form
+  said picking means consent); C shares its topic with direction B's clip 1 (the spending-app side project); the
+  speaking pace is the AI voice's, not a person's.
+- **Not chosen**: drafts A and B; a generic chat window, a ChatGPT-like window, the Notes window; a screen recording of
+  the typing, a one-minute typing test scaled up; the owner's own voice; a "… 55 giây sau" line, a fast time bar; two
+  time bars, a split screen.
+- **Consequences**: the AI rewrites draft C as a product-ideation prompt (ideas, a smallest first version, what makes
+  it different, how to test with real users) instead of user stories and data structures, and the owner approves it
+  before any voice is made; the owner types the SpeakEase output on a local typing page that times every key, and the
+  typing scene replays those real key times sped up; the speaking time on screen is the audio file's length plus the
+  measured processing time; the card shows one time per face; the `changedWords` highlight is no longer needed.
+- **Prompt approved**: the owner approved the rewritten draft verbatim ("Duyệt nguyên văn", 2026-11-12); its text is in
+  media-forge `projects/speakease/campaign/v2/source/beat-sheet.md`.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 use case: a long prompt for an AI chat, typing against speaking
+
+- **Context**: round 5. The owner rejected the study-group message as the sample: "Usky nhắn tin buổi học này nó nó
+  nhỏ nhặt quá và nó không có một cái tí gì gọi là hấp dẫn cả … trường hợp mà người dùng phải viết nhiều viết liên tục
+  với lượng nội dung lớn … mất thời gian để mà gỡ tay … sử dụng voice nó sẽ tiện hơn".
+- **Owner's answers** (form, verbatim values): use case "C Prompt dài cho AI chat"; comparison "Gõ tay so với nói
+  SpeakEase (đề xuất)"; length "Khoảng 1 phút nói (đề xuất)"; showing it "Nghe vài giây đầu, nhảy tới lúc chữ dán vào";
+  video length "Giữ khoảng 30 giây (đề xuất)"; content "AI viết nháp, bạn duyệt (đề xuất)".
+- **Risks shown on the form and accepted by picking**: C overlaps direction B (prompt clips) and video 3 of the
+  campaign scripts; typing against speaking needs the owner to type the same text for real so the typing time is
+  measured, not estimated.
+- **Not chosen**: a long work email, notes after a meeting, a long Facebook post, a study essay, replies to customers,
+  a diary; Mac Dictation against SpeakEase; SpeakEase alone; 30 s or 2 min of speech; a fast-forward with a real-time
+  clock; only the final result; 45 or 60 s video; the owner speaking freely without a script.
+- **Consequences**: the study-group line, the hook "Mac có sẵn đọc chính tả…", the Mac Dictation scene and the request
+  for the owner's Mac Dictation text are withdrawn for video 2; the before/after card (look G) and its changed-word
+  highlight no longer have two different texts to compare, so what the card shows is open; the window is no longer
+  obviously Notes, since a prompt is typed into a chat; the speech jumps from its first seconds to the paste, so about
+  50 s of speech is cut and the frame must still show the real elapsed time; all times on screen are measured.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2: landscape (desktop) first, vertical later
+
+- **Owner's words** (chat): "hãy tập trung vào phiên bản ngang phiên bản desktop trước đừng làm phiên bản dọc ngay bây
+  giờ".
+- **Consequences**: only the 16:9 cut is designed, rendered and reviewed now; the 9:16 code already in the Remotion
+  source stays as it is and is not checked again until the landscape cut is approved; the desk plate is made for 16:9
+  only. The same message came while the owner was choosing a new, longer use case (the study-group line was "nhỏ nhặt
+  quá"); that choice gets its own entry.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 wallpapers and the desk scene
+
+- **Context**: round 4, following the entry below; the AI showed six pink and warm wallpapers found on this Mac
+  (`/System/Library/Desktop Pictures`) and raised the copyright risk of Apple's images in an ad.
+- **Owner's answers** (form, verbatim values): source "Hình nền Apple có sẵn trên máy (đề xuất)"; wallpaper "2 iMac
+  Pink"; switching "Cảnh Mac nền trung tính, cảnh SpeakEase nền hồng (đề xuất)"; desk "Mở và kết ở bàn học, giữa video
+  là màn hình (đề xuất)"; Mac UI "Thanh menu + cửa sổ Ghi chú, không Dock (đề xuất)".
+- **Risk raised by the AI and accepted by the owner**: the wallpapers are Apple's images, used in an ad.
+- **No answer**: how the hook and the flip card sit on the wallpaper. AI default, not owner-confirmed: a frosted white
+  card over the wallpaper. The owner picked only the pink wallpaper; AI default, not owner-confirmed: the neutral
+  Mac-scene wallpaper is "iMac Silver" from the same set.
+- **Consequences**: the open and the end are a warm study desk with a MacBook (Higgsfield web, Unlimited: one plate per frame, 16:9 and 9:16, since one image cannot serve both),
+  the camera moves into its screen and back out at the end; between them the screen fills the frame: macOS menu bar and
+  a Notes window, no Dock. The Mac Dictation scene sits on iMac Silver, the SpeakEase scene on iMac Pink.
+- **Not chosen**: an AI-made or the owner's own wallpaper; one wallpaper per scene, or one for the whole video; the
+  MacBook on the desk for the whole video; the screen only; the Dock; a window on its own.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 should feel friendly: near-real Mac UI on Mac wallpapers
+
+- **Context**: after the first drawn-UI stills (plain white, bold type, labelled frames) the owner wrote (verbatim):
+  "tôi thấy style hiện tại chúng ta đang làm chưa ổn lắm, nó không thân thiện." Option form, round 3.
+- **Owner's answers** (form, verbatim values): what feels unfriendly "Giống quảng cáo công nghệ"; direction "F Bàn
+  học ấm"; colour "Giữ trắng + hồng"; type "Giữ chữ hiện tại, bớt đậm"; pill "Giữ đúng app, hiện nhỏ hơn (đề xuất)".
+- **Owner's note** (verbatim, dictated; "cuộn mắt bốc" reads as "MacBook"): "Tôi thấy vấn đề nằm ở việc là cái cách
+  chúng ta sử dụng hình nền hoặc là sử dụng cái UI demo. Ví dụ như nếu muốn thân thiện hơn chúng ta sẽ vẽ một cái UI
+  nó gần sát với UI thực tế và cái nền chúng ta sẽ để cái nền là wallpaper của cuộn mắt bốc luôn thay vì là một nền
+  trắng trơn và chúng ta tùy vào cái phơn cảnh mà chúng ta sẽ chuyển qua lại giữa các nền với nhau cho nó phù hợp"
+- **Consequences**: the drawn UI moves close to the real macOS look (real window chrome, menu bar, the app's own
+  pill at its real size or smaller) instead of demo frames and labels; backgrounds are Mac wallpapers instead of plain
+  white, changing per scene; type stays the same family, lighter weight. White + pink stays the palette of the UI and
+  the text cards.
+- **Not chosen**: A illustrated character, B group chat, C hand-drawn stickers, D mascot icon, E soft clay 3D, G only
+  soften the current scenes; cream, pastel-pink or multi-pastel backgrounds; rounded or handwritten type; a stylised
+  pill.
+- **Open (asked in round 4)**: which wallpapers (Apple's own files on this Mac, or ones made for SpeakEase), and how
+  "F Bàn học ấm" combines with wallpapers (a desk scene around the Mac, or the screen only).
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 draws the UI instead of showing screen recordings
+
+- **Context**: the AI had recorded the real SpeakEase screen for video 2 (take 6, history row 789) and planned to zoom
+  the camera on it (look F). The owner wrote (verbatim): "vẽ UI tương ứng thay vì quay màn hình nhé, nó sẽ không đẹp."
+- **Owner's decision**: both the Mac Dictation side and the SpeakEase side are drawn UI in the video, not screen
+  recordings. Look G (card flip), white + brand pink and the VoxCPM2 voices stand.
+- **What stays real**: the text on screen is the real output, unedited (SpeakEase take 6; Mac Dictation as the owner
+  sends it); the SpeakEase pill is drawn from the app's own tokens and wave code, as in video 1; speech-to-paste timing
+  uses the measured take. The recording stays in media-forge as the reference.
+- **Consequences**: the owner only dictates and sends the Mac text, no screen recording. With no Mac recording there is
+  no measured Mac timing, so the Mac scene shows the result, not a timed race. The Mac side is drawn as a plain note,
+  not an imitation of Apple's dictation UI, unless the owner sends a screenshot of it. (Superseded the same day by the
+  near-real Mac UI entries above: the note is a Notes window on a Mac wallpaper, not a plain sheet on white.)
+- **AI default, not owner-confirmed**: about 30 s (strategy standard 20-30 s); the duration question was not answered.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 look: the real Mac screen zoomed, and a card flip for before/after
+
+- **Context**: round 2 of the video 2 form (after "Look mới" in round 1): seven look directions A–G, palette,
+  how the sample line reaches both sides, the narrator voice from "Voice Studio", references.
+- **Owner's answers** (form, verbatim values): look "F Màn hình Mac thật phóng to" and "G Lật thẻ trước sau"; palette
+  "Trắng và hồng thương hiệu"; narrator "VoxCPM2, giọng nữ thiết kế mới".
+- **No answer**: how the sample line reaches both sides; no references. AI default, not owner-confirmed: one
+  VoxCPM2 file of the sample line is played into both Mac Dictation (by the owner) and SpeakEase (by the AI, through
+  JoyCast as in video 1), so both hear the same audio; the in-app voice is a second designed VoxCPM2 voice, distinct
+  from the narrator (campaign rule: two different AI voices; the owner's cloned voice stays on ElevenLabs only,
+  media-forge decision 2026-11-11).
+- **Not chosen**: A split-screen race, B red-pen marking, C one giant sentence, D message asked back, E code diff;
+  paper + red pen, Mac grey + pink, dark; OmniVoice Quỳnh Anh; no narration.
+- **Risk raised by the AI**: VoxCPM2 slips on Vietnamese tones (trial 2026-11-11: "hệt"→"hề", "nền/nên"); every line is
+  checked by ear before use, and the sample line also changes what both apps hear.
+- **Superseded in part** (same day, entry above): look F is replaced by drawn UI; G, palette and voice stand.
+- **Consequences**: the Mac Dictation and SpeakEase parts are real screen recordings, zoomed by the camera; the
+  side-by-side beat (24–34 s) becomes one card that flips from the Mac text to the SpeakEase text; narration lines are
+  written after both real results exist, so they say what really came out.
+- **Reversal**: a new entry here.
+
+## 2026-11-12 · Video 2 opens the campaign; video 1 is not posted
+
+- **Context**: after the vertical cut of video 1 (v23, edge room approved "Vừa rồi") the owner wrote (verbatim): "bỏ
+  qua video 1 và tiến hành cho video thứ 2 trờ đi". The AI read this Mac's Dictation settings first
+  (`defaults read com.apple.assistant.support`, 2026-11-12): `vi-VN` installed with "Auto Punctuation" 0, `en-US` 1.
+  This is a setting, not a dictation result. Option form, round 1, seven questions.
+- **Owner's answers** (form, verbatim values):
+  - Video 1: "Không đăng video 1, video 2 mở màn".
+  - Scope: "Chỉ video 2, video sau chọn theo số liệu".
+  - Look: "Look mới (hướng mới)".
+  - Voice: "Khác" → "Voice Studio".
+  - Mac Dictation text: "Owner tự làm và gửi chữ ra".
+  - SpeakEase build: "0.1.1, bản mới nhất".
+- **No answer**: which frame first (landscape, vertical or both); the AI's default "both at once" stays AI default,
+  not owner-confirmed.
+- **AI reading of "Voice Studio"**: the local voice engines tried on 2026-11-11 (media-forge
+  `docs/research/2026-11-11-voxcpm2-voice-trial.md`, VoxCPM2 and OmniVoice), no ElevenLabs credits. That trial found the
+  owner's cloned voice weaker on VoxCPM2 (2/5) than on ElevenLabs; which engine and which voices is asked in round 2.
+- **Not chosen**: posting the v22/v23 drafts of video 1; finishing video 1 later; videos 2 and 3, 2-3-4-7, or all of
+  2-8 and G; the look of video 1; a real screen recording; ElevenLabs (Trâm and Khoav2) or Khoav2 only; the AI playing
+  the voice into Mac Dictation through a speaker or JoyCast; waiting for 0.1.2.
+- **Consequences**: video 2 (Mac Dictation compared with SpeakEase AI cleanup) is the first post of direction A; its
+  look is decided in round 2; the Mac Dictation side uses the text the owner sends; video 1's outputs stay in
+  media-forge as drafts.
+- **Reversal**: a new entry here.
+
+## 2026-11-11 · Promotion strategy rethought: several directions instead of one polished video line
+
+- **Context**: the owner asked (verbatim): "tái suy nghĩ và giúp tôi lên chiến lượng giới thiệu, quảng ba SpeakEase.
+  xây chiến dịch theo theo hướng khác nhau để đa dạng hướng tiếp cận." The video 2 form (2026-10-31) was parked. The AI
+  read the facts first (2026-11-11): nothing posted yet, video 1 still a draft at v21, the download page request still
+  waiting in the publishing inbox (2026-10-29). Installs: the release assets show `.dmg` 1 + 1 and `.zip` 0; 72 of the
+  76 counted downloads are `latest.json`, the in-app updater's feed, so the 53 of 2026-10-29 was mostly update checks,
+  not installs. Reach of the owner's accounts (media-forge `shared/publishing/performance-log.jsonl`, latest row per
+  post): TikTok wblekhoa 16 posts ~33,800 views, LinkedIn 7 posts ~4,500, Threads 14 posts ~2,400; Facebook has no rows
+  (not measured). Option form, round 1, eight directions A–H plus seven shared questions.
+- **Owner's answer** (verbatim): "Dùng bộ đề xuất" — the AI's recommended option in every question.
+- **Decisions** (owner, through the recommended set):
+  - Directions: **B** speak prompts to an AI chat (real screen recording, raw 30–60 s clips, Facebook groups about AI),
+    **C** maker's diary (posts and short clips on the owner's TikTok, LinkedIn and Threads), **D** Vietnamese Mac
+    communities (an introduction post with a short screen GIF; the AI drafts, the owner posts).
+  - The approved eight-video lineup shrinks to **2–3 front videos** of direction A, made to the v21 standard.
+  - First post: build the download page now and post as soon as it is live, on 0.1.1 (no wait for 0.1.2).
+  - Polish: two tiers — front videos to the v21 standard, everything else recorded for real and made fast.
+  - Vertical 9:16: cut video 1 vertically now.
+  - Account: the existing wblekhoa accounts.
+  - Measuring: one path per direction on the download page, plus installer downloads (`.dmg` + `.zip`).
+- **AI default, not owner-confirmed**: who posts in communities had no recommended option; the AI takes "the owner
+  posts and answers comments, the AI drafts every post", because direction D needs a real person in those groups.
+- **Not chosen**: E Vietnamese accuracy table (Mac Dictation vs SpeakEase), F task tutorials for search, G asking
+  creators to try it, H English launch (Product Hunt, Reddit, X); keeping all eight videos; stopping after video 1;
+  linking straight to GitHub Releases; waiting for 0.1.2; the v21 standard for everything or fast for everything;
+  vertical-first; a separate SpeakEase account; counting only the total or only platform numbers.
+- **Risks raised by the AI**: the old hook of video 2 and direction E rest on "Mac Dictation adds no Vietnamese
+  punctuation", unchecked on macOS 27; D and the AI groups need the owner's own hand (posting, replies); every
+  direction keeps personal use only, released features only, Apple Silicon only, no medical claims.
+- **Consequences**: strategy in `specs/2026-11-11-promotion-strategy.md`; `specs/2026-10-29-video-campaign.md` keeps
+  the rules and becomes direction A; installs are read per asset (command in the strategy spec and `goal.md`); the
+  download page work starts in the website now.
+- **Reversal**: a new entry here.
+
+## 2026-10-31 · Video campaign: video 1 keeps no "Giọng đọc AI" label
+
+- **Context**: on v21 the AI asked whether to restore the "Giọng đọc AI" label (a rule every video keeps; off screen
+  since v15's "one subject per frame"). The owner answered (verbatim): "Giữ không nhãn".
+- **Decision** (owner): video 1 shows no "Giọng đọc AI" label. AI reading of scope: the question was about video 1, so
+  the rule stays for the other videos until the owner says otherwise.
+- **Risk** (AI, raised after the answer): the scripts spec gives the label's reason: an AI voice reads more clearly
+  than a person, so results can look better than everyday use. Without the label, only the post text or a platform's
+  AI-content tag can say so.
+- **Still open**: "Cho Mac chip M" in video 1's first seconds.
+- **Reversal**: a new entry here.
+
+## 2026-10-31 · Video campaign: video 1 v21 — root pass, every frame checked against the idea
+
+- **Context**: on cut v20 the owner asked (verbatim): "hãy thử bắt đầu từ gốc rễ của ý tưởng rồi từ đó tiến hành phân
+  tích và cải thiện video một lần nữa bằng effort max xem có tốt hơn không nhé". The AI re-read the root (goal.md's
+  problem, typing Vietnamese on a Mac is slow because of Telex/VNI tone marks, and its promise; the video 1 title "Ý nghĩ
+  chạy nhanh hơn ngón tay"; the campaign spec's rules), then checked v20 every 0.3 s against it.
+- **Findings → changes** (AI, not owner-confirmed):
+  - The tap landed on "mà nói" (9.2 s), not on "Bấm một phím", leaving 1.5 s of bare keycaps. Now it lands on "phím"
+    (8.0 s) and the pill listens while "rồi cứ thế mà nói" plays. To meet the word, the tap comes 1.2 s before the
+    measured press-to-speech gap allows (0.68 s measured, 1.89 s on screen); speech to paste stays measured and the
+    proof numbers are unchanged.
+  - The opening chats were office work (email, meeting, budget), against the spec's personal-use rule. Now they are about
+    the owner's own side project (an expense app), and frame 0 opens on a screen of that chat history.
+  - "Slow typing" never showed why Vietnamese is slow. Now the hand types Telex: "Banj" becomes "Bạn", "ow" becomes "ơ";
+    the raw key shows for a beat, then converts with a pink flash and a glass tick. This sets up the "có dấu" payoff.
+  - The proof showed the clock, then a typing time-lapse without it. Now one clock serves both halves: talking ends at
+    25.2 s, the clock rewinds and runs again beside the typing, which stops at 64 %.
+  - The demo held still for 5 s while the voice spoke. Now the camera leans in slowly, then closes in on the tone marks
+    and the punctuation after the paste.
+  - "cho Mac" never appeared on screen. Now the button reads "Tải miễn phí cho Mac | speakease.app"; the lockup grew with
+    the button so the two rows stay balanced.
+- **Open for the owner**: two spec rules are still off screen since v15's "one subject per frame": the "Giọng đọc AI"
+  label while the AI voice speaks, and "Cho Mac chip M" in the first seconds.
+- **Evidence**: 30.2 s, −16 LUFS, true peak −1.4 dBFS; momentary loudness differs from v20 only at the moved tap and the
+  new Telex ticks. Still a draft.
+- **Reversal**: a new entry here.
+
+## 2026-10-31 · Video campaign: video 1 v15–v20 feedback — nothing pre-placed, the real pill, newer sounds
+
+- **Owner feedback (verbatim) → change**:
+  - On the v15 end card: "layout tránh làm kiểu "để sẵn" nhé, các element cần center và khi có thêm element thì dùng
+    motion để khi chuyển elemenr còn lại. chứ tôi không không chúng ta để sẵn ra như hiện tại." → a lone element is
+    centred; when the next one arrives, the first moves aside with motion (the icon alone, then the wordmark; the lockup
+    alone, then the button).
+  - On the "25,2 giây" frame: "update lại layout scene này, nó đang bị lỗi sát nhau" → the number and the dots get room.
+  - "các sound effect tôi thấy chúng ta đang dùng nó bị 'cũ' không hay , bạn thử các SFX khác nhé." → the soft UI beeps
+    gave way to recorded foley and the studio's existing ElevenLabs set (licences in media-forge's sound-effect sources).
+  - With a screenshot of the real overlay: "làm UI cho giống với thực tế nhé" → the pill copies the app's recording
+    overlay: its size, colours, nine-bar wave, MagicStar, Translate and cancel buttons.
+  - "ở trường hợp này thì thanh dây âm nên nằm ở giữa nhé, còn phòn xiêm tách nên nằm ở dưới thì nó mới cân bằng. điều
+    chỉnh cái cái vòng tỏa ra thành dạng background mờ thay vì là chỉ có dạng stroke như hiện tại nhé." → the wave sits
+    in the centre of the pill and the keycaps below it; the rings around the pill and the keys are a soft blurred glow.
+- **Reversal**: a new entry here.
+
+## 2026-10-31 · Video campaign: video 1 v14 feedback — one subject per frame, illustrate instead of writing
+
+- **Context**: on cut v14 the owner sent two frames and said (verbatim): "1. ví dụ như 03s chỉ cần từ chậm vì dù gì cũng
+  không kịp đọc text bên dưới. 2. chũng ta cũng cần minh hoạ cho 'gay gõ chậm' 3. 05s sẽ không cần text "thế nên hình
+  làm" để layout đơn giản hơn. 4. đó là là tinh thần mà tôi muốn trong các frame của mình... bạn phân tích nhé".
+- **Decision** (owner): drop the line under "chậm" and the words "Thế nên mình làm"; illustrate slow typing.
+- **AI reading of the spirit, applied to every frame** (not owner-confirmed): one subject per frame; on-screen words only
+  when they are the hero and readable in time; a supporting line that repeats the narration goes; ideas are shown by
+  picture. Narrowly reverses the 2026-10-30 rule "the large words are the subtitles" for the demo and proof frames.
+  Changes: the opening shows a stream of AI chats, then the composer where the whole thought waits as pale text while the
+  hand types it slowly (ideas faster than fingers); the logo and "Nói là ra chữ" get a frame each; the demo has no titles
+  or chip; the proof is the number alone, then the half-typed line with a 64 % bar; the closing line loses its guides.
+- **Risk raised**: viewers with the sound off lose the demo's narration; the owner may restore short labels.
+- **Reversal**: a new entry here.
+
+## 2026-10-30 · Video campaign: video 1 v12 feedback — no black, centred UI, two-row end card
+
+- **Context**: on cut v12 (direction A, 30 s) the owner said (verbatim): "chưa đẹp. tôi muốn bạn tham khảo thêm nhiều kỷ
+  thuật layout và camera để nâng cấp thêm cho các scenes nhé." plus four points: "Tôi không muốn dùng nền đen, sửa lại
+  phần nền đen."; "các UI demo cũng cần làm đẹp hơn, layout phải được cân bằng centered."; "frame kết cần làm lại, đừng
+  làm 3 hàng như hiện tại bị thô và không đẹp. chỉ tối giản ở 2 hàng thôi và có thêm url sample trong button."; "các
+  element và tương tác nhỏ cũng cần có effect đi kèm effect tương tác và SFX. tham khảo nhiều hơn trong kho ref để kết
+  hợp một cách thông minh".
+- **Decision** (owner): no black backgrounds (white and solid pink only); demo UI centred and balanced; end card two rows
+  (logo lockup, then a button holding a sample URL); every small element and interaction gets a visual effect and a sound.
+- **AI choices from the media-forge reference library** (not owner-confirmed): pink flood that contracts into the app icon
+  (twoclipping), circle reveal after the zoom through the dot, pulse rings on taps and the send button (chat-app promo),
+  selection handles and drawn guide lines for layout (chat-app promo "smart"), a camera that follows key frames and
+  pushes in around a press (notdwd, antonio-kodheli), a cursor that hovers then presses (kit Cursor), the line squeezed
+  into a dot that becomes the icon (twoclipping). The URL `speakease.app` is a placeholder until the download page exists.
+- **Reversal**: a new entry here.
+
+## 2026-10-30 · Video campaign: video 1 redone as a fast ad (direction A)
+
+- **Context**: on cut v11 (~57 s; Trâm narrator, Marimba on/off sounds, Claude-like chat window on a real macOS
+  wallpaper, two-window race "Kiểu A" for the proof, logo without circle or box) the owner said (verbatim): "tôi thấy kết
+  quả chưa ưng tý lắm, nó không hiện đại và tốt như các video tham khảo, tôi không biết nói sao nhưng nó cần sửa lại
+  nhiều. về mặt layout, thiết ké, motion, camera, voice...". The AI compared v11 with the two refs: type and UI too
+  small, flat grey colour, mostly static camera, twice as long, told by voice plus a subtitle strip instead of by picture.
+- **Decision** (owner, form 2026-10-30):
+  - Direction: A, a fast ad in the saasservices style.
+  - Length: 20–30 s.
+  - Colour: flat white with solid pink fields, cut with black scenes.
+  - UI: separate UI pieces shown large (chat box, pill, cursor), not a whole desktop.
+  - Motion: camera always drifting with blurred zooms; one word scaled to overflow the frame; zoom-through transitions;
+    a real cursor clicking.
+  - Voice: keep Trâm, shorter script, read faster.
+  - Subtitles: none; the large words on screen are the subtitles.
+- **Not chosen**: keeping the real demo cropped tight, the meme bait-and-switch, pill-only, split typing vs speaking; a
+  moving pink mist (the owner had rejected gradients); macOS wallpaper; an all-dark video; a tilted 3D Mac; screen
+  recording; no narrator; Khoav2 as narrator; keeping a subtitle strip. Motion options not picked: word-by-word type,
+  light/dark alternation as a rule, a 3D object at the close.
+- **Carried over from v7–v11** (not reopened): TTS reads "AI" as "ây ai", the screen keeps "AI"; the app's Marimba
+  on/off sounds and SFX on every event; the logo has no circle and no box, only a shadow; the soundwave lives only in the
+  SpeakEase pill, never in the chat input; real dictation results are not edited.
+- **AI defaults, not owner-confirmed**: script v8 and its numbers come from the measured v7 data; the two-window race
+  is shortened to one beat; no extra references were added.
+- **Reversal**: a new entry here.
 
 ## 2026-10-30 · Meeting notes: reuse Qwen3.5-4B as the on-device model
 
@@ -101,6 +436,253 @@ repo; each cites its source.
   adds the pre-check to SE-MEET-009.
 - **Reversal**: a new entry here.
 
+## 2026-10-29 · Video campaign: video 1 v7, narrator Trâm, app voice Khoav2, one-key on/off
+
+- **Context**: on v5 and v6 the owner said the narration was wordy, not friendly, then choppy; the narrator voice was
+  hard to listen to; the dictation must match the app (tap once to listen, tap again to stop; no key hold).
+- **Decision** (owner): script v7 in flowing blocks; narrator Trâm (ElevenLabs voice library, Southern, friendly),
+  picked from eight male and female previews; the lines spoken into the app use Khoav2 (the owner's cloned voice).
+- **Done by the AI**: the three Khoav2 lines dictated through SpeakEase 0.1.1 (JoyCast loopback). Results are never
+  edited, so turns were retaken: turn 1 take 2 ("Gợi ý" was heard as "Đợi ý" on take 1); turn 2 from a regenerated
+  voice clip, take 4 ("sửa" was heard as "sữa" three times). New total 25.2 s; typing at 40 words a minute reaches
+  64 % of the first line, so the narration says "hai mươi lăm giây" and "hơn nửa câu đầu". The owner then asked not to
+  measure again. Wireframe cut ~57 s, −16 LUFS.
+- **Still a wireframe** (owner): no sound effects, UI and motion not final, no music, vertical cut, download link.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: video 1 v5, maker voice and look A
+
+- **Context**: on v4 the owner said (verbatim): "chúng ta không cần phải nói là sử dụng một công cụ mà là chúng ta nói
+  là chúng ta xây ra một cái tính năng để phục vụ cho cái nhu cầu của chúng ta", wanted a product-then-feature intro
+  with linking words, and did not like the look. In the media-forge reference library the owner picked two refs to
+  combine (an AI-tool ad with word-by-word type on a colour mist; a motion piece with glass UI over a landscape and a
+  hold-then-switch) and asked for friendly backgrounds that show the product UI as on a computer screen.
+- **Decision** (owner): script v5 in a maker's voice ("mình làm ra một tính năng cho chính mình dùng: nói là ra chữ"),
+  and look A of three the AI proposed: words on a pink mist for the problem, a logo bloom, a friendly Mac desktop with
+  the built chat window for the feature, a dark scene for the numbers, the mist again for the close.
+- **Done by the AI**: seven narration clips (Trung) generated; timings cut from each clip's measured pauses; the key goes
+  down after the narrator finishes so the app voice never overlaps him. Data unchanged from v4 (same dictation, replies,
+  26.3 s). Cut: ~74 s, −16 LUFS.
+- **Not done**: the desktop wallpaper is drawn in SVG, not a Higgsfield image (the in-app browser is not signed in to
+  Higgsfield); music, vertical cut, download link.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: video 1 script rewritten as spoken language
+
+- **Context**: after the second cut the owner said the real problem was the voice script: "văn viết tóm tắt", no
+  friendly spoken tone, no link between sentences. Then the brief (verbatim): "cứ so sánh với typing thông thường,
+  không cần nói cụ thể là gõ telex. nói về việc là bạn sử dụng AI và chat với nó rất nhiều hoặc là bạn có nhiều ý tưởng
+  trong đầu và muốn chat ra nhưng việc gõ tay sẽ mất thời gian và việc nói sẽ nhanh hơn nên là mình sẽ sử dụng thử sử
+  dụng công cụ này để hỗ trợ cái việc là chuyển giọng nói thành text một cách chính xác và nhanh chóng".
+- **Decision** (owner, brief above): compare with ordinary typing, never name Telex; the content stresses fast, accurate
+  speech to text for someone who chats with AI all day and has more ideas than the hands can type.
+- **Done by the AI**: script v4 written as a friend talking ("mình" and "bạn", linked with "mà", "nên", "rồi"), checked
+  by the studio's Vietnamese naturalness gate (0 findings); the three lines spoken into the app made shorter; all voices
+  regenerated; the three lines dictated again through SpeakEase; replies re-fetched.
+- **Real numbers that changed the script**: the three turns took 26.3 s to input; typing by hand at 40 words a minute
+  reached about 67 % of the first line, so the narration says "hơn nửa câu đầu" (the draft said "chưa tới nửa", which
+  the data did not support). Turn 3 was reworded because the word "giọng" was heard as "Dòng" twice (the Northern
+  voice merges gi and d); results are never edited in the cut.
+- **Not done**: music (no cleared source), vertical cut, download link.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: video 1 story and look redone
+
+- **Context**: the first built cut of video 1 was a race between two clocks. Owner's verdict (verbatim): "dở quá, nó
+  không hề có flow câu truyện rõ ràng nào cả. phong cách video cũng không đẹp. Tham khảo thư viện để học phong cách
+  nhé". The AI studied the media-forge reference library (the Supabase and chat-app promos, the Flowchart film) and
+  offered three story arcs and three looks.
+- **Owner's choice**: story = "Ý nghĩ chạy nhanh hơn ngón tay" (hook on the slow Telex pain, hold a key and speak,
+  the sound wave becomes text in the chat box, three turns follow, proof 32 s and 3/3 against 56 % of turn 1, close
+  "Gõ ít đi, nói nhiều hơn"); look = dark ground with one glowing pink accent.
+- **Not chosen**: three benefit lines with one proof each; a developer's afternoon told as a story; a light clean look
+  like the Flowchart film; a warm cinematic look.
+- **Consequences**: the data stays real (same dictation, times and replies); new narration lines in the same male
+  voice; the earlier cut is archived outside this repo.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: video 1 is a built UI fed with real data
+
+- **Context**: recording the real screen kept failing (the chat window could not be driven, other apps took focus).
+- **Owner's answer** (verbatim): "quay bằng Claude coden nhé. Tôi nghĩ chúng ta nên làm theo hướng xây UI mô phỏng thay
+  vì quay màn hình thật nhé." Follow-up picks: a Claude Code style chat window; real data.
+- **Decision** (owner): video 1 is a built animation of a Claude Code style chat (no maker's logo), not a screen
+  recording. The dictated text is what SpeakEase really produced from the AI voice, the input times are measured, and
+  the AI's replies are real Claude Code answers to the three turns. Only the window is drawn.
+- **Not chosen**: recording the real screen; writing the text, times and replies by hand.
+- **Consequences**: supersedes "the text on screen is what the app really produced ... played into its microphone" as
+  a screen recording rule for video 1; the rule now means the data, not the pixels. Spec rules and production notes.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: video 1 production choices (round 3)
+
+- **Context**: the owner asked to finish video 1 now; four things blocked it (0.1.1 installed, no way to feed the AI
+  voice into the mic, who types the Telex side, no download page). Option form, 29/10.
+- **Owner's answers** (near-verbatim): version = record now on 0.1.1; voice into the app = install BlackHole (virtual
+  audio device); AI chat = Claude, prompts sent from the owner's signed-in account; Telex side = "Máy gõ, không cần
+  ghi mô phỏng."; closing line = "Gõ ít đi, nói nhiều hơn. SpeakEase, miễn phí cho Mac."; voices = the AI picks the
+  clearest; end-card link = left blank, inserted when publishing returns the page.
+- **Not chosen**: waiting for 0.1.2; a speaker near the mic; ChatGPT or Gemini; the owner typing; a "simulated" label;
+  dropping the split screen; a temporary GitHub link.
+- **Risks raised by the AI**: an unlabelled scripted typist would make the race staged, so the script types at a
+  realistic fast human Telex pace (40 words a minute, faster than most people), with Telex keystrokes, so the
+  comparison does not flatter speaking; the timers stay measured from the takes. Video 1 shows 0.1.1 UI, which may
+  differ from the next release.
+- **Update, same day**: the BlackHole installer stopped at its password prompt and left no driver. JoyCast, already
+  installed, gives the same loopback (tested: silence -91 dB, voice -28 dB, turn 3 transcribed correctly), so the
+  takes use JoyCast and nothing new is installed.
+- **Consequences**: spec status table and open list; scripts' recording, end-card and owner to-do lines. Video files
+  live outside this repo.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: the in-app voice is female, the narrator male
+
+- **Context**: the second AI voice (spoken into the app) was open: gender, age, accent.
+- **Owner's answer** (verbatim): "giọng nữ nhé, dễ nghe là được"
+- **Decision** (owner): a female voice that is easy to listen to; age and accent left to whatever sounds clearest.
+- **Narrator** (owner, same day, verbatim): "Giọng dẫn chuyện dùng giọng nam." Proposed by the AI so the two
+  voices never blur together.
+- **Consequences**: spec voices row, scripts' voice convention and owner to-do, storyboard notes.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: a second AI voice speaks into the app
+
+- **Context**: round 2 decided the owner speaks every line into the app and an AI voice only narrates.
+- **Owner's answer** (verbatim): "voice nói hảy dùng một voice AI khác nhé, không cần tôi phải thu âm."
+- **Decision** (owner): a second AI voice, clearly different from the narrator, speaks every line into SpeakEase; the
+  owner records nothing. Supersedes "the owner speaks, the AI voice only narrates" (round 2).
+- **Risks raised by the AI**: the text shown must still be SpeakEase's real result, so the generated audio is played
+  into the app's microphone, either from a speaker near the Mac's mic (nothing to install, some quality loss) or
+  through a virtual audio device such as BlackHole (cleanest, but new software, owner approval first); an AI voice
+  reads more clearly than a person, so each video carries a small "Giọng đọc AI" label while it speaks; generating
+  the voice costs credits (consent from round 1 covers AI voices).
+- **Consequences**: spec voices row, rules and production notes; scripts' voice convention and every spoken-line
+  label; storyboard notes and frame label updated. Open: which voice, and which playback route.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: video 1 adds a cursor close-up and new spoken lines
+
+- **Context**: the owner reviewed the three-turn storyboard of video 1.
+- **Owner's answer** (verbatim): "thêm scene để thể hiện là nội dung được điền thẳng vào input đang có cursor. Tiện
+  thể sửa lại nội dung nói demo phù hợp hơn hiện tại tôi thấy chưa hay"
+- **Decision** (owner): a scene shows the text landing straight in the focused input. Applied by the AI as a 7 s
+  close-up of the chat input during turn 1 (cursor blinking, recording pill while speaking, the sentence appearing in
+  the field with the cursor at its end, no cut between release and text); video 1 is now ~47 s in seven shots.
+- **New spoken lines** (AI proposal, owner to confirm): the side project is a small expense app that reads receipt
+  photos; turn 1 asks for the shortest first-run flow, turn 2 asks how to handle a blurry or incomplete receipt,
+  turn 3 asks for three short welcome lines. Replaces the voice-notes app for older people.
+- **Risk raised by the AI**: words like "app" and "hoá đơn" are tested once with the chosen model before recording;
+  Custom words fix them if needed.
+- **Consequences**: video 1 script and spec row rewritten; storyboard redrawn as seven shots.
+- **Reversal**: a new entry here.
+- **Update, same day** (owner, verbatim): "hay viết nội dung theo hướng là đang phat triển rồi, chứ không phải phát
+  triển từ đầu". The lines now show an app already in testing: turn 1 brings user feedback (about 300 testers say the
+  receipt step misreads the total) and asks for three quick fixes; turn 2 picks one fix and asks for a feature
+  description with acceptance criteria; turn 3 asks for release notes. Still an AI proposal, owner to confirm.
+
+## 2026-10-29 · Video campaign: video 1 becomes a three-turn AI chat race
+
+- **Context**: the owner reviewed the video 1 storyboard with a single prompt.
+- **Owner's answer** (verbatim): "tôi muốn demo theo hướng chat liên tục nhiều lượt nhé. thể thấy rõ tốc độ nhé."
+- **Decision** (owner): video 1 shows a continuous multi-turn chat. Applied by the AI as three turns about the same
+  side project, both sides asking the same three questions; a turn counter per side; ~45 s instead of ~35 s.
+- **Risks raised by the AI**: AI answer time differs between sides, so the timers run only while text is entered and
+  stop while the AI answers; the AI's real answers appear, smaller and dimmer, and turns 2-3 are adjusted on the day
+  to follow the real answers.
+- **Consequences**: script and spec row for video 1 rewritten; storyboard redrawn as six shots.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: demo content is chatting with AI to build a product
+
+- **Context**: the owner reviewed the landscape storyboard of video 1, whose sample line was a family message.
+- **Owner's answer** (verbatim): "tôi muốn nội dung chúng ta demo là liên quan đến việc chat với ai để phát triển sản
+  phẩm nhé."
+- **Decision** (owner): the demo content is a prompt to an AI chat about developing a product. Applied by the AI to
+  the two AI-chat videos: video 1 (hook "Cùng một prompt: gõ Telex hay nói?", a short prompt asking for first-version
+  features) and video 3 (a long prompt asking for user stories and risks). Videos 2 and 4-8 keep their own scenes
+  unless the owner extends this.
+- **Risk raised by the AI**: the licence forbids use at work, so the demo shows the owner's own small side project
+  ("một app nhỏ"), never a company product; the spec rule now says so.
+- **Consequences**: scripts for videos 1 and 3, spec lineup row 1 and the personal-use rule updated; the video 1
+  storyboard redrawn with the new prompt.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign: landscape 16:9 first
+
+- **Context**: the owner reviewed a sample storyboard of video 1, drawn in vertical 9:16 as the plan said.
+- **Owner's answer** (verbatim): "tôi muốn chúng ta làm video ngang thông thường trước nhé."
+- **Decision** (owner): every video is made first in landscape 16:9; vertical 9:16 cuts for TikTok and Reels come
+  later, reframed from the landscape edit. **Not chosen**: vertical first.
+- **Risk raised by the AI**: landscape fits the owner's Facebook and the AI groups; on TikTok and Reels it plays
+  small with bars, so those channels wait for the vertical cuts.
+- **Consequences**: `specs/2026-10-29-video-campaign.md` rules and `specs/2026-10-29-video-campaign-scripts.md`
+  frame line updated; the video 1 storyboard was redrawn in 16:9.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign lineup approved
+
+- **Context**: the owner read the eight-video lineup in `specs/2026-10-29-video-campaign.md`.
+- **Owner's answer** (verbatim): "Duyệt danh sách video. Viết kịch bản ngắn cho từng video và gửi yêu cầu trang tải
+  vào inbox của publishing."
+- **Decision** (owner): lineup 1-8 plus G approved; spec set to `approved`. Scripts in
+  `specs/2026-10-29-video-campaign-scripts.md`; the download page requested from the website (its own repo).
+- **AI corrections after approval, owner to confirm**: hook 1 "Gõ Telex 1 phút, hay nói 10 giây?" became "Cùng một
+  tin nhắn: gõ Telex hay nói?" because the times are not measured yet (the real timers are shown on screen); hook 5
+  "Tay mỏi? Chỉ cần giữ một phím" became "Tay mỏi? Để giọng nói gõ thay." because the default shortcut ⌥ Space is
+  two keys.
+- **Still open**: the closing line wording (scripts use the proposed one); the 0.1.2 release date.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign to introduce SpeakEase (round 2)
+
+- **Context**: round 1 left open how to widen the audience, the closing message, who speaks into the app on screen,
+  and the format for Facebook groups about AI. Option form, round 2, 29/10.
+- **Owner's answers** (near-verbatim): widen to AI chat users (speak Vietnamese prompts), English learners, people
+  who find typing hard (sore hands, older people); closing message ("Other"): "the message should be that the app
+  helps with speech-to-text tasks, because later we will also do things like statistics for meetings"; speech into
+  the app = the owner speaks, the AI voice only narrates; AI groups = a 60-90 s app introduction, and a video of
+  speaking Vietnamese prompts to an AI chat.
+- **Not chosen**: as named audiences, people already paying for a dictation app (the round 1 core, free instead of
+  paid, still stands), students, privacy-minded people, people with many voice messages or podcasts, personal
+  content creators; the closing lines "free, on your Mac", "speak instead of typing", "your voice never leaves the
+  Mac", one line per video; the AI voice speaking into the app; text only; a post with stills, an install guide,
+  the Vietnamese model table.
+- **Risks raised by the AI**: meeting statistics are not built, so no video shows or promises them; the message
+  stays broad ("speech-to-text tasks") so later features fit under it. Hard-to-type users: no medical claims.
+- **Consequences**: campaign plan in `specs/2026-10-29-video-campaign.md` (draft); the owner records the spoken
+  lines for each video; the AI Vietnamese voice is generated for narration only.
+- **Reversal**: a new entry here.
+
+## 2026-10-29 · Video campaign to introduce SpeakEase (round 1)
+
+- **Context**: the owner wants a campaign of short videos, each showing a few features against a user need or pain
+  point. The AI analysed the app (README, `goal.md`, `specs/2026-10-28-competitors.md`; 53 installer downloads and
+  0 stars on 2026-10-29) and proposed three strategies: A one pain point per video, B one "opponent" as the spine,
+  C a recurring character. Option form, round 1, 29/10.
+- **Owner's answers** (near-verbatim): strategy = B as the spine + A as satellites; opponents = typing with Telex/VNI
+  and the Mac's built-in Dictation; channels = TikTok, Facebook/Instagram Reels, plus "my personal Facebook, and
+  Facebook groups about AI (fewer videos there, leaning towards app-introduction videos)"; download link = a separate
+  download page on the website; target = no number, test to learn; version = release 0.1.2 first, then record;
+  UI in the videos = English, like the website article; voice = AI Vietnamese voice; cadence = 2 videos a week.
+  Audience (own words, "Other"): "from the start the app is for anyone who needs speech-to-text for free, using the
+  Mac's own resources instead of paying for outside apps; we can build on that, or think about which directions we
+  could widen it to, so it covers more needs and reaches more people."
+- **Not chosen**: A alone, B alone, C, review creators, build in public; Wispr Flow, cloud AI and phone typing as
+  opponents, or no comparison; YouTube, Threads/X, Product Hunt/Reddit, the Mac communities (Tinh tế, Voz, Mac
+  groups); a button in the existing website article, GitHub Releases, an own domain; a download target of 150, 300
+  or 1,000; recording on 0.1.1; Vietnamese UI or two editions; the owner's own voice, text and music only, a real
+  person on camera; 1, 3-4 a week or all at once.
+- **Risks raised by the AI**: the licence (PolyForm Noncommercial) forbids use at work, so messages stay on personal
+  use until the licence or sales decision changes; Apple Silicon only, and on-device AI cleanup needs Apple
+  Intelligence; an AI voice costs credits (picking it = consent). Still open: the owner's audience answer asks the AI
+  for ways to widen the audience; who speaks into the app on screen (the AI voice or the owner) is not decided.
+- **Consequences**: no download target, so the 4-week run is read against today's 53 downloads
+  (`gh api repos/wblekhoa/speakease/releases --paginate --jq '[.[].assets[].download_count] | add'`); recording
+  waits for the 0.1.2 release; the website needs a download page (website repo, deploy after its checks); videos
+  reuse the capture recipes made for the website article, and social posts pass the owner's review step. Round 2:
+  audience directions, the voice spoken into the app, the AI-group video format.
+- **Reversal**: a new entry here.
+
 ## 2026-10-29 · Meeting notes: live panel, Meetings page, consent line, templates (round 3)
 
 - **Context**: option form round 3 (29/10), the items round 2 left open, apart from the on-device model.
@@ -179,6 +761,26 @@ repo; each cites its source.
 - **Consequences**: draft spec to come (`specs/…-meeting-notes.md`); round 2 asks the details: the levels of live help,
   which apps are detected, the Meetings page, how long audio is kept, export, and the AI path for Macs without Apple
   Intelligence.
+- **Reversal**: a new entry here.
+
+## 2026-10-23 · Portfolio showcase page for SpeakEase (website), same frame as ReadEase
+
+- **Context**: the owner asked to analyse SpeakEase and build a showcase page on the personal website like the
+  ReadEase one (`website:/projects/readease`). The website has no SpeakEase article yet. Option form, 23/10.
+- **Owner's answers** (near-verbatim): frame = like ReadEase (cover, showcase slider, logic, direction, technology,
+  with images); moments = hold a key, speak, text lands in another app; AI cleanup original vs cleaned; translate
+  while speaking with the buttons on the recording pill; Files & links (drop a video, text in seconds); History with
+  originals and stats; live subtitles (beta, not released); the "other app" scene = a fake writing app (Notes/Mail)
+  built in the browser with the real recording pill; UI in English, speech in Vietnamese, one set for both editions;
+  look = AI scenes, warm dark ground, pink accents, on the theme of voice and text; version = 0.1.1 as released, the
+  new icon if 0.1.2 ships first; release = preview for the owner first, deploy after approval.
+- **Not chosen**: a shorter page; a story built around one long video; the owner recording the real screen;
+  stills only for the dictation scene; Vietnamese UI; one image set per edition; ReadEase's light paper materials;
+  a flat studio with drawn waveforms; waiting for 0.1.2.
+- **Risks raised by the AI and accepted**: the fake host app must read as macOS; live subtitles are not built, so any
+  image of them is a concept and must be labelled beta / not released in the article.
+- **Consequences**: dev-only showcase hooks in `src/dev/mockTauri.ts`; capture and record recipes in media-forge
+  `tooling/showcase/`; the article lives in the website repo.
 - **Reversal**: a new entry here.
 
 ## 2026-10-16 · Live subtitles beta: translated captions from one app's sound (round 1)
