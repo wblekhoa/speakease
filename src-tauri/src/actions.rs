@@ -18,6 +18,7 @@ use log::{debug, error, warn};
 use once_cell::sync::Lazy;
 use std::collections::HashMap;
 use std::future::Future;
+use std::path::Path;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tauri::Manager;
@@ -175,6 +176,16 @@ fn cleanup_grew_into_an_answer(raw: &str, cleaned: &str) -> bool {
 /// transcription".
 fn is_blank_transcription(transcription: &str) -> bool {
     transcription.trim().is_empty()
+}
+
+/// Removes the WAV of a cancelled dictation: it gets no History entry, so nothing
+/// else would ever delete it.
+fn discard_recording(wav_path: &Path) {
+    match std::fs::remove_file(wav_path) {
+        Ok(()) => {}
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => error!("Failed to delete the cancelled recording: {}", e),
+    }
 }
 
 async fn complete_unless_cancelled<F, C>(operation: F, is_cancelled: C) -> Option<F::Output>
@@ -849,7 +860,7 @@ impl ShortcutAction for TranscribeAction {
                 } else {
                     // Save WAV concurrently with transcription
                     let sample_count = samples.len();
-                    let file_name = format!("handy-{}.wav", chrono::Utc::now().timestamp());
+                    let file_name = format!("handy-{}.wav", chrono::Utc::now().timestamp_millis());
                     let wav_path = hm.recordings_dir().join(&file_name);
                     let wav_path_for_verify = wav_path.clone();
                     let samples_for_wav = samples.clone();
@@ -870,6 +881,15 @@ impl ShortcutAction for TranscribeAction {
                         Ok(Some(text)) if !text.trim().is_empty() => Ok(text),
                         Ok(_) => tm.transcribe(samples),
                         Err(err) => Err(err),
+                    };
+
+                    // Every cancel from here on ends the same way. Call it only
+                    // after the WAV save has finished, or the file comes back.
+                    let abandon = |stage: &str| {
+                        debug!("Transcription operation cancelled {stage}");
+                        discard_recording(&wav_path_for_verify);
+                        utils::hide_recording_overlay(&ah);
+                        set_tray_state(&ah, TrayIconState::Idle);
                     };
 
                     // Await WAV save and verify
@@ -897,9 +917,7 @@ impl ShortcutAction for TranscribeAction {
                     };
 
                     if rm.was_cancelled_since(cancel_generation) {
-                        debug!("Transcription operation cancelled before output handling");
-                        utils::hide_recording_overlay(&ah);
-                        set_tray_state(&ah, TrayIconState::Idle);
+                        abandon("before output handling");
                         return;
                     }
 
@@ -936,16 +954,12 @@ impl ShortcutAction for TranscribeAction {
                             )
                             .await
                             else {
-                                debug!("Transcription operation cancelled during output handling");
-                                utils::hide_recording_overlay(&ah);
-                                set_tray_state(&ah, TrayIconState::Idle);
+                                abandon("during output handling");
                                 return;
                             };
 
                             if rm.was_cancelled_since(cancel_generation) {
-                                debug!("Transcription operation cancelled before paste");
-                                utils::hide_recording_overlay(&ah);
-                                set_tray_state(&ah, TrayIconState::Idle);
+                                abandon("before paste");
                                 return;
                             }
 
@@ -1000,11 +1014,7 @@ impl ShortcutAction for TranscribeAction {
                         }
                         Err(err) => {
                             if rm.was_cancelled_since(cancel_generation) {
-                                debug!(
-                                    "Transcription operation cancelled after transcription error"
-                                );
-                                utils::hide_recording_overlay(&ah);
-                                set_tray_state(&ah, TrayIconState::Idle);
+                                abandon("after transcription error");
                                 return;
                             }
 
@@ -1247,6 +1257,24 @@ mod tests {
 #[cfg(test)]
 mod speakease_tests {
     use super::*;
+
+    // SE-REC-013
+    #[test]
+    fn a_cancelled_dictation_leaves_no_recording() {
+        let dir = tempfile::tempdir().unwrap();
+        let cancelled = dir.path().join("handy-2.wav");
+        let listed = dir.path().join("handy-1.wav");
+        for path in [&cancelled, &listed] {
+            crate::audio_toolkit::save_wav_file(path, &[0.0; 160]).unwrap();
+        }
+
+        discard_recording(&cancelled);
+        assert!(!cancelled.exists());
+        assert!(listed.exists());
+
+        // A save that failed leaves nothing to remove.
+        discard_recording(&cancelled);
+    }
 
     // SE-AI-001
     #[test]

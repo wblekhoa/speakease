@@ -45,17 +45,19 @@ or code named in Evidence.
 | SE-REC-010 | In a batch run (dictation that is not streamed live, re-transcription, files, the command line), custom words are handed to a transcribe-cpp model as its vocabulary when the loaded model formats one (Qwen3-ASR); a live streaming run does not pass them; the whisper family keeps them in its initial prompt, and other models get neither. The spelling correction after the run still applies to every model but Whisper.                                                                                          | live                                | `src-tauri/src/managers/transcription.rs` (`custom_words_become_the_vocabulary_only_where_the_model_formats_one`; no run with a real model)                                                                  |
 | SE-REC-011 | The on-device filter removes no Vietnamese word. "ờ", "ờm", "ừm" can be a hesitation or a real answer ("Ờ, được"), so Vietnamese fillers are removed only by the AI tidy step, which reads the sentence.                                                                                                                                                                                                                                                                                                                 | live                                | `src-tauri/src/audio_toolkit/text.rs` (`vietnamese_text_keeps_every_word_on_the_mac`)                                                                                                                        |
 | SE-REC-012 | On macOS the pasted text stays on the clipboard for 1 second after the paste keystroke, then the previous clipboard (text or image) comes back in the background; if something was copied in between, that copy stays. A paste made within that second still gives back the clipboard from before the first one. The text is marked so that clipboard managers skip it. Quitting the app within the second leaves the text on the clipboard.                                                                             | live                                | `src-tauri/src/clipboard_restore.rs` (`a_target_that_reads_late_still_gets_the_transcript`, `a_copy_made_after_the_paste_is_not_overwritten`, `a_second_paste_takes_over_the_clipboard_the_first_one_saved`) |
+| SE-REC-013 | Cancelling a dictation while it is transcribing or in its AI steps deletes its recording: nothing is pasted, no History entry is made and no audio stays on the disk. A cancel that lands after the entry is saved only stops the paste.                                                                                                                                                                                                                                                                                 | live                                | `src-tauri/src/actions.rs` (`a_cancelled_dictation_leaves_no_recording`)                                                                                                                                     |
 
 ## States and transitions
 
-| State              | Trigger                                | Next state                       | Edge case                                                                 |
-| ------------------ | -------------------------------------- | -------------------------------- | ------------------------------------------------------------------------- |
-| idle               | dictation shortcut pressed             | recording                        | no model ready → error toast, stays idle                                  |
-| recording (held)   | key released after the threshold       | transcribing                     | key auto-repeat counts as one long hold                                   |
-| recording (tapped) | next press                             | transcribing                     | release of the tapping key is ignored                                     |
-| recording          | Esc                                    | idle                             | nothing is pasted; the next press starts a fresh recording                |
-| transcribing       | text produced                          | pasting (after AI steps, if any) | Auto without detection: an empty run in one language retries in the other |
-| transcribing       | nothing usable in every language tried | idle (error toast)               | the recording stays in History for re-transcription                       |
+| State              | Trigger                                          | Next state                       | Edge case                                                                                       |
+| ------------------ | ------------------------------------------------ | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| idle               | dictation shortcut pressed                       | recording                        | no model ready → error toast, stays idle                                                        |
+| recording (held)   | key released after the threshold                 | transcribing                     | key auto-repeat counts as one long hold                                                         |
+| recording (tapped) | next press                                       | transcribing                     | release of the tapping key is ignored                                                           |
+| recording          | Esc                                              | idle                             | nothing is pasted; the next press starts a fresh recording                                      |
+| transcribing       | text produced                                    | pasting (after AI steps, if any) | Auto without detection: an empty run in one language retries in the other                       |
+| transcribing       | nothing usable in every language tried           | idle (error toast)               | the recording stays in History for re-transcription                                             |
+| transcribing       | Cancel (the pill's X, the tray menu, `--cancel`) | idle                             | also during the AI steps; Esc works only while recording; the recording is deleted (SE-REC-013) |
 
 ## Fixed vs flexible
 
@@ -69,6 +71,7 @@ or code named in Evidence.
 
 ## Change log
 
+- 2026-12-22: SE-REC-013 added - a dictation cancelled while transcribing used to leave its WAV on the disk, unlisted.
 - 2026-12-24: SE-REC-012 added. The previous clipboard used to come back 60 ms after the keystroke; in two recorded
   runs on 12/11 TextEdit read it too late, found the image that had been put back, and stayed empty while the log
   said the paste had worked. Handy has the same bug (cjpais/Handy#502); the approach follows its open fix, #2514.
