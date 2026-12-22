@@ -4,7 +4,7 @@ type: logic
 product: speakease
 title: "SpeakEase — Dictation (logic)"
 status: active
-updated: 2026-10-14
+updated: 2026-12-22
 summary: "Rules for turning speech into text: language fallback, model suggestions measured on Vietnamese, and long audio split at pauses so nothing is dropped (SE-REC)."
 tags: [area/audio, area/i18n, stack/rust]
 reqPrefix: SE-REC
@@ -40,17 +40,19 @@ or code named in Evidence.
 | SE-REC-006 | For Vietnamese, only models measured on Vietnamese are suggested, best by word error rate first; "balanced" is within 1.5 points of the best and faster; "live" needs streaming; no model is suggested twice.                                                                                       | live                                | `src/lib/utils/modelPicks.test.ts`                                                                        |
 | SE-REC-007 | With no language chosen ("all"), no model is suggested.                                                                                                                                                                                                                                             | live                                | `src/lib/utils/modelPicks.test.ts`                                                                        |
 | SE-REC-008 | Audio longer than 30 s is cut at its quietest moments into pieces of at most 30 s, each run on its own and joined in order; a piece the engine truncates is halved and run again: no stretch of speech is dropped, whatever the model. Applies to dictation, re-transcription and the command line. | live                                | `src-tauri/src/managers/transcription.rs` (`long_audio_is_cut_in_the_quiet_into_pieces_that_cover_it`)    |
+| SE-REC-009 | Cancelling a dictation while it is transcribing or in its AI steps deletes its recording: nothing is pasted, no History entry is made and no audio stays on the disk. A cancel that lands after the entry is saved only stops the paste.                                                            | live                                | `src-tauri/src/actions.rs` (`a_cancelled_dictation_leaves_no_recording`)                                  |
 
 ## States and transitions
 
-| State              | Trigger                                | Next state                       | Edge case                                                                 |
-| ------------------ | -------------------------------------- | -------------------------------- | ------------------------------------------------------------------------- |
-| idle               | dictation shortcut pressed             | recording                        | no model ready → error toast, stays idle                                  |
-| recording (held)   | key released after the threshold       | transcribing                     | key auto-repeat counts as one long hold                                   |
-| recording (tapped) | next press                             | transcribing                     | release of the tapping key is ignored                                     |
-| recording          | Esc                                    | idle                             | nothing is pasted; the next press starts a fresh recording                |
-| transcribing       | text produced                          | pasting (after AI steps, if any) | Auto without detection: an empty run in one language retries in the other |
-| transcribing       | nothing usable in every language tried | idle (error toast)               | the recording stays in History for re-transcription                       |
+| State              | Trigger                                          | Next state                       | Edge case                                                                                       |
+| ------------------ | ------------------------------------------------ | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| idle               | dictation shortcut pressed                       | recording                        | no model ready → error toast, stays idle                                                        |
+| recording (held)   | key released after the threshold                 | transcribing                     | key auto-repeat counts as one long hold                                                         |
+| recording (tapped) | next press                                       | transcribing                     | release of the tapping key is ignored                                                           |
+| recording          | Esc                                              | idle                             | nothing is pasted; the next press starts a fresh recording                                      |
+| transcribing       | text produced                                    | pasting (after AI steps, if any) | Auto without detection: an empty run in one language retries in the other                       |
+| transcribing       | nothing usable in every language tried           | idle (error toast)               | the recording stays in History for re-transcription                                             |
+| transcribing       | Cancel (the pill's X, the tray menu, `--cancel`) | idle                             | also during the AI steps; Esc works only while recording; the recording is deleted (SE-REC-009) |
 
 ## Fixed vs flexible
 
@@ -64,5 +66,6 @@ or code named in Evidence.
 
 ## Change log
 
+- 2026-12-22: SE-REC-009 added - a dictation cancelled while transcribing used to leave its WAV on the disk, unlisted.
 - 2026-10-14: SE-REC-008 added - long audio is split at silences (Cohere dropped the middle of a 70 s clip).
 - 2026-10-11: created; REQ-IDs added as one-line comments next to the evidence in the same commit.

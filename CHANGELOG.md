@@ -7,6 +7,9 @@ come from merging Handy are summarised, not repeated.
 
 - **New app icon** that macOS 26 and later show whole, instead of inside a grey
   box: the pink speech bubble now sits, in white, on a pink rounded square.
+- **Cancelling a dictation deletes its recording.** Cancelling while
+  SpeakEase was transcribing (the X on the recording pill, or Cancel in the menu
+  bar) used to leave the audio file on the Mac, unseen in History.
 
 ## 0.1.1 — 2026-10-15
 

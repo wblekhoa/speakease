@@ -101,28 +101,28 @@ Transitions and edge cases belong to the logic documents. This table only aligns
 
 How a dictation ends decides what is kept:
 
-| Ending                 | Pasted                    | History entry                    |
-| ---------------------- | ------------------------- | -------------------------------- |
-| Text recognised        | AI version, else Original | yes, if the recording was saved  |
-| Recognition fails      | nothing                   | yes, empty, so it can be retried |
-| Cancelled at any point | nothing                   | no                               |
+| Ending            | Pasted                    | History entry                                    |
+| ----------------- | ------------------------- | ------------------------------------------------ |
+| Text recognised   | AI version, else Original | yes, if the recording was saved                  |
+| Recognition fails | nothing                   | yes, empty, so it can be retried                 |
+| Cancelled         | nothing                   | no (yes, if already saved when the cancel lands) |
 
 ## Screens and the rules they follow
 
-| Screen                    | Component                                                                                       | Rules                                                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Any app, by shortcut      | `src-tauri/src/transcription_coordinator.rs` (`CoordinatorState`)                               | SE-REC-001, SE-REC-002, SE-REC-003, SE-REC-004, SE-REC-005, SE-REC-008, SE-AI-001, SE-AI-002 |
-| Recording pill            | `src/overlay/RecordingOverlay.tsx` (`OverlayState`)                                             | SE-AI-011                                                                                    |
-| Speak                     | `src/components/settings/speak/SpeakPage.tsx` (`SpeakPage`)                                     | SE-REC-006, SE-REC-007, SE-AI-004, SE-AI-005, SE-AI-010                                      |
-| Files & links             | `src/components/settings/files/FilesPage.tsx` (`FilesPage`)                                     | SE-FILE-001, SE-FILE-002, SE-FILE-003, SE-FILE-004, SE-FILE-005, SE-FILE-006                 |
-| History                   | `src/components/settings/history/HistorySettings.tsx` (`HistorySettings`)                       | SE-HIST-001, SE-HIST-002, SE-HIST-003, SE-FILE-003, SE-REC-008                               |
-| Recognition               | `src/components/settings/recognition/RecognitionSettings.tsx` (`RecognitionSettings`)           | SE-REC-006, SE-REC-007                                                                       |
-| AI & Translate            | `src/components/settings/post-processing/PostProcessingSettings.tsx` (`PostProcessingSettings`) | SE-AI-005, SE-AI-007, SE-AI-008, SE-AI-009                                                   |
-| App                       | `src/components/settings/app/AppSettings.tsx` (`AppSettings`)                                   | SE-APP-008, SE-APP-009, SE-APP-011                                                           |
-| Side column               | `src/components/Sidebar.tsx` (`Sidebar`)                                                        | SE-APP-001, SE-APP-002, SE-APP-003, SE-APP-004, SE-APP-005, SE-APP-006, SE-APP-011           |
-| First launch              | `src/App.tsx` (`checkOnboardingStatus`)                                                         | SE-APP-010                                                                                   |
-| Tray and app menu         | `src-tauri/src/tray.rs` (`TrayIconState`)                                                       | SE-APP-007, SE-APP-009, SE-AI-011                                                            |
-| Notices inside the window | `src/App.tsx` (`ai-step-skipped`)                                                               | SE-AI-003                                                                                    |
+| Screen                    | Component                                                                                       | Rules                                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Any app, by shortcut      | `src-tauri/src/transcription_coordinator.rs` (`CoordinatorState`)                               | SE-REC-001, SE-REC-002, SE-REC-003, SE-REC-004, SE-REC-005, SE-REC-008, SE-REC-009, SE-AI-001, SE-AI-002 |
+| Recording pill            | `src/overlay/RecordingOverlay.tsx` (`OverlayState`)                                             | SE-AI-011                                                                                                |
+| Speak                     | `src/components/settings/speak/SpeakPage.tsx` (`SpeakPage`)                                     | SE-REC-006, SE-REC-007, SE-AI-004, SE-AI-005, SE-AI-010                                                  |
+| Files & links             | `src/components/settings/files/FilesPage.tsx` (`FilesPage`)                                     | SE-FILE-001, SE-FILE-002, SE-FILE-003, SE-FILE-004, SE-FILE-005, SE-FILE-006                             |
+| History                   | `src/components/settings/history/HistorySettings.tsx` (`HistorySettings`)                       | SE-HIST-001, SE-HIST-002, SE-HIST-003, SE-FILE-003, SE-REC-008                                           |
+| Recognition               | `src/components/settings/recognition/RecognitionSettings.tsx` (`RecognitionSettings`)           | SE-REC-006, SE-REC-007                                                                                   |
+| AI & Translate            | `src/components/settings/post-processing/PostProcessingSettings.tsx` (`PostProcessingSettings`) | SE-AI-005, SE-AI-007, SE-AI-008, SE-AI-009                                                               |
+| App                       | `src/components/settings/app/AppSettings.tsx` (`AppSettings`)                                   | SE-APP-008, SE-APP-009, SE-APP-011                                                                       |
+| Side column               | `src/components/Sidebar.tsx` (`Sidebar`)                                                        | SE-APP-001, SE-APP-002, SE-APP-003, SE-APP-004, SE-APP-005, SE-APP-006, SE-APP-011                       |
+| First launch              | `src/App.tsx` (`checkOnboardingStatus`)                                                         | SE-APP-010                                                                                               |
+| Tray and app menu         | `src-tauri/src/tray.rs` (`TrayIconState`)                                                       | SE-APP-007, SE-APP-009, SE-AI-011                                                                        |
+| Notices inside the window | `src/App.tsx` (`ai-step-skipped`)                                                               | SE-AI-003                                                                                                |
 
 ## Known gaps
 
@@ -131,7 +131,7 @@ Behaviour found in the code on 2026-12-22 that no rule covers. Each needs an own
 | Gap | What the code does today                                                                                                                                                                 | In code                                                                   |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | G1  | Re-transcribe replaces the AI version: it runs the selected prompt if the dictation asked for AI, whatever steps it used first (a translation is not repeated), and otherwise clears it. | `src-tauri/src/commands/history.rs` (`retry_history_entry_transcription`) |
-| G2  | Cancelling while a dictation is transcribing leaves its WAV in `recordings` with no entry, so clean-up and Delete never reach it.                                                        | `src-tauri/src/actions.rs` (`was_cancelled_since`)                        |
+| G2  | Recordings left by dictations cancelled in versions up to 0.1.1 stay in `recordings` with no entry; SE-REC-009 stops new ones but nothing removes the old ones.                          | `src-tauri/src/actions.rs` (`discard_recording`)                          |
 | G3  | Automatic clean-up and kept entries decide what the user loses, and have no rule ID.                                                                                                     | `src-tauri/src/managers/history.rs` (`cleanup_old_entries`)               |
 | G4  | A shortcut pressed while the last dictation is still processing is remembered and starts the next recording; a second press can cancel that.                                             | `src-tauri/src/transcription_coordinator.rs` (`classify_busy_input`)      |
 
@@ -142,4 +142,5 @@ Behaviour found in the code on 2026-12-22 that no rule covers. Each needs an own
 
 ## Change log
 
+- 2026-12-22: G2 narrowed to old leftovers; SE-REC-009 covers new cancels.
 - 2026-12-22: created as the pilot of a shared product model for JAK products.
