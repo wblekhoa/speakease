@@ -15,11 +15,12 @@
     "format:frontend": "prettier --write .",
     "format:backend": "cd src-tauri && cargo fmt",
     "test:keyboard": "bun src/lib/utils/keyboard.test.ts",
-    "test:unit": "bun src/lib/utils/keyboard.test.ts && bun src/lib/utils/modelPicks.test.ts && bun src/lib/utils/sidebarWidth.test.ts && bun src/lib/utils/progressEstimate.test.ts && bun src/lib/fileQueue.test.ts",
+    "test:unit": "bun src/lib/utils/keyboard.test.ts && bun src/lib/utils/modelPicks.test.ts && bun src/lib/utils/sidebarWidth.test.ts && bun src/lib/utils/progressEstimate.test.ts && bun src/lib/fileQueue.test.ts && bun run check:product-model",
     "test:playwright": "playwright test",
     "test:playwright:ui": "playwright test --ui",
     "check:translations": "bun scripts/check-translations.ts",
     "check:model-languages": "bun scripts/check-model-language-coverage.ts",
+    "check:product-model": "bun scripts/check-product-model.ts",
     "postinstall": "bun scripts/check-nix-deps.ts"
   },
   "dependencies": {

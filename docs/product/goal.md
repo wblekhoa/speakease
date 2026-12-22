@@ -4,7 +4,7 @@ type: goal
 product: speakease
 title: "SpeakEase — Product goal"
 status: active
-updated: 2026-11-11
+updated: 2026-12-22
 summary: "Why SpeakEase exists: on-device Vietnamese-first dictation for Mac users who write a lot, its promise, audience, success measures and non-goals."
 tags: [area/audio, area/ai, surface/macos]
 ---
@@ -49,6 +49,7 @@ tags: [area/audio, area/ai, surface/macos]
 
 ## Links
 
+- Start here: `systems/app/system.md` (terms, data, states, which screen follows which rule)
 - UX: `ux/dictation.md` · `ux/ai-cleanup.md` · `ux/history.md`
 - Logic: `logic/dictation.md` · `logic/ai-cleanup.md` · `logic/history.md`
 - Decisions: `decisions.md` · Releases: `releases.md`
@@ -58,3 +59,4 @@ tags: [area/audio, area/ai, surface/macos]
 
 - 2026-10-11: created (doc-engine rollout); measures read from the GitHub API on this date.
 - 2026-11-11: installer downloads read per asset; the summed count was mostly update checks (`decisions.md`).
+- 2026-12-22: linked the product model (`systems/app/system.md`); goal unchanged.
