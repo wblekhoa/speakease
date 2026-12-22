@@ -147,7 +147,8 @@ const models = structuredClone(modelsFixture) as Json[];
 
 // `?showcase=en|vi` sets the interface language for showcase captures (website, 23/10); speech stays Vietnamese.
 const showcaseLang = new URLSearchParams(location.search).get("showcase");
-if (showcaseLang === "en" || showcaseLang === "vi") settings.app_language = showcaseLang;
+if (showcaseLang === "en" || showcaseLang === "vi")
+  settings.app_language = showcaseLang;
 
 // `?onboarding` previews first run: nothing downloaded, onboarding not done.
 if (new URLSearchParams(location.search).has("onboarding")) {
