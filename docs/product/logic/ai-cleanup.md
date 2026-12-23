@@ -4,7 +4,7 @@ type: logic
 product: speakease
 title: "SpeakEase — AI cleanup and translation (logic)"
 status: active
-updated: 2026-11-10
+updated: 2026-12-23
 summary: "Rules for the AI steps after recognition: one AI switch, prompts, translation through English, skipped-step notices and output chips on the recording pill (SE-AI)."
 tags: [area/ai, area/translation, stack/rust]
 reqPrefix: SE-AI
@@ -68,6 +68,11 @@ or code named in Evidence.
 - None recorded.
 
 ## Change log
+
+- 2026-12-23: reviewed evidence changes since 2026-11-10: meeting engine selection and its CLI AI-off guard,
+  meeting shortcut availability and call-prompt setting, meeting command registration, onboarding and beta-page
+  presentation, and History card layout/statistics. Transcript fencing, dictation/translation shortcuts, skipped-step
+  notices and History rewrite handling are unchanged; no SE-AI rule changed.
 
 - 2026-11-10: SE-AI-013 - the user's own rewrite instruction on History cards (owner form, `decisions.md` 2026-11-10).
 - 2026-10-31: SE-AI-012 - the bundled server's prompt cache in RAM is capped (`--cache-ram`); at llama-server's
