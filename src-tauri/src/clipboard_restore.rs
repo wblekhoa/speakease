@@ -4,8 +4,8 @@
 //! it, and nothing reports when that was. Restoring 60 ms later let a busy
 //! target find the old clipboard instead of the transcript: old text went in
 //! (cjpais/Handy#502), or nothing at all when it held an image the target
-//! refuses. So the transcript stays for `HOLD` while the paste itself returns
-//! at once. A read receipt cannot replace the wait: a clipboard manager may
+//! refuses. So the transcript stays for `HOLD` without holding up
+//! the app. A read receipt cannot replace the wait: a clipboard manager may
 //! read first. Approach from cjpais/Handy#2514.
 
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -19,6 +19,7 @@ use objc2_foundation::{NSInteger, NSString};
 use tauri::AppHandle;
 
 use crate::clipboard::SavedClipboard;
+use crate::paste_tx::CONCEALMENT_TYPES;
 
 /// How long the transcript stays on the clipboard, counted from the keystroke.
 const HOLD: Duration = Duration::from_millis(1000);
@@ -33,16 +34,18 @@ struct Pending<T> {
 static PENDING: Mutex<Option<Pending<SavedClipboard>>> = Mutex::new(None);
 static NEXT_ID: AtomicU64 = AtomicU64::new(0);
 
-/// Puts `text` on the board. The returned count is the one AppKit gave when
+/// Puts `text` on the board, marked so that clipboard managers skip it. The returned count is the one AppKit gave when
 /// we took ownership, so a copy made right after it is never taken for ours.
 fn publish_on(board: &NSPasteboard, text: &str) -> Result<NSInteger, String> {
     let count = board.clearContents();
     // SAFETY: NSPasteboardTypeString is a read-only framework static.
-    if board.setString_forType(&NSString::from_str(text), unsafe { NSPasteboardTypeString }) {
-        Ok(count)
-    } else {
-        Err("Failed to write to clipboard".into())
+    if !board.setString_forType(&NSString::from_str(text), unsafe { NSPasteboardTypeString }) {
+        return Err("Failed to write to clipboard".into());
     }
+    for marker in CONCEALMENT_TYPES {
+        let _ = board.setString_forType(&NSString::from_str(""), &NSString::from_str(marker));
+    }
+    Ok(count)
 }
 
 pub(crate) fn publish(text: &str) -> Result<NSInteger, String> {
@@ -153,6 +156,18 @@ mod tests {
 
             restore_due.recv_timeout(Duration::from_secs(5)).unwrap();
             assert!(sent.elapsed() >= HOLD);
+        });
+    }
+
+    #[test]
+    fn publishing_marks_the_text_and_keeps_the_change_count() {
+        with_board(|board| {
+            let change_count = publish_on(board, "transcript").unwrap();
+            assert_eq!(board.changeCount(), change_count);
+            assert_eq!(text_on(board).as_deref(), Some("transcript"));
+            for marker in CONCEALMENT_TYPES {
+                assert!(board.stringForType(&NSString::from_str(marker)).is_some());
+            }
         });
     }
 

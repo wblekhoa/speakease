@@ -43,6 +43,9 @@ mod macos;
 mod windows;
 
 #[cfg(target_os = "macos")]
+pub(crate) use macos::CONCEALMENT_TYPES;
+
+#[cfg(target_os = "macos")]
 use macos as platform;
 #[cfg(target_os = "windows")]
 use windows as platform;
