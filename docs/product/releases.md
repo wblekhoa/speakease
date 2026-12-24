@@ -4,8 +4,8 @@ type: release
 product: speakease
 title: "SpeakEase — Releases"
 status: active
-updated: 2026-11-12
-summary: "What each published SpeakEase version shipped, through which channel and with which rules; 0.1.3 (a meeting's text stays on the Mac when the on-device model is picked) shipped on 12 Nov 2026, the same day as 0.1.2."
+updated: 2026-12-24
+summary: "What each published SpeakEase version shipped, through which channel and with which rules; 0.1.3 (a meeting's text stays on the Mac when the on-device model is picked) shipped on 12 Nov 2026, the same day as 0.1.2; 0.1.6 (dictated text lands in slow apps) on 24 Dec 2026."
 tags: [area/release, area/updater]
 relations:
   presentedBy: [github:wblekhoa/speakease/releases]
@@ -14,6 +14,26 @@ relations:
 # SpeakEase — Releases (newest first)
 
 Source of truth for details: `CHANGELOG.md` (repo root) and `gh release list -R wblekhoa/speakease`.
+
+## 0.1.6 - 2026-12-24
+
+- **What changed for users**: dictated text stays on the clipboard for one second after the paste, so a slow app gets
+  it, then the old copy (text or image) comes back. An overlong AI answer is no longer pasted as a cleanup.
+  Cancelling a dictation while it is transcribing deletes its recording.
+- **REQ-IDs shipped**: SE-REC-012, SE-REC-013, SE-AI-014.
+- **Channel**: GitHub release `v0.1.6` (tag on `8deae80`, 5 commits past 0.1.5) - `.dmg` / `.zip` (Developer ID
+  signed, notarized, stapled), the updater archive, and `latest.json` carrying its signature. Built from that commit
+  with `scripts/release-mac.sh` (no `--publish`) and, with CI green on it, published by hand with the script's own
+  `gh release create` line. Checked after publishing: the tag's commit, `releases/latest`, and the served
+  `latest.json`, updater archive, `.dmg` and `.zip` (each identical to the built file); the updater signature is
+  valid against the key in 0.1.5's `tauri.conf.json`, and the app in the updater archive is the built app.
+- **Not seen before release**: the build was not seen running on the build Mac: 0.1.5 was still installed and running
+  at release time. So no dictation with an image on the clipboard was watched in the app, and no in-app update from
+  0.1.5. The paste fix rests on its tests (`src-tauri/src/clipboard_restore.rs`); CI runs on Ubuntu, so they ran on
+  the build Mac only.
+- **Shown in**: https://github.com/wblekhoa/speakease/releases/tag/v0.1.6
+
+0.1.4 and 0.1.5 (both 2026-12-14) have no entry here; see `CHANGELOG.md`.
 
 ## 0.1.3 — 2026-11-12
 
