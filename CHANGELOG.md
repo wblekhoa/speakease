@@ -3,6 +3,19 @@
 All notable changes to SpeakEase. SpeakEase is built on Handy; changes that
 come from merging Handy are summarised, not repeated.
 
+## 0.1.6 — 2026-12-24
+
+- **Dictated text lands even when an app is slow.** SpeakEase used to give your
+  old clipboard back 60 ms after pasting, so a busy app could paste the old text,
+  or nothing at all when a picture was on the clipboard. The dictated text now
+  stays on the clipboard for one second, then your old copy comes back. Anything
+  you copy in between is left alone.
+- **AI cleanup no longer pastes an answer.** When the AI replies to what you said
+  instead of tidying it, SpeakEase drops the overlong result, pastes your own
+  words and says that the AI did not run.
+- **Cancelling a dictation deletes its recording.** Cancelling while SpeakEase
+  was transcribing used to leave the audio file on the Mac, unseen in History.
+
 ## 0.1.5 — 2026-12-14
 
 - **A smaller meeting bar you can move.** While a meeting records, the bar and
