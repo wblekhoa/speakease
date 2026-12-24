@@ -1,3 +1,5 @@
+#[cfg(target_os = "macos")]
+use crate::clipboard_restore;
 use crate::input::{self, EnigoState};
 #[cfg(target_os = "linux")]
 use crate::settings::TypingTool;
@@ -8,6 +10,8 @@ use std::process::Command;
 #[cfg(target_os = "linux")]
 use std::sync::OnceLock;
 use std::time::Duration;
+#[cfg(target_os = "macos")]
+use std::time::Instant;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_clipboard_manager::ClipboardExt;
 
@@ -41,6 +45,42 @@ fn write_text_to_clipboard(app_handle: &AppHandle, text: &str) -> Result<(), Str
         .map_err(|e| format!("Failed to write to clipboard: {}", e))
 }
 
+/// The clipboard as the user had it before a paste.
+pub(crate) struct SavedClipboard {
+    text: Option<String>,
+    image: Option<tauri::image::Image<'static>>,
+}
+
+impl SavedClipboard {
+    pub(crate) fn read(app_handle: &AppHandle) -> Self {
+        let clipboard = app_handle.clipboard();
+        let text = clipboard.read_text().ok().filter(|t| !t.is_empty());
+        // Only probe for an image when there is no text to restore. Text is by far the
+        // common case, and reading an image decodes the full bitmap, so this keeps the
+        // text path exactly as cheap as it was before.
+        let image = if text.is_none() {
+            clipboard.read_image().ok().map(|image| image.to_owned())
+        } else {
+            None
+        };
+        Self { text, image }
+    }
+
+    /// Text takes priority; an image is only restored when the clipboard held no
+    /// text at all, which is the case that used to silently wipe screenshots.
+    pub(crate) fn restore(self, app_handle: &AppHandle) {
+        if let Some(text) = self.text {
+            let _ = write_text_to_clipboard(app_handle, &text);
+        } else if let Some(image) = self.image {
+            info!("Restoring image to clipboard");
+            let _ = app_handle.clipboard().write_image(&image);
+        } else {
+            // Nothing was there to begin with — don't leave the transcription behind.
+            let _ = app_handle.clipboard().clear();
+        }
+    }
+}
+
 fn finish_clipboard_paste(
     paste_result: Result<(), String>,
     paste_delay_after_ms: u64,
@@ -52,6 +92,7 @@ fn finish_clipboard_paste(
 }
 
 /// Pastes text using the clipboard: saves current content, writes text, sends paste keystroke, restores clipboard.
+/// On macOS the restore comes later, in the background (see `clipboard_restore`).
 fn paste_via_clipboard(
     text: &str,
     app_handle: &AppHandle,
@@ -59,18 +100,21 @@ fn paste_via_clipboard(
     paste_delay_ms: u64,
     paste_delay_after_ms: u64,
 ) -> Result<(), String> {
-    let clipboard = app_handle.clipboard();
-    let saved_text = clipboard.read_text().ok().filter(|t| !t.is_empty());
-    // Only probe for an image when there is no text to restore. Text is by far the
-    // common case, and reading an image decodes the full bitmap, so this keeps the
-    // text path exactly as cheap as it was before.
-    let saved_image = if saved_text.is_none() {
-        clipboard.read_image().ok().map(|image| image.to_owned())
-    } else {
-        None
-    };
+    #[cfg(target_os = "macos")]
+    let saved = clipboard_restore::take_saved(app_handle);
+    #[cfg(not(target_os = "macos"))]
+    let saved = SavedClipboard::read(app_handle);
 
     // Write text to clipboard first
+    #[cfg(target_os = "macos")]
+    let change_count = match clipboard_restore::publish(text) {
+        Ok(change_count) => change_count,
+        Err(e) => {
+            saved.restore(app_handle);
+            return Err(e);
+        }
+    };
+    #[cfg(not(target_os = "macos"))]
     write_text_to_clipboard(app_handle, text)?;
 
     std::thread::sleep(Duration::from_millis(paste_delay_ms));
@@ -100,20 +144,18 @@ fn paste_via_clipboard(
         Ok(())
     })();
 
+    #[cfg(target_os = "macos")]
+    let (pasted, sent_at) = (paste_result.is_ok(), Instant::now());
     finish_clipboard_paste(paste_result, paste_delay_after_ms, || {
         // Restore original clipboard content even when key injection failed.
-        // Text takes priority so this path stays identical to the previous behavior;
-        // an image is only restored when the clipboard held no text at all, which is
-        // the case that used to silently wipe screenshots.
-        if let Some(clipboard_content) = saved_text {
-            let _ = write_text_to_clipboard(app_handle, &clipboard_content);
-        } else if let Some(image) = saved_image {
-            info!("Restoring image to clipboard");
-            let _ = clipboard.write_image(&image);
-        } else {
-            // Nothing was there to begin with — don't leave the transcription behind.
-            let _ = clipboard.clear();
+        #[cfg(target_os = "macos")]
+        if pasted {
+            clipboard_restore::schedule(app_handle, saved, change_count, sent_at);
+        } else if clipboard_restore::still_ours(change_count) {
+            saved.restore(app_handle);
         }
+        #[cfg(not(target_os = "macos"))]
+        saved.restore(app_handle);
     })
 }
 
