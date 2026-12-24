@@ -53,6 +53,8 @@ interface SectionConfig {
   settings?: boolean;
   /** A beta: the toolbar marks it beside the page's name. */
   beta?: boolean;
+  /** A beta everyone sees without opting in: marked in this column too. */
+  betaInColumn?: boolean;
 }
 
 // SpeakEase's sections. Speak, Files, Live subtitles and Meetings (betas) and
@@ -88,6 +90,7 @@ export const SECTIONS_CONFIG = {
     component: MeetingsPage,
     enabled: (_settings, canTapApps) => canTapApps,
     beta: true,
+    betaInColumn: true,
   },
   history: {
     labelKey: "sidebar.history",
@@ -305,6 +308,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           const Icon = section.icon;
           const isActive = activeSection === section.id;
           const label = t(section.labelKey);
+          const isBeta = "betaInColumn" in section && section.betaInColumn;
+          // Folded, the mark has no room: the name says it instead.
+          const foldedLabel = isBeta
+            ? `${label} (${t("speak.subtitles.beta")})`
+            : label;
           const isSettings = "settings" in section && section.settings;
           const previous = availableSections[index - 1];
           const startsSettings =
@@ -315,7 +323,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               aria-current={isActive ? "page" : undefined}
-              aria-label={collapsed ? label : undefined}
+              aria-label={collapsed ? foldedLabel : undefined}
               className={`flex gap-2.5 items-center rounded-xl text-start cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-logo-primary ${
                 // Folded, each section is a square key around its icon.
                 collapsed
@@ -333,7 +341,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 height={20}
                 className={`shrink-0 ${isActive ? "text-text" : "text-mid-gray"}`}
               />
-              {!collapsed && <span className="text-sm truncate">{label}</span>}
+              {!collapsed && (
+                <span className="text-sm truncate min-w-0">{label}</span>
+              )}
+              {!collapsed && isBeta && (
+                <span className="shrink-0 -ms-1 px-1 py-1 rounded-md text-[10px] leading-none font-semibold uppercase tracking-wide bg-mid-gray/15 text-mid-gray">
+                  {t("speak.subtitles.beta")}
+                </span>
+              )}
             </button>
           );
 
@@ -351,7 +366,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </h2>
                 ))}
               {collapsed ? (
-                <IconTip label={label} side="right" className="self-center">
+                <IconTip
+                  label={foldedLabel}
+                  side="right"
+                  className="self-center"
+                >
                   {key}
                 </IconTip>
               ) : (

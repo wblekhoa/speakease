@@ -4,7 +4,7 @@ type: ux
 product: speakease
 title: "SpeakEase — App shell (UX)"
 status: active
-updated: 2026-11-29
+updated: 2026-12-24
 summary: "The window around the features: the side column (sections, fold and resize by drag, language menu), the App page, tray and app-menu entries, updates and first launch."
 tags: [area/layout, area/updater, area/i18n, surface/macos]
 relations:
@@ -44,8 +44,9 @@ relations:
 - **Side column**, flush with the window's left edge with the Mac's window buttons in its top corner. **Speak**,
   **Files & links**, **Live subtitles** (only with App › Experimental on), **Meetings** (macOS 14.2+) and **History** come first; under a **Settings** caption follow **Recording**, **Recognition**, **AI & Translate** and
   **App** - the order a dictation goes through. **Debug** appears only in debug mode (⌘⇧D).
-- **Toolbar**: the page's name; a beta page (Live subtitles, Meetings) shows a small pink **BETA** mark beside it,
-  the only place the mark appears (owner 14/12).
+- **Toolbar**: the page's name; a beta page (Live subtitles, Meetings) shows a small pink **BETA** mark beside it.
+  Meetings, open to everyone without Experimental, also carries a grey one beside its name in the side column; folded,
+  its tooltip reads "Meetings (Beta)" (owner 24/12).
 - **Interface language** sits at the foot of the column: a globe with the current language (Tiếng Việt / English);
   click it for a menu with each language in its own name, the current one ticked. Folded, it is a square key with a
   tooltip and the menu opens beside it. App › Appearance keeps the same choice.
@@ -116,6 +117,7 @@ flowchart LR
 
 - 2026-10-20: Live subtitles gets its own section in the side column while Experimental is on.
 - 2026-10-20: the tray gains a Live subtitles item while Experimental is on.
+- 2026-12-24: Meetings carries a BETA mark in the side column too - the feature is not finished yet (owner).
 - 2026-12-14: the BETA mark moves to the toolbar, on Live subtitles and Meetings alike.
 - 2026-10-14: interface language menu at the foot of the side column.
 - 2026-10-14: Files joins Speak and History at the top of the side column.

@@ -3,6 +3,11 @@
 All notable changes to SpeakEase. SpeakEase is built on Handy; changes that
 come from merging Handy are summarised, not repeated.
 
+## Unreleased
+
+- **Meetings shows its BETA mark in the side column**, not only once the page is
+  open: the feature is still being finished.
+
 ## 0.1.6 — 2026-12-24
 
 - **Dictated text lands even when an app is slow.** SpeakEase used to give your
