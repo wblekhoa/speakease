@@ -33,7 +33,7 @@ Source of truth for details: `CHANGELOG.md` (repo root) and `gh release list -R 
   the build Mac only.
 - **Shown in**: https://github.com/wblekhoa/speakease/releases/tag/v0.1.6
 
-0.1.4 and 0.1.5 (both 2026-12-14) have no entry here; see `CHANGELOG.md`.
+  0.1.4 and 0.1.5 (both 2026-12-14) have no entry here; see `CHANGELOG.md`.
 
 ## 0.1.3 — 2026-11-12
 
