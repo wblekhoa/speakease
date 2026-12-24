@@ -31,6 +31,9 @@ Source of truth for details: `CHANGELOG.md` (repo root) and `gh release list -R 
   at release time. So no dictation with an image on the clipboard was watched in the app, and no in-app update from
   0.1.5. The paste fix rests on its tests (`src-tauri/src/clipboard_restore.rs`); CI runs on Ubuntu, so they ran on
   the build Mac only.
+- **After release (2026-12-24)**: the owner tried it and reports that the dictated text shows correctly. Which Mac, and
+  whether an image was on the clipboard, was not noted. The build Mac was not it: it still had 0.1.5 installed and
+  running, with no paste in its log since the build.
 - **Shown in**: https://github.com/wblekhoa/speakease/releases/tag/v0.1.6
 
   0.1.4 and 0.1.5 (both 2026-12-14) have no entry here; see `CHANGELOG.md`.
