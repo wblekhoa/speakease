@@ -1,12 +1,12 @@
-<p align="center"><img src="assets/brand/speakease-app-icon.svg" width="112" alt="SpeakEase icon: a pink rounded square holding a white speech bubble with three pink beats, the middle one speaking"></p>
+<p align="center"><img src="assets/readme/cover.en.png" width="100%" alt="SpeakEase: Hold a key, speak, and it types. The Speak page with its pink microphone button and the last sentence"></p>
 
 # SpeakEase
+
+**English** · [Tiếng Việt](README.md) · [Website](https://www.khoajak.design/speakease/)
 
 **Free and source-available — for noncommercial use** ([PolyForm Noncommercial 1.0.0](LICENSE); the Handy code it is built on stays MIT, see [NOTICE.md](NOTICE.md)).
 
 A dictation app for macOS, **made for Vietnamese first**. Hold a key, speak, let go, and the text is pasted where your cursor is, in any app. Speech is recognised **on your Mac** and goes nowhere. AI cleanup and translation run on **Apple Intelligence, on your Mac**, or with your own API key if you choose one.
-
-> **Tài liệu tiếng Việt:** [README.md](README.md)
 
 <p align="center">
   <img src="assets/screenshots/en-speak.png" width="440" alt="Speak page: a large microphone button, Hold Option + Space to talk, a You just said card with a Copy button, and quick choices for microphone, model, AI cleanup and translation">

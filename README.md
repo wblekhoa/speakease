@@ -1,12 +1,12 @@
-<p align="center"><img src="assets/brand/speakease-app-icon.svg" width="112" alt="Biểu tượng SpeakEase: ô vuông bo góc màu hồng, bên trong bong bóng lời nói trắng với ba viên nhịp hồng, viên giữa đang lên tiếng"></p>
+<p align="center"><img src="assets/readme/cover.vi.png" width="100%" alt="SpeakEase: Giữ một phím rồi nói, chữ tự hiện ra. Trang Nói với nút micro hồng và câu vừa nói"></p>
 
 # SpeakEase
+
+[English](README.en.md) · **Tiếng Việt** · [Trang giới thiệu](https://www.khoajak.design/speakease/)
 
 **Miễn phí, mã nguồn công khai — dùng phi thương mại** ([PolyForm Noncommercial 1.0.0](LICENSE); phần gốc Handy vẫn là MIT, xem [NOTICE.md](NOTICE.md)).
 
 Ứng dụng đọc chính tả cho macOS, **làm cho tiếng Việt trước tiên**. Giữ một phím, nói, thả ra là chữ được dán vào đúng chỗ con trỏ, trong bất kỳ app nào. Giọng nói được nhận dạng **ngay trên máy bạn**, không gửi đi đâu. AI sửa câu và dịch chạy bằng **Apple Intelligence trên máy**, hoặc bằng khoá API của chính bạn nếu bạn tự chọn.
-
-> **English documentation:** [README.en.md](README.en.md)
 
 <p align="center">
   <img src="assets/screenshots/vi-speak.png" width="440" alt="Trang Nói: nút micro lớn, dòng Giữ Option + Space để nói, thẻ Bạn vừa nói với nút Sao chép và thanh chọn nhanh micro, mô hình, AI sửa câu, dịch">
