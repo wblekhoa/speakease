@@ -9,12 +9,8 @@
 A dictation app for macOS, **made for Vietnamese first**. Hold a key, speak, let go, and the text is pasted where your cursor is, in any app. Speech is recognised **on your Mac** and goes nowhere. AI cleanup and translation run on **Apple Intelligence, on your Mac**, or with your own API key if you choose one.
 
 <p align="center">
-  <img src="assets/screenshots/en-speak.png" width="440" alt="Speak page: a large microphone button, Hold Option + Space to talk, a You just said card with a Copy button, and quick choices for microphone, model, AI cleanup and translation">
-  <img src="assets/screenshots/en-history.png" width="440" alt="History: search, three counters, one card per dictation with the original before AI cleanup">
-</p>
-<p align="center">
-  <img src="assets/screenshots/en-recording.png" width="440" alt="Recording: four shortcuts drawn as keys, microphone, overlay and sounds">
-  <img src="assets/screenshots/en-ai.png" width="440" alt="AI and Translate: the Use AI switch, the main shortcut's cleanup and translation language, the AI engine, prompts">
+  <img src="assets/screenshots/en-history.png" width="400" alt="History: search, three counters, one card per dictation with the original before AI cleanup">
+  <img src="assets/screenshots/en-ai.png" width="400" alt="AI and Translate: the Use AI switch, the main shortcut's cleanup and translation language, the AI engine, prompts">
 </p>
 <p align="center"><sub>Taken from the interface preview, with example data.</sub></p>
 

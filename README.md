@@ -9,12 +9,8 @@
 Ứng dụng đọc chính tả cho macOS, **làm cho tiếng Việt trước tiên**. Giữ một phím, nói, thả ra là chữ được dán vào đúng chỗ con trỏ, trong bất kỳ app nào. Giọng nói được nhận dạng **ngay trên máy bạn**, không gửi đi đâu. AI sửa câu và dịch chạy bằng **Apple Intelligence trên máy**, hoặc bằng khoá API của chính bạn nếu bạn tự chọn.
 
 <p align="center">
-  <img src="assets/screenshots/vi-speak.png" width="440" alt="Trang Nói: nút micro lớn, dòng Giữ Option + Space để nói, thẻ Bạn vừa nói với nút Sao chép và thanh chọn nhanh micro, mô hình, AI sửa câu, dịch">
-  <img src="assets/screenshots/vi-history.png" width="440" alt="Lịch sử: ô tìm kiếm, ba ô thống kê, mỗi lần đọc một thẻ kèm bản gốc trước khi AI sửa">
-</p>
-<p align="center">
-  <img src="assets/screenshots/vi-recording.png" width="440" alt="Ghi âm: bốn phím tắt vẽ thành từng phím, micro, lớp phủ và âm báo">
-  <img src="assets/screenshots/vi-ai.png" width="440" alt="AI và dịch: công tắc Dùng AI, AI sửa câu và ngôn ngữ dịch cho phím chính, bộ máy AI, mẫu cho AI">
+  <img src="assets/screenshots/vi-history.png" width="400" alt="Lịch sử: ô tìm kiếm, ba ô thống kê, mỗi lần đọc một thẻ kèm bản gốc trước khi AI sửa">
+  <img src="assets/screenshots/vi-ai.png" width="400" alt="AI và dịch: công tắc Dùng AI, AI sửa câu và ngôn ngữ dịch cho phím chính, bộ máy AI, mẫu cho AI">
 </p>
 <p align="center"><sub>Ảnh chụp từ bản xem trước giao diện, dữ liệu là ví dụ.</sub></p>
 
