@@ -52,7 +52,7 @@ tags: [area/audio, area/ai, surface/macos]
 - UX: `ux/dictation.md` · `ux/ai-cleanup.md` · `ux/history.md`
 - Logic: `logic/dictation.md` · `logic/ai-cleanup.md` · `logic/history.md`
 - Decisions: `decisions.md` · Releases: `releases.md`
-- Public context: `README.en.md`, `PRIVACY.md`, `NOTICE.md`, `CHANGELOG.md` at the repo root
+- Public context: `README.md`, `PRIVACY.md`, `NOTICE.md`, `CHANGELOG.md` at the repo root
 
 ## Change log
 

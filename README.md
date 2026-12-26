@@ -1,66 +1,74 @@
-<p align="center"><img src="assets/readme/cover.vi.png" width="100%" alt="SpeakEase: Giữ một phím rồi nói, chữ tự hiện ra. Trang Nói với nút micro hồng và câu vừa nói"></p>
+<p align="center"><img src="assets/readme/cover.en.png" width="100%" alt="SpeakEase: Hold a key, speak, and it types. The Speak page with its pink microphone button and the last sentence"></p>
 
 # SpeakEase
 
-[English](README.en.md) · **Tiếng Việt** · [Trang giới thiệu](https://www.khoajak.design/speakease/)
+**English** · [Tiếng Việt](README.vi.md) · [Website](https://www.khoajak.design/en/speakease/)
 
-**Miễn phí, mã nguồn công khai — dùng phi thương mại** ([PolyForm Noncommercial 1.0.0](LICENSE); phần gốc Handy vẫn là MIT, xem [NOTICE.md](NOTICE.md)).
+**Free and source-available, for noncommercial use** ([PolyForm Noncommercial 1.0.0](LICENSE); the Handy code it is built on stays MIT, see [NOTICE.md](NOTICE.md)).
 
-Ứng dụng đọc chính tả cho macOS, **làm cho tiếng Việt trước tiên**. Giữ một phím, nói, thả ra là chữ được dán vào đúng chỗ con trỏ, trong bất kỳ app nào. Giọng nói được nhận dạng **ngay trên máy bạn**, không gửi đi đâu. AI sửa câu và dịch chạy bằng **Apple Intelligence trên máy**, hoặc bằng khoá API của chính bạn nếu bạn tự chọn.
+A dictation app for macOS. Hold a key, speak, let go, and the text is pasted where your cursor is, in any app. Speech is recognised **on your Mac**, and the audio never leaves it. SpeakEase was made for Vietnamese first; it also hears English and the other languages of the model you pick.
 
 <p align="center">
-  <img src="assets/screenshots/vi-history.png" width="400" alt="Lịch sử: ô tìm kiếm, ba ô thống kê, mỗi lần đọc một thẻ kèm bản gốc trước khi AI sửa">
-  <img src="assets/screenshots/vi-ai.png" width="400" alt="AI và dịch: công tắc Dùng AI, AI sửa câu và ngôn ngữ dịch cho phím chính, bộ máy AI, mẫu cho AI">
+  <img src="assets/screenshots/en-history.png" width="400" alt="History: past dictations with search and typing time saved">
+  <img src="assets/screenshots/en-meetings.png" width="400" alt="Meetings: notes with a summary, decisions and action items">
 </p>
-<p align="center"><sub>Ảnh chụp từ bản xem trước giao diện, dữ liệu là ví dụ.</sub></p>
+<p align="center">
+  <img src="assets/screenshots/en-files.png" width="400" alt="Files and links: text taken from a video or an audio file">
+  <img src="assets/screenshots/en-recognition.png" width="400" alt="Recognition: speech models to download and choose from">
+</p>
+<p align="center"><sub>History · Meetings (beta) · Files &amp; links · Recognition. Taken from the interface preview, with example data.</sub></p>
 
-## Làm được gì
+## What it does
 
-- **Đọc chính tả ở mọi nơi.** Giữ <kbd>⌥ Space</kbd> (hoặc bấm nút micro trên trang Nói), nói, thả ra: chữ được dán vào app đang mở.
-- **Nhận dạng trên máy.** Chọn và tải mô hình ngay trong app; sau đó chạy offline.
-- **AI sửa câu.** Thêm dấu câu, viết hoa tên riêng, đổi số đọc bằng chữ thành chữ số, bỏ từ đệm (ờ, ừm, à…). Có sẵn mẫu *Sửa câu tiếng Việt* và *Viết thành email*; bạn tự thêm được mẫu của mình.
-- **Dịch khi nói.** Nói tiếng Việt, dán ra tiếng Anh (hoặc 11 ngôn ngữ khác). Bật cho mọi lần nói, hoặc chỉ khi bấm phím dịch riêng.
-- **Lấy chữ từ file và video.** Kéo vào file MP3, M4A, MP4, MOV… hoặc dán link (link YouTube cần cài yt-dlp): app chỉ đọc phần tiếng, video 10 phút ra chữ trong khoảng 11 giây. Sau đó viết lại hoặc dịch, sao chép hay lưu .txt.
-- **Từ riêng.** Dạy app tên người, tên công ty, thuật ngữ để nó viết đúng.
-- **Lịch sử.** Tìm theo nội dung, nghe lại, sao chép, nhận dạng lại, xem đã tiết kiệm bao nhiêu phút gõ phím. Mọi thứ nằm trên máy bạn.
-- **Đổi nhanh từ thanh menu.** Ngôn ngữ nghe, mô hình, AI sửa câu, dịch sang — không cần mở cửa sổ.
-- **Giao diện tiếng Việt và tiếng Anh**, tự theo ngôn ngữ của máy.
+- **Dictate anywhere.** Hold <kbd>⌥ Space</kbd> or click the microphone, speak, let go. The text lands in the app you are using.
+- **On-device recognition.** The first launch suggests three models. Download one and it works offline.
+- **AI cleanup.** Adds punctuation, fixes capitals, writes numbers as digits and drops filler words. Comes with prompts for Vietnamese, for English and for emails; add your own.
+- **Translate as you speak.** Speak Vietnamese, paste English, or one of 11 other languages.
+- **Your choice of AI.** Apple Intelligence, an AI model you download inside the app, or a service you have a key for.
+- **Meeting notes (beta).** Records the call and your microphone, then writes a summary, decisions and action items. Ask questions about the meeting, or get help while it runs. Needs macOS 14.2.
+- **Live subtitles (beta).** Subtitles, with translation, for the sound of an app you choose. Needs macOS 14.2.
+- **Text from files and videos.** Drop in MP3, M4A, WAV, FLAC, OGG, Opus, MP4, MOV, MKV or WebM, or paste a link (YouTube links need yt-dlp). A 10-minute video takes about 11 seconds. Rewrite the text with your own instruction, translate it, or save it as .txt.
+- **Custom words.** Teach it names, brands and terms so it spells them right.
+- **History.** Search, play back, copy or transcribe again, and see how much typing you saved.
+- **Quick changes from the menu bar.** Language, model, AI cleanup and translation, without opening the window.
+- **English and Vietnamese interface**, following your Mac's language.
 
-### Phím tắt mặc định
+### Default shortcuts
 
-| Phím | Làm gì |
+| Keys | What it does |
 | --- | --- |
-| <kbd>⌥ Space</kbd> | Đọc chính tả: giữ hoặc bấm để nói, chữ được dán vào chỗ con trỏ |
-| <kbd>⌃ ⌥ Space</kbd> | Dịch: dán bản dịch, sang ngôn ngữ chọn ở *AI & dịch* (mặc định tiếng Anh) |
-| <kbd>⌥ ⇧ Space</kbd> | Đọc + AI sửa câu: AI viết lại theo mẫu của phím AI |
-| <kbd>Esc</kbd> | Huỷ lần ghi âm đang chạy |
+| <kbd>⌥ Space</kbd> | Dictate: hold or tap to talk; the text lands where your cursor is |
+| <kbd>⌃ ⌥ Space</kbd> | Translate: pastes a translation, in the language set in *AI & Translate* (English by default) |
+| <kbd>⌥ ⇧ Space</kbd> | Dictate with AI: AI rewrites what you said with the AI shortcut's prompt |
+| <kbd>⌃ ⌥ ⌘ M</kbd> | Meeting notes: start or stop |
+| <kbd>Esc</kbd> | Cancel the recording |
 
-Đổi phím ở **Cài đặt › Ghi âm**.
+Change them in **Settings › Recording**.
 
-### Mô hình nào nghe tiếng Việt tốt nhất?
+### Which model hears Vietnamese best?
 
-Đo trên 60 câu đọc (12,9 phút) của bộ Google FLEURS tiếng Việt, bằng chính bộ máy của app. Tỉ lệ lỗi từ (WER), càng thấp càng tốt:
+Measured on 60 read sentences (12.9 minutes) of Google FLEURS Vietnamese, with the app's own engine. Word error rate, lower is better:
 
-| Mô hình | WER |
+| Model | WER |
 | --- | --- |
-| Cohere Transcribe | **6,3 %** |
-| Qwen3-ASR 1.7B | 6,8 % |
-| Fun-ASR MLT Nano | 7,4 % |
-| Moonshine Base (vi) | 7,8 % ¹ |
-| Whisper Large v3 Turbo | 8,2 % |
-| Qwen3-ASR 0.6B | 8,5 % |
-| Nemotron 3.5 Streaming 0.6B | 11,7 % |
+| Cohere Transcribe | **6.3 %** |
+| Qwen3-ASR 1.7B | 6.8 % |
+| Fun-ASR MLT Nano | 7.4 % |
+| Moonshine Base (vi) | 7.8 % ¹ |
+| Whisper Large v3 Turbo | 8.2 % |
+| Qwen3-ASR 0.6B | 8.5 % |
+| Nemotron 3.5 Streaming 0.6B | 11.7 % |
 
-<sub>¹ Moonshine không chép được hai đoạn dài hơn ~25 giây, nên tính trên 58 câu.</sub>
+<sub>¹ Moonshine could not transcribe the two clips longer than ~25 seconds, so its rate covers 58 sentences.</sub>
 
-## Cài đặt
+## Install
 
-**Tải bản cài sẵn** (Mac chip Apple, đã ký và được Apple công chứng): mở [bản mới nhất](https://github.com/wblekhoa/speakease/releases/latest), tải `SpeakEase-…-arm64.dmg`, mở ra rồi kéo **SpeakEase** vào **Applications**. App tự kiểm tra và cài bản cập nhật về sau.
+**Download the ready-made build** (Apple Silicon, signed and notarized by Apple): open the [latest release](https://github.com/wblekhoa/speakease/releases/latest), download `SpeakEase-…-arm64.dmg`, open it and drag **SpeakEase** into **Applications**. The app tells you when a new version is out and installs it when you agree.
 
-Hoặc build từ mã nguồn:
+Or build it from source:
 
-1. Cài Xcode Command Line Tools (`xcode-select --install`), [Rust](https://rustup.rs/) và [Bun](https://bun.sh/).
-2. Chạy:
+1. Install the Xcode Command Line Tools (`xcode-select --install`), [Rust](https://rustup.rs/) and [Bun](https://bun.sh/).
+2. Run:
 
    ```bash
    git clone https://github.com/wblekhoa/speakease.git
@@ -69,33 +77,33 @@ Hoặc build từ mã nguồn:
    bun run tauri build --bundles app --config '{"bundle":{"macOS":{"signingIdentity":"-"}}}'
    ```
 
-3. Kéo `src-tauri/target/release/bundle/macos/SpeakEase.app` vào thư mục **Applications**.
+3. Drag `src-tauri/target/release/bundle/macos/SpeakEase.app` into **Applications**.
 
-Lệnh trên ký app theo kiểu ad-hoc vì bạn không có chứng chỉ của tác giả. Khi mở lần đầu, macOS sẽ hỏi quyền **Micro** (để nghe) và **Trợ năng** (để dán chữ vào app khác). Dựng môi trường phát triển: [BUILD.md](BUILD.md).
+The command signs the app ad hoc, since you do not have the author's certificate. On first launch macOS asks for **Microphone** (to listen) and **Accessibility** (to paste into other apps). Development setup: [BUILD.md](BUILD.md).
 
-### Máy cần gì
+### Requirements
 
-| Yêu cầu | Chi tiết |
+| | |
 | --- | --- |
-| Máy Mac | Apple Silicon (M1 trở lên) |
-| macOS | Đã thử trên macOS 27. AI sửa câu ngay trên máy cần Apple Intelligence (macOS 26 trở lên, trên máy hỗ trợ); không có thì dùng khoá API của bạn hoặc tắt AI |
-| Dung lượng | App, cộng mô hình bạn chọn tải (ví dụ Cohere Transcribe ~1,6 GB) |
-| Mạng | Chỉ cần khi tải mô hình, và khi bạn tự chọn một dịch vụ AI trên mạng |
+| Mac | Apple Silicon (M1 or later) |
+| macOS | Tested on macOS 27. Meeting notes and live subtitles need 14.2 or later. Apple Intelligence needs macOS 26 on a supported Mac; without it, download an AI model in the app, use your own key, or leave AI off |
+| Disk | The app, plus the model you choose (Cohere Transcribe is about 1.6 GB) |
+| Network | To download models, check for updates, open links you paste, and use an online AI service if you choose one |
 
-## Quyền riêng tư
+## Privacy
 
-- Âm thanh và chữ nhận dạng **không rời khỏi máy**. Lịch sử và bản ghi âm nằm ở `~/Library/Application Support/com.wblekhoa.speakease/`.
-- AI sửa câu mặc định chạy bằng Apple Intelligence **trên máy**. Chỉ khi bạn tự thêm khoá API của một dịch vụ (OpenAI, Anthropic, OpenRouter…) thì **chữ** (không phải âm thanh) mới được gửi thẳng tới dịch vụ đó.
-- Không tài khoản, không quảng cáo, không đo lường sử dụng, không tự cập nhật ngầm.
+- **Audio never leaves your Mac.** History and recordings live in `~/Library/Application Support/com.wblekhoa.speakease/`.
+- Apple Intelligence and downloaded models run on your Mac. **Text** is sent out only if you add your own key for a service (OpenAI, Anthropic, OpenRouter…), straight to that service. Meeting notes can use that key too.
+- No account, no ads, no usage tracking. The update check can be switched off.
 
-Chi tiết: [PRIVACY.md](PRIVACY.md).
+Details: [PRIVACY.md](PRIVACY.md).
 
-## Báo lỗi và đóng góp
+## Bugs and contributions
 
-Gặp lỗi? Mở [một issue](https://github.com/wblekhoa/speakease/issues/new/choose). Lỗi bảo mật thì báo riêng theo [SECURITY.md](SECURITY.md). Cách đóng góp: [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a bug? Open [an issue](https://github.com/wblekhoa/speakease/issues/new/choose). Security problems go privately, as [SECURITY.md](SECURITY.md) describes. How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Giấy phép và lời cảm ơn
+## Licence and thanks
 
-SpeakEase được xây trên [Handy](https://github.com/cjpais/Handy) của CJ Pais — một app chép lời mã nguồn mở rất tốt. Phần của Handy giữ giấy phép MIT ([LICENSE-MIT-HANDY](LICENSE-MIT-HANDY)); phần SpeakEase viết thêm theo PolyForm Noncommercial 1.0.0 ([LICENSE](LICENSE)). Ranh giới giữa hai phần: [NOTICE.md](NOTICE.md).
+SpeakEase is built on [Handy](https://github.com/cjpais/Handy) by CJ Pais, an excellent open-source transcription app. Handy's code keeps its MIT licence ([LICENSE-MIT-HANDY](LICENSE-MIT-HANDY)); what SpeakEase adds is under PolyForm Noncommercial 1.0.0 ([LICENSE](LICENSE)). Where one ends and the other begins: [NOTICE.md](NOTICE.md).
 
-Mô hình nhận dạng do các nhà phát hành của chúng cung cấp, theo giấy phép riêng, và chỉ được tải khi bạn chọn.
+Speech models come from their publishers under their own licences, and are only downloaded when you choose them.
