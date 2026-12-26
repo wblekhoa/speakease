@@ -35,13 +35,13 @@ A dictation app for macOS. Hold a key, speak, let go, and the text is pasted whe
 
 ### Default shortcuts
 
-| Keys | What it does |
-| --- | --- |
-| <kbd>⌥ Space</kbd> | Dictate: hold or tap to talk; the text lands where your cursor is |
-| <kbd>⌃ ⌥ Space</kbd> | Translate: pastes a translation, in the language set in *AI & Translate* (English by default) |
-| <kbd>⌥ ⇧ Space</kbd> | Dictate with AI: AI rewrites what you said with the AI shortcut's prompt |
-| <kbd>⌃ ⌥ ⌘ M</kbd> | Meeting notes: start or stop |
-| <kbd>Esc</kbd> | Cancel the recording |
+| Keys                 | What it does                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| <kbd>⌥ Space</kbd>   | Dictate: hold or tap to talk; the text lands where your cursor is                             |
+| <kbd>⌃ ⌥ Space</kbd> | Translate: pastes a translation, in the language set in _AI & Translate_ (English by default) |
+| <kbd>⌥ ⇧ Space</kbd> | Dictate with AI: AI rewrites what you said with the AI shortcut's prompt                      |
+| <kbd>⌃ ⌥ ⌘ M</kbd>   | Meeting notes: start or stop                                                                  |
+| <kbd>Esc</kbd>       | Cancel the recording                                                                          |
 
 Change them in **Settings › Recording**.
 
@@ -49,15 +49,15 @@ Change them in **Settings › Recording**.
 
 Measured on 60 read sentences (12.9 minutes) of Google FLEURS Vietnamese, with the app's own engine. Word error rate, lower is better:
 
-| Model | WER |
-| --- | --- |
-| Cohere Transcribe | **6.3 %** |
-| Qwen3-ASR 1.7B | 6.8 % |
-| Fun-ASR MLT Nano | 7.4 % |
-| Moonshine Base (vi) | 7.8 % ¹ |
-| Whisper Large v3 Turbo | 8.2 % |
-| Qwen3-ASR 0.6B | 8.5 % |
-| Nemotron 3.5 Streaming 0.6B | 11.7 % |
+| Model                       | WER       |
+| --------------------------- | --------- |
+| Cohere Transcribe           | **6.3 %** |
+| Qwen3-ASR 1.7B              | 6.8 %     |
+| Fun-ASR MLT Nano            | 7.4 %     |
+| Moonshine Base (vi)         | 7.8 % ¹   |
+| Whisper Large v3 Turbo      | 8.2 %     |
+| Qwen3-ASR 0.6B              | 8.5 %     |
+| Nemotron 3.5 Streaming 0.6B | 11.7 %    |
 
 <sub>¹ Moonshine could not transcribe the two clips longer than ~25 seconds, so its rate covers 58 sentences.</sub>
 
@@ -83,12 +83,12 @@ The command signs the app ad hoc, since you do not have the author's certificate
 
 ### Requirements
 
-| | |
-| --- | --- |
-| Mac | Apple Silicon (M1 or later) |
-| macOS | Tested on macOS 27. Meeting notes and live subtitles need 14.2 or later. Apple Intelligence needs macOS 26 on a supported Mac; without it, download an AI model in the app, use your own key, or leave AI off |
-| Disk | The app, plus the model you choose (Cohere Transcribe is about 1.6 GB) |
-| Network | To download models, check for updates, open links you paste, and use an online AI service if you choose one |
+| Requirement | Details                                                                                                                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mac         | Apple Silicon (M1 or later)                                                                                                                                                                                   |
+| macOS       | Tested on macOS 27. Meeting notes and live subtitles need 14.2 or later. Apple Intelligence needs macOS 26 on a supported Mac; without it, download an AI model in the app, use your own key, or leave AI off |
+| Disk        | The app, plus the model you choose (Cohere Transcribe is about 1.6 GB)                                                                                                                                        |
+| Network     | To download models, check for updates, open links you paste, and use an online AI service if you choose one                                                                                                   |
 
 ## Privacy
 

@@ -35,13 +35,13 @@
 
 ### Phím tắt mặc định
 
-| Phím | Làm gì |
-| --- | --- |
-| <kbd>⌥ Space</kbd> | Đọc chính tả: giữ hoặc bấm để nói, chữ được dán vào chỗ con trỏ |
-| <kbd>⌃ ⌥ Space</kbd> | Dịch: dán bản dịch, sang ngôn ngữ chọn ở *AI & dịch* (mặc định tiếng Anh) |
-| <kbd>⌥ ⇧ Space</kbd> | Đọc + AI sửa câu: AI viết lại theo mẫu của phím AI |
-| <kbd>⌃ ⌥ ⌘ M</kbd> | Ghi chú cuộc họp: bắt đầu hoặc dừng |
-| <kbd>Esc</kbd> | Huỷ lần ghi âm đang chạy |
+| Phím                 | Làm gì                                                                    |
+| -------------------- | ------------------------------------------------------------------------- |
+| <kbd>⌥ Space</kbd>   | Đọc chính tả: giữ hoặc bấm để nói, chữ được dán vào chỗ con trỏ           |
+| <kbd>⌃ ⌥ Space</kbd> | Dịch: dán bản dịch, sang ngôn ngữ chọn ở _AI & dịch_ (mặc định tiếng Anh) |
+| <kbd>⌥ ⇧ Space</kbd> | Đọc + AI sửa câu: AI viết lại theo mẫu của phím AI                        |
+| <kbd>⌃ ⌥ ⌘ M</kbd>   | Ghi chú cuộc họp: bắt đầu hoặc dừng                                       |
+| <kbd>Esc</kbd>       | Huỷ lần ghi âm đang chạy                                                  |
 
 Đổi phím ở **Cài đặt › Ghi âm**.
 
@@ -49,15 +49,15 @@
 
 Đo trên 60 câu đọc (12,9 phút) của bộ Google FLEURS tiếng Việt, bằng chính bộ máy của app. Tỉ lệ lỗi từ (WER), càng thấp càng tốt:
 
-| Mô hình | WER |
-| --- | --- |
-| Cohere Transcribe | **6,3 %** |
-| Qwen3-ASR 1.7B | 6,8 % |
-| Fun-ASR MLT Nano | 7,4 % |
-| Moonshine Base (vi) | 7,8 % ¹ |
-| Whisper Large v3 Turbo | 8,2 % |
-| Qwen3-ASR 0.6B | 8,5 % |
-| Nemotron 3.5 Streaming 0.6B | 11,7 % |
+| Mô hình                     | WER       |
+| --------------------------- | --------- |
+| Cohere Transcribe           | **6,3 %** |
+| Qwen3-ASR 1.7B              | 6,8 %     |
+| Fun-ASR MLT Nano            | 7,4 %     |
+| Moonshine Base (vi)         | 7,8 % ¹   |
+| Whisper Large v3 Turbo      | 8,2 %     |
+| Qwen3-ASR 0.6B              | 8,5 %     |
+| Nemotron 3.5 Streaming 0.6B | 11,7 %    |
 
 <sub>¹ Moonshine không chép được hai đoạn dài hơn ~25 giây, nên tính trên 58 câu.</sub>
 
@@ -83,12 +83,12 @@ Lệnh trên ký app theo kiểu ad-hoc vì bạn không có chứng chỉ của
 
 ### Máy cần gì
 
-| Yêu cầu | Chi tiết |
-| --- | --- |
-| Máy Mac | Apple Silicon (M1 trở lên) |
-| macOS | Đã thử trên macOS 27. Ghi chú cuộc họp và phụ đề trực tiếp cần 14.2 trở lên. Apple Intelligence cần macOS 26 trên máy hỗ trợ; không có thì tải mô hình AI trong app, dùng khoá của bạn, hoặc tắt AI |
-| Dung lượng | App, cộng mô hình bạn chọn tải (ví dụ Cohere Transcribe ~1,6 GB) |
-| Mạng | Để tải mô hình, kiểm tra bản mới, mở link bạn dán, và dùng dịch vụ AI trên mạng nếu bạn chọn |
+| Yêu cầu    | Chi tiết                                                                                                                                                                                            |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Máy Mac    | Apple Silicon (M1 trở lên)                                                                                                                                                                          |
+| macOS      | Đã thử trên macOS 27. Ghi chú cuộc họp và phụ đề trực tiếp cần 14.2 trở lên. Apple Intelligence cần macOS 26 trên máy hỗ trợ; không có thì tải mô hình AI trong app, dùng khoá của bạn, hoặc tắt AI |
+| Dung lượng | App, cộng mô hình bạn chọn tải (ví dụ Cohere Transcribe ~1,6 GB)                                                                                                                                    |
+| Mạng       | Để tải mô hình, kiểm tra bản mới, mở link bạn dán, và dùng dịch vụ AI trên mạng nếu bạn chọn                                                                                                        |
 
 ## Quyền riêng tư
 
